@@ -1,0 +1,22 @@
+.me-open { display: none; }
+.me-dialog { box-sizing: border-box; width: min(620px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 22px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #9cbbb4; border-radius: 18px; background: #f6f8f5; color: #173e3a; box-shadow: 0 12px 48px #062d3040; font-family: inherit; }
+.me-dialog::backdrop { background: #062d30b8; }
+.me-dialog h2 { margin: 0; font-size: 1.5rem; line-height: 1.45; }
+.me-intro { margin: 8px 0 18px; line-height: 1.6; }
+.me-cards { display: grid; gap: 12px; }
+.me-card { position: relative; padding: 16px; border: 1px solid #c8d9d3; border-radius: 12px; background: #fff; }
+.me-card h3 { margin: 0 30px 5px 0; font-size: 1.16rem; line-height: 1.5; }
+.me-card p { margin: 0 0 12px; font-size: .94rem; line-height: 1.55; }
+.me-number { position: absolute; top: 16px; right: 16px; color: #526663; font-size: .86rem; font-weight: 700; }
+.me-actions { display: grid; gap: 8px; }
+.me-dialog .me-action, .me-dialog .me-back, .me-open { box-sizing: border-box; min-height: 44px; padding: 11px 14px; font: inherit; font-weight: 700; line-height: 1.45; border-radius: 8px; cursor: pointer; text-align: center; text-decoration: none; }
+.me-dialog .me-action { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 10px; width: 100%; border: 1px solid #006b62; background: #006b62; color: white; }
+.me-action small { font-size: .75em; font-weight: 400; }
+.me-dialog .me-back { width: 100%; background: white; color: #174b46; border: 1px solid #789b93; }
+.me-status { margin: 12px 0; color: #733b23; font-size: .94rem; line-height: 1.6; }
+.me-status:empty { margin: 8px 0; }
+.me-dialog :focus-visible, .me-open:focus-visible { outline: 3px solid #9b4e00; outline-offset: 3px; }
+@media (max-width: 900px) { .masthead .header-note .me-open { display: inline-flex; align-items: center; justify-content: center; padding: 7px 11px; background: white; color: #006b62; border: 1px solid #006b62; font-size: 13px; } }
+@media (max-width: 420px) { .me-dialog { padding: 17px; } .me-card { padding: 13px; } .me-number { right: 13px; top: 14px; } }
+@media (forced-colors: active) { .me-dialog, .me-card { border-color: CanvasText; } .me-dialog .me-action { background: ButtonFace; color: ButtonText; border-color: ButtonText; } }
+@media print { .me-open, .me-dialog { display: none !important; } }

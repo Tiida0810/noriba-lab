@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>現地のりばメモ｜のりば設計室</title>
-<link rel="stylesheet" href="field-capture-ui.css?v=1c5c1f46e5a7">
-<script src="mp-field-registry.js" defer></script>
-<script src="field-capture-model.js" defer></script>
+<link rel="stylesheet" href="field-capture-ui.css?v=edbfd29ef4e8">
+<script src="mp-field-registry.js?v=b4c4abf6f8cd" defer></script>
+<script src="field-capture-model.js?v=28a59ebd5d20" defer></script>
 <script src="field-capture-store.js" defer></script>
 <script src="field-capture-photo.js" defer></script>
-<script src="field-stop-catalog.js?v=413141bc89e2" defer></script>
+<script src="field-stop-catalog.js?v=5c185cddbb8e" defer></script>
 <script src="field-stop-catalog-store.js?v=cb504f0e11fc" defer></script>
-<script src="field-capture-ui.js?v=127244ea122b" defer></script>
+<script src="field-capture-ui.js?v=b8758197be8a" defer></script>
 <link rel="stylesheet" href="expansion-field.css?v=8.26.0">
-<script src="expansion-field.js?v=8.26.0" defer></script>
+<script src="expansion-field.js?v=a7ad1de41640" defer></script>
 </head>
 <body>
-<header class="app-head"><div><a class="brand" href="../">のりば設計室</a><h1>現地のりばメモ</h1></div><a class="back-link" href="../">地図・台帳へ</a></header>
+<header class="app-head"><div><a class="brand" href="../">のりば設計室</a><h1>現地のりばメモ</h1></div><div><a class="back-link" href="../?entry=mobile">使い方の入口へ</a> ／ <a class="back-link" href="../">地図・台帳へ</a></div></header>
 <p class="privacy">写真とメモはこの端末に保存します。自動で送信・公開しません。</p>
+<p class="privacy"><a href="waiting.html">写真の上に待つ範囲を作る</a> — MPを選び、写真に範囲と目印を記録できます。</p>
 <nav class="tabs" aria-label="記録の画面">
 <button type="button" data-view="capture" aria-current="page">撮影・入力</button>
 <button type="button" data-view="drafts">仮登録 <span id="draft-count">0</span></button>
@@ -33,7 +34,7 @@
 <section id="view-capture" aria-labelledby="capture-title">
 <div class="section-head"><h2 id="capture-title">写真と気づきを残す</h2><button type="button" id="new-entry" class="quiet">新しいメモ</button></div>
 <p id="editor-state" class="state-label">新しいメモ・まだ保存していません</p>
-<div class="stop-choice"><button type="button" id="open-stop-picker" data-lock>登録済みの停留所から選ぶ</button><p id="stop-selected-summary" class="hint" aria-live="polite">PCの停留所一覧を読み込むと、番号や名前を入力せずに選べます。</p></div>
+<div class="stop-choice"><button type="button" id="open-stop-picker" data-lock>登録済みの停留所から選ぶ</button><p id="stop-selected-summary" class="hint" aria-live="polite">中間市の登録済みMP一覧、またはPCの停留所一覧から選べます。</p></div>
 <div class="photo-actions">
 <label class="button primary" for="camera-input">写真を撮る<input id="camera-input" class="file-hidden" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
 <label class="button" for="gallery-input">保存した写真を選ぶ<input id="gallery-input" class="file-hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
@@ -67,7 +68,9 @@
 
 <section id="view-stops" hidden aria-labelledby="stops-title">
 <div class="section-head"><h2 id="stops-title">停留所を選ぶ</h2><button type="button" id="close-stop-picker" class="quiet">撮影・入力へ戻る</button></div>
-<p>PCで登録した停留所を、名前や番号から選べます。写真・気づき・確認日は入力中の内容を保ちます。</p>
+<p>公開案内に収録した中間市のMP、またはPCで登録した停留所を名前や番号から選べます。写真・気づき・確認日は入力中の内容を保ちます。</p>
+<button type="button" id="load-public-stop-catalog" class="primary" data-lock>中間市169地点の一覧を読み込む</button>
+<p class="hint">初回もファイルを用意せずに選べます。取込内容を確認して「この一覧を使う」で保存します。位置は受領資料の参考情報で、乗降場所・入口・安全性の現地確認とは別です。</p>
 <details id="stop-catalog-help" open><summary>PCの停留所一覧を読み込む</summary>
 <p class="hint">PCの「現地資料の登録／現地の写真と動画」で「スマホ用の停留所一覧を保存」を押し、そのファイルをスマホへ渡します。写真や過去の観察メモは含みません。</p>
 <label class="button" for="stop-catalog-file">停留所一覧のファイルを選ぶ<input id="stop-catalog-file" class="file-hidden" type="file" accept=".json,application/json"></label>

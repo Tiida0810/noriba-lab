@@ -1,6 +1,6 @@
 (function (global) {
   'use strict';
-  const VERSION = '1.2.0';
+  const VERSION = '1.3.0';
   const LIMITS = Object.freeze({ photoBytes: 12 * 1024 * 1024, videoBytes: 40 * 1024 * 1024, workspaceBytes: 80 * 1024 * 1024, records: 5000, history: 10, photosPerRecord: 20 });
   const PHOTO_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
   const VIDEO_MIMES = ['video/mp4', 'video/webm', 'video/quicktime'];
@@ -94,6 +94,53 @@
     url.hash = '';
     return url.href;
   }
+  function normalizeWaitingArea(raw) {
+    if (raw === undefined || raw === null) return null;
+    object(raw, '写真内の待つ範囲');
+    const allowed = ['polygon', 'photoDate', 'landmark', 'description', 'confirmation', 'confirmedBy', 'confirmedAt', 'confirmedSource'];
+    if (Object.keys(raw).some(k => !allowed.includes(k))) fail('写真内の待つ範囲に未対応の項目があります。');
+    if (!Array.isArray(raw.polygon) || raw.polygon.length < 3 || raw.polygon.length > 12) fail('待つ範囲は写真内の3〜12点で囲んでください。');
+    const polygon = raw.polygon.map(p => {
+      object(p, '待つ範囲の点');
+      if (Object.keys(p).some(k => !['x', 'y'].includes(k)) || typeof p.x !== 'number' || typeof p.y !== 'number' || !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) fail('待つ範囲の点は画像内の0〜1の数値で指定してください。');
+      return { x: p.x, y: p.y };
+    });
+    if (new Set(polygon.map(p => p.x + ',' + p.y)).size !== polygon.length) fail('待つ範囲の点が重複しています。');
+    const cross = (a,b,c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+    const on = (a,b,p) => Math.abs(cross(a,b,p)) < 1e-10 && p.x >= Math.min(a.x,b.x)-1e-10 && p.x <= Math.max(a.x,b.x)+1e-10 && p.y >= Math.min(a.y,b.y)-1e-10 && p.y <= Math.max(a.y,b.y)+1e-10;
+    for (let i=0;i<polygon.length;i++) for (let j=i+1;j<polygon.length;j++) {
+      if (j===i+1 || i===0&&j===polygon.length-1) continue;
+      const a=polygon[i],b=polygon[(i+1)%polygon.length],c=polygon[j],d=polygon[(j+1)%polygon.length];
+      if (cross(a,b,c)*cross(a,b,d)<0 && cross(c,d,a)*cross(c,d,b)<0 || on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b)) fail('待つ範囲の線が交差しています。点を囲む順に選び直してください。');
+    }
+    const area = Math.abs(polygon.reduce((sum,p,i) => {const q=polygon[(i+1)%polygon.length];return sum+p.x*q.y-q.x*p.y;},0))/2;
+    if (area < 1e-8) fail('待つ範囲は面積のある形で囲んでください。');
+    const confirmation = string(raw.confirmation, '待つ範囲の確認状況', 30) || 'unconfirmed';
+    if (!['unconfirmed','field'].includes(confirmation)) fail('待つ範囲の確認状況は未確認・現地確認から選んでください。');
+    const result = { polygon, photoDate:day(raw.photoDate), landmark:string(raw.landmark,'待つ場所の目印',500), description:string(raw.description,'待つ範囲の説明',2000), confirmation, confirmedBy:string(raw.confirmedBy,'待つ範囲の確認者',200), confirmedAt:typeof raw.confirmedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.confirmedAt)?day(raw.confirmedAt):timestamp(raw.confirmedAt,true), confirmedSource:string(raw.confirmedSource,'待つ範囲の確認根拠',1000) };
+    if (confirmation==='field'&&(!result.confirmedBy||!result.confirmedAt||!result.confirmedSource)) fail('待つ範囲の確認相手・日付・根拠を記録するか、未確認を選んでください。');
+    return result;
+  }
+  const waitingPhotoCSS='.waiting-photo{position:relative;display:block;width:100%;max-width:900px}.waiting-photo>.waiting-photo-image{display:block;width:100%;height:auto;max-height:none}.waiting-photo>.waiting-photo-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}';
+  // Self-contained so saved guide HTML can use the same renderer without loading the app.
+  function waitingPhotoHTML(photo, alt) {
+    const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const area=photo&&photo.waitingArea,url=photo&&photo.url||'';
+    const points=area&&Array.isArray(area.polygon)&&area.polygon.length>=3&&area.polygon.length<=12&&area.polygon.every(p=>p&&typeof p.x==='number'&&typeof p.y==='number'&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)?area.polygon:null;
+    let safe=/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(url);
+    if(!safe)try{const parsed=new URL(url);safe=parsed.protocol==='https:'&&!parsed.username&&!parsed.password;}catch(_){}
+    if(!safe)return '<p>写真URLを確認できません。</p>';
+    const image='<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(url)+'" alt="'+esc(alt||photo.name||'現地写真')+'"'+(points?' class="waiting-photo-image"':'')+'>';
+    if(!points)return image;
+    const polygon=points.map(p=>p.x+','+p.y).join(' ');
+    const note='<p class="waiting-area-note"><strong>写真内に記録した待つ範囲</strong> ／ '+(area.confirmation==='field'?'確認の記録あり':'範囲の候補・未確認')+'<br>撮影日：'+esc(area.photoDate||'未入力')+(area.landmark?'<br>目印：'+esc(area.landmark):'')+(area.description?'<br>'+esc(area.description):'')+'<br>記録者の指定です。公式の乗降可否・安全性を保証するものではありません。</p>';
+    return '<div class="waiting-photo">'+image+'<svg class="waiting-photo-overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-label="写真内に記録した待つ範囲" role="img"><defs><pattern id="waiting-area-hatch" width=".035" height=".035" patternUnits="userSpaceOnUse"><path d="M-.01 .01 L.01 -.01 M0 .035 L.035 0 M.025 .045 L.045 .025" stroke="#dc2626" stroke-width=".0035"/></pattern></defs><polygon points="'+polygon+'" fill="#dc2626" fill-opacity=".18" stroke="#ffffff" stroke-width="7" vector-effect="non-scaling-stroke"></polygon><polygon points="'+polygon+'" fill="url(#waiting-area-hatch)" stroke="#dc2626" stroke-width="3" vector-effect="non-scaling-stroke"></polygon></svg></div>'+note;
+  }
+  function guideWorkspace(raw) {
+    const workspace=validateWorkspace(raw);
+    for(const record of workspace.records)for(const photo of (record.photo?[record.photo]:[]).concat(record.additionalPhotos||[]))if(photo.waitingArea){delete photo.waitingArea.confirmedBy;delete photo.waitingArea.confirmedAt;delete photo.waitingArea.confirmedSource;}
+    return workspace;
+  }
   function normalizeMedia(raw, kind) {
     if (raw === null || raw === undefined || raw === '') return null;
     if (typeof raw === 'string') raw = { url: raw };
@@ -114,6 +161,10 @@
       if (typeof raw.processingNote !== 'string') fail('画像処理の記録は文字で指定してください。');
       const processingNote = string(raw.processingNote, '画像処理の記録', 500);
       if (processingNote) result.processingNote = processingNote;
+    }
+    if (raw.waitingArea !== undefined) {
+      if (kind !== 'photo') fail('待つ範囲は写真に登録してください。');
+      result.waitingArea = normalizeWaitingArea(raw.waitingArea);
     }
     return result;
   }
@@ -188,6 +239,7 @@
     if (previousIndex >= 0 && source.additionalPhotos === undefined) source.additionalPhotos = current.records[previousIndex].additionalPhotos;
     if(previousIndex>=0)for(const field of ['active','archived','planLink','locationReviewRequired','locationHistory'])if(source[field]===undefined)source[field]=current.records[previousIndex][field];
     if(previousIndex>=0)for(const field of ['photo','video']){const old=current.records[previousIndex][field],next=source[field];if(old&&next&&typeof next==='object'&&old.url===next.url&&next.capturePosition===undefined&&old.capturePosition)source[field]={...next,capturePosition:old.capturePosition};}
+    if(previousIndex>=0){const oldPhotos=(current.records[previousIndex].photo?[current.records[previousIndex].photo]:[]).concat(current.records[previousIndex].additionalPhotos||[]);const preserve=photo=>{if(!photo)return photo;const value=typeof photo==='string'?{url:photo}:photo,old=oldPhotos.find(p=>p.url===value.url);return old&&old.waitingArea!==undefined&&value.waitingArea===undefined?{...value,waitingArea:old.waitingArea}:photo;};source.photo=preserve(source.photo);if(source.additionalPhotos)source.additionalPhotos=source.additionalPhotos.map(preserve);}
     const record = normalizeRecord(source);
     if (current.records.some((r, i) => i !== previousIndex && r.key === record.key)) fail('同じ自治体・サービス・MP番号が登録済みです。編集する場合は一覧から選んでください。');
     if (previousIndex < 0 && current.records.length >= LIMITS.records) fail('登録は5000地点までです。');
@@ -270,7 +322,7 @@
     return { total: r.length, withCoordinates: coordinates, missingCoordinates: r.length - coordinates, withPhoto: photos, missingPhoto: r.length - photos, withVideo: videos, missingVideo: r.length - videos, unconfirmed: r.filter(p => p.confirmation === 'unconfirmed').length };
   }
   function escapeHtml(value) { return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
-  const api = Object.freeze({ VERSION, LIMITS, empty, keyOf, normalizeRecord, validateWorkspace, upsert, remove, parseJSON, stringify, importCSV, csvTemplate, toCSV, stats, safeMediaURL, escapeHtml });
+  const api = Object.freeze({ VERSION, LIMITS, empty, keyOf, normalizeRecord, normalizeWaitingArea, waitingPhotoHTML, waitingPhotoCSS, guideWorkspace, validateWorkspace, upsert, remove, parseJSON, stringify, importCSV, csvTemplate, toCSV, stats, safeMediaURL, escapeHtml });
   global.MPFieldRegistry = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

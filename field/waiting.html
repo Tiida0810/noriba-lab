@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>待つ範囲を作る｜のりば設計室</title>
+<link rel="stylesheet" href="waiting-area-ui.css?v=8.29.0">
+<script src="mp-field-registry.js?v=8.29.0" defer></script>
+<script src="field-capture-model.js?v=8.29.0" defer></script>
+<script src="field-capture-photo.js?v=8.29.0" defer></script>
+<script src="waiting-area-model.js?v=8.29.0" defer></script>
+<script src="waiting-area-store.js?v=8.29.0" defer></script>
+<script src="waiting-area-ui.js?v=8.29.0-public" defer></script>
+</head>
+<body>
+<header class="wa-head"><a href="../?entry=mobile">のりば設計室・入口へ</a><h1>写真に、待つ範囲を残す</h1><p>地点を選び、写真に範囲の候補を描きます。</p><a href="../?view=map">地図へ戻る</a></header>
+<main>
+<p class="wa-notice">保存先はこの端末です。保存やJSONの書出しだけで一般公開されることはありません。描いた範囲は、安全性や利用許可の認証ではありません。</p>
+<p id="wa-message" class="wa-message" role="status" aria-live="polite">登録済み地点を読み込んでいます…</p>
+<section class="wa-card" aria-labelledby="wa-select-heading">
+<h2 id="wa-select-heading"><span>1</span> 地点を選ぶ</h2>
+<p id="wa-catalog-status">登録済み地点の一覧を確認中</p>
+<label>MP番号・名前で探す<input id="wa-search" type="search" placeholder="例：513、イオン" autocomplete="off" disabled></label>
+<label>登録済みの乗り場<select id="wa-stop" disabled><option value="">地点を選んでください</option></select></label>
+<p id="wa-search-status" class="wa-hint"></p>
+<details><summary>端末に保存した記録から開く</summary><label>保存済みの地点<select id="wa-saved" disabled><option value="">保存済み記録を選ぶ</option></select></label><p id="wa-stored-status" class="wa-hint">端末保存を確認中</p><button id="wa-refresh-saved" type="button" disabled>保存済み一覧を更新</button></details>
+<button id="wa-retry" type="button" hidden>地点一覧を再読み込み</button>
+</section>
+<section id="wa-editor" class="wa-card" aria-labelledby="wa-current" hidden>
+<h2 id="wa-current" tabindex="-1"></h2>
+<p id="wa-position" class="wa-hint"></p>
+<p id="wa-save-state" class="wa-save-state">未保存</p>
+<h3><span>2</span> 写真を選ぶ</h3>
+<div class="wa-actions"><label class="wa-file-button">写真を選ぶ<input id="wa-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="wa-file-button">撮影する<input id="wa-camera" type="file" accept="image/*" capture="environment"></label></div>
+<p class="wa-hint">JPEG・PNG・WebP、12MiB以内。元写真は変更せず、表示用コピーを使います。写真を替えると範囲と確認記録は初期化されます。</p>
+<h3><span>3</span> 写真の中で範囲を囲む</h3>
+<p id="wa-drawing-help">写真を選んでから、境目に沿って3〜12点を順番に押してください。</p>
+<div id="wa-stage" class="wa-stage"><p id="wa-photo-empty">ここに選んだ写真を表示します</p><img id="wa-image" alt="選択したMPの現地写真" hidden><svg id="wa-overlay" xmlns="http://www.w3.org/2000/svg" aria-label="写真上の待つ範囲の候補" preserveAspectRatio="none" hidden></svg></div>
+<div class="wa-actions"><button id="wa-close-polygon" type="button">範囲を閉じる</button><button id="wa-undo" type="button">1点戻す</button><button id="wa-clear" type="button">描き直す</button><button id="wa-toggle" type="button" aria-pressed="true">範囲の色を隠す</button></div>
+<details id="wa-adjust"><summary>点の位置を微調整する</summary><p>点番号を選び、矢印で動かします。写真を押しにくい場合は中央へ点を追加して移動できます。</p><button id="wa-center" type="button">中央に点を追加</button><div id="wa-points" class="wa-points" role="group" aria-label="調整する点番号"></div><div class="wa-arrows" role="group" aria-label="選択した点を動かす"><button type="button" data-wa-move="0,-1">↑ 上へ</button><button type="button" data-wa-move="-1,0">← 左へ</button><button type="button" data-wa-move="1,0">右へ →</button><button type="button" data-wa-move="0,1">↓ 下へ</button></div></details>
+<h3><span>4</span> 目印と確認状況を記録する</h3>
+<label>写真の撮影日（分かる場合）<input id="wa-photoDate" type="date"></label>
+<label>写真の中の目印<textarea id="wa-landmark" rows="2" maxlength="160" placeholder="例：青い標識の右側、白線の内側"></textarea></label>
+<label>現地で確かめたいこと・メモ<textarea id="wa-description" rows="3" maxlength="600"></textarea></label>
+<label>待つ範囲の確認状況<select id="wa-confirmation"><option value="unconfirmed">候補・未確認</option><option value="recorded">確認の記録あり</option></select></label>
+<div id="wa-evidence" hidden><label>確認した相手<input id="wa-confirmedBy" maxlength="160"></label><label>確認日<input id="wa-confirmedAt" type="date"></label><label>確認した内容・回答<textarea id="wa-confirmationSource" rows="3" maxlength="600"></textarea></label></div>
+<p id="wa-confirmation-status" class="wa-notice"></p>
+<h3><span>5</span> 保存して、次の地点へ</h3>
+<button id="wa-save" type="button" class="wa-primary">このMPの記録を端末に保存</button>
+<button id="wa-reload" type="button">このMPの保存済み記録を読み直す</button>
+<p class="wa-hint">保存後に別の地点を選べます。ブラウザーの記録を消す前や、端末を替える前にはJSONの控えも保存してください。</p>
+<details><summary>記録ファイルを保存・読込み</summary><button id="wa-export" type="button">範囲を再編集する専用JSONを保存</button><button id="wa-export-pc" type="button">PCの現地台帳へ渡すJSONを保存</button><p class="wa-hint">専用JSONはこの画面で再編集する控えです。PC用JSONは本体の「現地資料の登録」から追加してください。ダウンロード後は端末のファイルで保存を確かめてください。</p></details>
+<details><summary>一般公開について</summary><p>この画面での端末保存は一般公開ではありません。公開時は、写真の写り込みと掲載条件、確認記録を見直します。</p><ol><li>「範囲を再編集する専用JSONを保存」でファイルを用意します。</li><li>管理者用の公開作成画面にサインインし、JSONを読み込んで対象MPと写真・範囲を確認します。</li><li>管理者が公開登録のボタンを押した記録だけが公開されます。</li></ol><p id="wa-public-status" class="wa-hint">地点を選び、専用JSONを保存してから管理者用画面で読み込みます。管理者のサインインが必要です。リンクを開くだけでは公開されません。</p><a id="wa-public-link" target="_blank" rel="noopener" hidden>管理者用の公開作成画面を開く（別タブ）</a></details>
+</section>
+<section class="wa-card" aria-labelledby="wa-import-heading"><h2 id="wa-import-heading">専用JSONから再開する</h2><label class="wa-file-button">記録JSONを選ぶ<input id="wa-import" type="file" accept=".json,application/json" disabled></label><p class="wa-hint">読込みだけでは端末の保存済み記録を変更しません。内容を確認してから端末保存してください。</p></section>
+</main>
+<footer><a href="../?entry=mobile">用途を選ぶ入口へ</a><a href="index.html?from=waiting">写真・現地メモへ</a><p>のりば設計室｜待つ範囲の記録</p></footer>
+</body>
+</html>

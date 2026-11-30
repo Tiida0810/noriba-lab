@@ -71,22 +71,22 @@
   function buildImport(workspace,bundle,options={}){
     const C=core(),base=C.validateWorkspace(workspace),value=validateBundle(bundle),mode=options.duplicateMode===undefined?'skip':options.duplicateMode;
     if(!['skip','append'].includes(mode))throw Error('重複時の扱いを選んでください。');
-    let next=base;const importAt=new Date().toISOString(),rows=[],summary={registered:0,draftsIgnored:0,added:0,appended:0,skipped:0,photosAdded:0,notesAdded:0};
-    for(const entry of value.entries){if(entry.status==='draft'){summary.draftsIgnored++;continue;}summary.registered++;const record=C.normalizeRecord(entry.fields),key=record.key,previous=next.records.find(r=>r.key===key);let row={id:entry.id,key,mpId:record.mpId,name:record.name,action:'skip',photosAdded:0,notesAdded:false,reason:''};
+    let next=base;const importAt=new Date().toISOString(),rows=[],summary={registered:0,draftsIgnored:0,added:0,appended:0,skipped:0,photosAdded:0,notesAdded:0,waitingAreasUpdated:0};
+    for(const entry of value.entries){if(entry.status==='draft'){summary.draftsIgnored++;continue;}summary.registered++;const record=C.normalizeRecord(entry.fields),key=record.key,previous=next.records.find(r=>r.key===key);let row={id:entry.id,key,mpId:record.mpId,name:record.name,action:'skip',photosAdded:0,notesAdded:false,waitingAreasUpdated:0,reason:''};
       if(!previous){next=C.upsert(next,record,{now:importAt});row={...row,action:'add',photosAdded:photos(record).length,notesAdded:!!record.notes,reason:'新しい番号として追加します。'};summary.added++;}
       else if(mode==='skip'){row.reason='同じ自治体・サービス・MP番号があるため、既存登録を保ちます。';summary.skipped++;}
       else{
-        const gallery=photos(previous).map(copy);let added=0;
-        for(const photo of photos(record)){const same=gallery.find(p=>p.url===photo.url);if(same){if(JSON.stringify(same.capturePosition||null)!==JSON.stringify(photo.capturePosition||null))throw Error('同じ写真の位置記録が異なります。写真を確認してから取り込んでください。');continue;}gallery.push(copy(photo));added++;}
+        const gallery=photos(previous).map(copy);let added=0,waitingUpdated=0;
+        for(const photo of photos(record)){const same=gallery.find(p=>p.url===photo.url);if(same){if(JSON.stringify(same.capturePosition||null)!==JSON.stringify(photo.capturePosition||null))throw Error('同じ写真の位置記録が異なります。写真を確認してから取り込んでください。');if(photo.waitingArea!==undefined&&JSON.stringify(same.waitingArea||null)!==JSON.stringify(photo.waitingArea)){same.waitingArea=copy(photo.waitingArea);waitingUpdated++;}continue;}gallery.push(copy(photo));added++;}
         const note=appendNotes(previous.notes,record.notes);
-        if(added||note.added){const raw={...previous,photo:gallery[0]||null,additionalPhotos:gallery.slice(1),notes:note.value};next=C.upsert(next,raw,{previousKey:key,now:importAt});row={...row,action:'append',photosAdded:added,notesAdded:note.added,reason:'写真と観察メモだけを追記します。既存の名称・座標・確認状況は保ちます。'};summary.appended++;}
-        else{row.reason='この写真・メモは登録済みです。変更しません。';summary.skipped++;}
+        if(added||note.added||waitingUpdated){const raw={...previous,photo:gallery[0]||null,additionalPhotos:gallery.slice(1),notes:note.value};next=C.upsert(next,raw,{previousKey:key,now:importAt});row={...row,action:'append',photosAdded:added,notesAdded:note.added,waitingAreasUpdated:waitingUpdated,reason:'写真・観察メモを追記'+(waitingUpdated?'し、同じ写真の待つ範囲を'+waitingUpdated+'件更新（範囲の削除指定も反映）':'')+'します。既存の名称・座標・位置確認状況は保ちます。'};summary.appended++;}
+        else{row.reason='この写真・メモ・待つ範囲は登録済みです。変更しません。';summary.skipped++;}
       }
-      summary.photosAdded+=row.photosAdded;if(row.notesAdded)summary.notesAdded++;rows.push(row);
+      summary.photosAdded+=row.photosAdded;summary.waitingAreasUpdated+=row.waitingAreasUpdated;if(row.notesAdded)summary.notesAdded++;rows.push(row);
     }
     return {plan:{format:'noriba-field-capture-import',schemaVersion:1,duplicateMode:mode,workspaceFingerprint:fingerprint(base),bundleFingerprint:fingerprint(value),summary,rows},next};
   }
   function planImport(workspace,bundle,options={}){return buildImport(workspace,bundle,options).plan;}
   function applyImport(workspace,bundle,plan){object(plan,'取込プレビュー');const built=buildImport(workspace,bundle,{duplicateMode:plan.duplicateMode});if(JSON.stringify(plan)!==JSON.stringify(built.plan))throw Error('台帳か現地メモが変わりました。取込内容を確認し直してください。');return built.next;}
-  const api=Object.freeze({version:'1.0.0',LIMITS,empty,validateBundle,parse,stringify,saveDraft,register,reopen,toRegistry,planImport,applyImport});global.FieldCaptureModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
+  const api=Object.freeze({version:'1.1.0',LIMITS,empty,validateBundle,parse,stringify,saveDraft,register,reopen,toRegistry,planImport,applyImport});global.FieldCaptureModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,59 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const M=require('../field/waiting-area-model.js');
+const stops=M.catalog(JSON.parse(fs.readFileSync(require.resolve('../public-data/udc2026.json'),'utf8')));
+const pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+yOWQAAAAASUVORK5CYII=';
+function record(id='641') {const out=M.blank(stops.find(s=>s.id===id));out.photo={dataUrl:pixel,width:1,height:1};out.polygon={space:'normalized-photo',closed:true,points:[{x:.1,y:.2},{x:.8,y:.2},{x:.8,y:.7},{x:.1,y:.7}]};out.updatedAt='2026-11-30T12:00:00.000Z';return out;}
+test('公開169MPを同じカタログとして読み、607以外を選択できる',()=>{assert.equal(stops.length,169);for(const id of ['513','625','626','641','607'])assert.equal(M.validate(record(id),stops).stop.id,id);});
+test('MP切替は新しい記録を作り、前の写真・確認・範囲を複製しない',()=>{const first=record();first.confirmation='recorded';first.confirmedBy='検証';first.confirmedAt='2026-11-30';first.confirmationSource='人工テスト';const other=M.blank(stops.find(s=>s.id==='513'));assert.equal(other.photo,null);assert.equal(other.confirmation,'unconfirmed');assert.deepEqual(other.polygon.points,[]);assert.equal(first.stop.id,'641');});
+test('旧607形式は読み込み、サービス名を現在の台帳にそろえる',()=>{const old=record('607');old.stop.service='のるーと中間';assert.equal(M.parse(JSON.stringify(old),stops).stop.service,'のるーとなかま');});
+test('登録外番号・他自治体・重複カタログを拒否する',()=>{const v=record();v.stop.id='999';assert.throws(()=>M.validate(v,stops),/一覧/);v.stop.municipality='別の市';assert.throws(()=>M.validate(v),/中間市/);const raw={schemaVersion:1,stops:[{id:'1',name:'a',lat:33,lon:130},{id:'1',name:'b',lat:33,lon:130}]};assert.throws(()=>M.catalog(raw),/重複/);});
+test('JSONの座標・名称ではなく登録済みの位置と名前を採用する',()=>{const v=record();v.stop.name='古い表記';v.stop.referenceLocation.lat=1;const checked=M.validate(v,stops);assert.equal(checked.stop.name,stops.find(s=>s.id==='641').name);assert.equal(checked.stop.referenceLocation.lat,stops.find(s=>s.id==='641').referenceLocation.lat);});
+test('交差・面積ゼロ・範囲外・頂点超過・未閉鎖を保存しない',()=>{for(const points of [[{x:0,y:0},{x:1,y:1},{x:1,y:0},{x:0,y:1}],[{x:0,y:0},{x:.1,y:.1},{x:.2,y:.2}],[{x:-1,y:0},{x:1,y:0},{x:1,y:1}],Array.from({length:13},(_,i)=>({x:.5+.4*Math.cos(i),y:.5+.4*Math.sin(i)}))])assert.equal(M.validPolygon(points),false);const v=record();v.polygon.closed=false;assert.throws(()=>M.validate(v),/閉じて/);});
+test('確認記録なしで確認済みにせず、描き直しで確認情報を解除する',()=>{const v=record();v.confirmation='recorded';assert.throws(()=>M.validate(v),/確認相手/);Object.assign(v,{confirmedBy:'テスト',confirmedAt:'2026-11-30',confirmationSource:'テスト回答'});assert.equal(M.validate(v).confirmation,'recorded');const changed=M.resetConfirmation(v);assert.equal(changed.confirmation,'unconfirmed');assert.equal(changed.confirmedBy,'');assert.equal(v.confirmation,'recorded');});
+test('無効日付・写真偽装・不正JSONを拒否する',()=>{const v=record();v.photoDate='2026-02-30';assert.throws(()=>M.validate(v),/撮影日/);v.photoDate='';v.photo.dataUrl='data:image/png;base64,dGVzdA==';assert.throws(()=>M.validate(v),/形式/);assert.throws(()=>M.parse('{'),/JSON/);});
+test('写真と範囲とMP番号がJSON往復後に一致する',()=>{const v=record('513');v.landmark='人工検証';assert.deepEqual(M.parse(JSON.stringify(v)),v);});
+
+const Registry=require('../field/mp-field-registry.js');
+global.MPFieldRegistry=Registry;
+const Capture=require('../field/field-capture-model.js');
+global.FieldCaptureModel=Capture;
+const Catalog=require('../field/field-stop-catalog.js');
+const vm=require('node:vm'),path=require('node:path');
+const appSource=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+function appModule(name){let at=appSource.indexOf('global.'+name+'=');if(at<0)at=appSource.indexOf('global.'+name+' =');assert.ok(at>=0,name);const start=appSource.lastIndexOf('\n(function',at)+1,end=appSource.indexOf(';',appSource.indexOf('\n})(',at))+1;return appSource.slice(start,end);}
+const app=vm.createContext({TextEncoder,TextDecoder,URL,Date,Buffer,MPFieldRegistry:Registry,ReadableData:{render:()=>'',install:function install(w){w.ReadableData={render:()=>''};}}});
+for(const name of ['MPFieldMapViewer','MPFieldMapExport','MPSchematicFieldMap'])vm.runInContext(appModule(name),app);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../field/expansion-field.js'),'utf8'),app);
+function importCapture(base,bundle){const preview=Capture.planImport(base,bundle,{duplicateMode:'append'});return {preview,workspace:Capture.applyImport(base,bundle,preview)};}
+function buildGuides(workspace){const photo=workspace.records[0].photo.url,bytes=Buffer.from(photo.split(',')[1],'base64'),digest=require('node:crypto').createHash('sha256').update(bytes).digest('hex');const row=workspace.records[0],profile={format:'mp-schematic-map-1',id:'integration-test',municipality:row.municipality,service:row.service,image:{dataUrl:photo,width:1,height:1,sha256:digest},hotspots:[{mpId:row.mpId,x:.1,y:.1,width:.3,height:.3}]};return [app.PlanningExpansionField.guideHTML(workspace,{metadata:[]}),app.MPFieldMapExport.build(workspace).html,app.MPSchematicFieldMap.build(workspace,profile).html];}
+
+test('新待つ範囲→PC用現地メモ→台帳JSON→3種類の案内HTMLへ同じ写真と範囲を渡す',()=>{
+  const v=record('641');v.photoDate='2026-11-22';v.landmark='統合検証の目印';v.description='写真上に記録した範囲';
+  const transfer=Capture.parse(Capture.stringify(M.toCapture(v)));
+  assert.equal(transfer.entries[0].status,'registered');assert.equal(transfer.entries[0].fields.confirmation,'unconfirmed');assert.equal(transfer.entries[0].fields.observedAt,'');
+  const imported=importCapture(Registry.empty(),transfer),saved=Registry.parseJSON(Registry.stringify(imported.workspace));
+  assert.equal(saved.records[0].mpId,'641');assert.equal(saved.records[0].photo.url,pixel);assert.deepEqual(saved.records[0].photo.waitingArea.polygon,v.polygon.points);assert.equal(saved.records[0].photo.waitingArea.photoDate,'2026-11-22');
+  for(const output of buildGuides(saved)){assert.match(output,/統合検証の目印/);assert.match(output,/waiting-area-hatch/);assert.match(output,/写真内に記録した待つ範囲/);}
+});
+test('新画面の確認日YYYY-MM-DDと私的回答は台帳だけに保存し案内HTMLへ渡さない',()=>{
+  const v=record('513');Object.assign(v,{confirmation:'recorded',confirmedBy:'PRIVATE_確認相手_9317',confirmedAt:'2026-11-29',confirmationSource:'PRIVATE_回答内容_2619'});
+  const saved=importCapture(Registry.empty(),M.toCapture(v)).workspace;
+  const a=saved.records[0].photo.waitingArea;assert.equal(a.confirmation,'field');assert.equal(a.confirmedAt,'2026-11-29');assert.equal(a.confirmedBy,v.confirmedBy);assert.equal(a.confirmedSource,v.confirmationSource);
+  assert.match(Registry.stringify(saved),/PRIVATE_確認相手_9317/);
+  for(const output of buildGuides(saved)){assert.doesNotMatch(output,/PRIVATE_確認相手_9317|PRIVATE_回答内容_2619/);assert.match(output,/確認の記録あり/);}
+});
+test('新画面で同じ写真の範囲を再編集してPCへ追記し、位置と名称は保持する',()=>{
+  const v=record(),first=importCapture(Registry.empty(),M.toCapture(v)).workspace;
+  const changed=M.resetConfirmation(v);changed.polygon.points=[{x:.2,y:.3},{x:.7,y:.3},{x:.7,y:.6}];changed.description='再編集後';
+  const result=importCapture(first,M.toCapture(changed));assert.equal(result.preview.summary.waitingAreasUpdated,1);assert.equal(result.workspace.records[0].additionalPhotos.length,0);assert.deepEqual(result.workspace.records[0].photo.waitingArea.polygon,changed.polygon.points);assert.equal(result.workspace.records[0].lat,first.records[0].lat);assert.equal(result.workspace.records[0].name,first.records[0].name);
+  assert.equal(importCapture(result.workspace,M.toCapture(changed)).preview.summary.waitingAreasUpdated,0);
+});
+test('公開169地点を写真なしの選択用カタログに変換し、撮影日や現地確認を推測しない',()=>{
+  const raw=JSON.parse(fs.readFileSync(require.resolve('../public-data/udc2026.json'),'utf8')),before=JSON.stringify(raw),catalog=Catalog.fromPublicData(raw,{now:'2026-11-30T12:00:00.000Z'});
+  assert.equal(catalog.entries.length,169);assert.equal(new Set(catalog.entries.map(e=>e.mpId)).size,169);
+  const picked=Catalog.createCaptureFields(catalog.entries.find(e=>e.mpId==='641'));
+  assert.equal(picked.name,'中間南小学校');assert.equal(picked.confirmation,'unconfirmed');assert.equal(picked.photo,null);assert.match(picked.coordinateBasis,/現地で未照合/);assert.equal(JSON.stringify(raw),before);
+  assert.throws(()=>Catalog.fromPublicData({schemaVersion:1,stops:[{name:'番号なし',lat:33,lon:130}]}),/番号/);
+});

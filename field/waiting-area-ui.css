@@ -1,0 +1,47 @@
+:root { color-scheme: light; font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif; color: #173e3a; background: #f3f6f3; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: #006b62; text-underline-offset: 3px; }
+.wa-head, main, footer { width: min(760px, 100%); margin: auto; padding: 20px 16px; }
+.wa-head { background: white; border-bottom: 4px solid #006b62; }
+h1 { font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.4; margin: 15px 0 6px; }
+h2 { font-size: 1.22rem; margin: 0 0 12px; line-height: 1.5; }
+h3 { font-size: 1.08rem; margin: 25px 0 10px; }
+h2 span, h3 span { display: inline-grid; place-items: center; border-radius: 50%; background: #006b62; color: white; width: 1.7em; height: 1.7em; margin-right: 7px; }
+p { margin: 8px 0 13px; }
+.wa-card { margin: 16px 0; padding: 18px; border: 1px solid #c6d9d1; border-radius: 13px; background: white; }
+label { display: block; font-weight: 650; margin: 12px 0; }
+input, select, textarea { display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 5px; padding: 10px; border: 1px solid #779c93; border-radius: 7px; color: #173e3a; background: white; font: inherit; font-weight: 400; }
+textarea { resize: vertical; }
+button, .wa-file-button, #wa-public-link { display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 46px; padding: 10px 13px; margin: 5px 0; border: 1px solid #006b62; border-radius: 8px; background: white; color: #006b62; font: inherit; font-weight: 700; line-height: 1.4; cursor: pointer; text-align: center; }
+button:disabled, input:disabled, select:disabled, textarea:disabled { opacity: .5; cursor: not-allowed; }
+.wa-file-button { position: relative; overflow: hidden; }
+.wa-file-button input { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; min-height: 0; }
+.wa-file-button:focus-within { outline: 3px solid #9b4e00; outline-offset: 3px; }
+.wa-file-button:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.wa-primary { width: 100%; background: #006b62; color: white; }
+.wa-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.wa-actions > * { flex: 1 1 auto; }
+.wa-hint { font-size: .86rem; color: #526663; }
+.wa-notice { background: #edf4f1; border-left: 4px solid #006b62; padding: 11px 13px; font-size: .9rem; }
+.wa-message { padding: 12px; background: #fff4dd; border: 1px solid #ad7217; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wa-message:empty { display: none; }
+.wa-message[data-error="true"] { background: #fff0e9; border-color: #a64a28; color: #773018; }
+.wa-save-state { padding: 8px 10px; background: #eff5f2; border-radius: 6px; font-weight: 700; }
+.wa-stage { position: relative; width: 100%; background: #e8eeeb; border: 1px solid #9bb6ad; line-height: 0; overflow: hidden; border-radius: 7px; }
+.wa-stage img { display: block; width: 100%; height: auto; margin: 0; }
+.wa-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+#wa-photo-empty { min-height: 120px; padding: 40px 15px; line-height: 1.6; text-align: center; }
+.wa-points { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.wa-points button { min-width: 46px; }
+.wa-points button[aria-pressed="true"] { background: #173e3a; color: white; }
+.wa-arrows { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+details { border-top: 1px solid #d2e0d9; padding-top: 12px; margin-top: 16px; }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 8px 0; }
+details > button { width: 100%; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .9rem; }
+footer p { width: 100%; color: #526663; }
+:focus-visible { outline: 3px solid #9b4e00; outline-offset: 3px; }
+@media(max-width:420px) { main { padding: 12px 10px; } .wa-card { padding: 14px 12px; } }
+@media(forced-colors:active) { .wa-card,.wa-notice,.wa-message,.wa-stage { border: 1px solid CanvasText; } button { border-color: ButtonText; } }

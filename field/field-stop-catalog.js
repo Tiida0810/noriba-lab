@@ -42,6 +42,11 @@
     const entry=normalizeEntry(raw),at=now(options),record=core().normalizeRecord({...entry,observedAt:localDay(at),coordinateBasis:REFERENCE_NOTICE,confirmation:'unconfirmed',notes:'',photo:null,additionalPhotos:[],video:null}),fields={};
     for(const key of CAPTURE_FIELDS)fields[key]=record[key];return fields;
   }
-  const api=Object.freeze({version:'1.0.0',FORMAT,LIMITS,REFERENCE_NOTICE,empty,validate,parse,stringify,fromRegistry,keyOf,createCaptureFields});
+  function fromPublicData(raw,options={}){
+    object(raw,'公開案内の停留所一覧');
+    if(raw.schemaVersion!==1||!Array.isArray(raw.stops)||!raw.stops.length||raw.stops.length>LIMITS.entries)throw Error('公開案内の停留所一覧を読み込めません。');
+    return validate({format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:raw.stops.map(stop=>{object(stop,'公開案内の停留所');if(!(typeof stop.id==='string'&&stop.id.trim()||typeof stop.id==='number'&&Number.isFinite(stop.id)))throw Error('公開案内のMP番号を確認してください。');return {municipality:'中間市',service:'のるーとなかま',mpId:String(stop.id),name:stop.name,lat:stop.excludeFromNearby===true?null:stop.lat,lon:stop.excludeFromNearby===true?null:stop.lon,elevationM:null,address:''};})});
+  }
+  const api=Object.freeze({version:'1.1.0',FORMAT,LIMITS,REFERENCE_NOTICE,empty,validate,parse,stringify,fromRegistry,fromPublicData,keyOf,createCaptureFields});
   global.FieldStopCatalog=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
