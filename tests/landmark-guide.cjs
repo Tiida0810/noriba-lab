@@ -29,6 +29,34 @@ function uiHarness(bundles, plannerOverrides = {}) {
   const descendants=node=>[node,...node.children.flatMap(descendants)];
   return {guide:window.LandmarkGuide,planner,home,body,nodes,descendants,counts:()=>({focusCount,regionCalls})};
 }
+test('comparison UI requires saving dirty work, starts only by action, and restores the session backup',async()=>{
+  const before={format:'mp-planning-scenarios',schemaVersion:13,municipalityKey:'nakama',scenarios:['A','B','C'].map(id=>({id,label:'仮配置',activeStopIds:['NZ001'],customStops:[]})),parameters:{uphillWeight:10},recordKinds:[],viewPreferences:{},selectedScenario:0};
+  let current=structuredClone(before),applied=0,saved=0,pending=false;
+  const h=uiHarness([source],{getRegionSummary:()=>({key:'nakama',stops:[],scenarios:current.scenarios}),getState:()=>structuredClone(current),getEditState:()=>({dirty:true}),expansion:{downloadFile(){saved++;}},publicMpComparison:{assertReady(){if(pending)throw Error('未反映の入力');},apply(next,expected){assert.deepEqual(JSON.parse(JSON.stringify(expected)),current);applied++;current=JSON.parse(JSON.stringify(next));}}});
+  await h.guide.init(h.planner);assert.equal(applied,0);
+  const click=async label=>{const b=h.descendants(h.home).find(n=>n.tagName==='button'&&n.textContent===label);assert(b,label);b.click();await new Promise(resolve=>setImmediate(resolve));};
+  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);assert(h.home.textContent.includes('未保存の変更'));
+  await click('開始前の作業JSONを保存');assert.equal(saved,1);
+  current.parameters.uphillWeight=5;
+  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);
+  await click('開始前の作業JSONを保存');
+  pending=true;await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);pending=false;
+  const expectedBackup=structuredClone(current);
+  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,1);assert.equal(current.scenarios[0].customStops.length,169);assert.deepEqual(current.scenarios[0].activeStopIds,[]);
+  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,1);
+  await click('開始前の作業へ戻す');assert.equal(applied,1);
+  await click('現在の比較作業JSONを保存');await click('開始前の作業へ戻す');assert.equal(applied,2);assert.deepEqual(current,expectedBackup);
+});
+test('a replacement error after mutation keeps a usable session recovery snapshot',async()=>{
+  const before={format:'mp-planning-scenarios',schemaVersion:13,municipalityKey:'nakama',scenarios:['A','B','C'].map(id=>({id,label:'仮配置',activeStopIds:['NZ001'],customStops:[]})),parameters:{uphillWeight:10},recordKinds:[],viewPreferences:{},selectedScenario:0};
+  let current=structuredClone(before),fail=true;
+  const h=uiHarness([source],{getRegionSummary:()=>({key:'nakama',stops:[],scenarios:current.scenarios}),getState:()=>structuredClone(current),getEditState:()=>({dirty:false}),publicMpComparison:{assertReady(){},apply(next){current=JSON.parse(JSON.stringify(next));if(fail){fail=false;throw Error('画面更新失敗');}}}});
+  await h.guide.init(h.planner);
+  const button=label=>h.descendants(h.home).find(n=>n.tagName==='button'&&n.textContent===label);
+  button('取得済み169地点の位置で比較を開始').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(current.scenarios[0].customStops.length,169);assert.equal(button('開始前の作業へ戻す').hidden,false);assert(h.home.textContent.includes('開始前の作業を保管'));
+  button('開始前の作業へ戻す').click();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(current,before);
+});
 test('published data: 169 unique real MPs; candidate references remain distinct', () => {
   const data = guide.validate(source);
   assert.equal(data.stops.length, 169); assert.equal(new Set(data.stops.map(s => s.id)).size, 169);

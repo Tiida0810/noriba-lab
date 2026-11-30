@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
   const MAX_BYTES = 2 * 1024 * 1024;
-  let api, data, ui, selection, selectedStop = '', lastDraw, overlay, enabled = true, loading, refreshing;
+  let api, data, ui, selection, selectedStop = '', lastDraw, overlay, enabled = true, loading, refreshing, comparisonBackup, savedWorkSignature = '', comparisonBusy = false;
   const markers = new Map();
   const list = value => Array.isArray(value) ? value : [];
   const text = value => typeof value === 'string' ? value : '';
@@ -58,6 +58,87 @@
       const letter = String.fromCharCode(65 + i), name = text(scenario.label).replace(new RegExp('^' + letter + '(?:案)?\\s*[:：]\\s*'), '');
       return { label: letter + '案' + (name ? '：' + name : ''), count: active.length, nearest: measured[0] || null };
     });
+  }
+  function workSignature(work) { const copy = JSON.parse(JSON.stringify(work)); delete copy.exportedAt; delete copy.viewPreferences; delete copy.selectedScenario; return JSON.stringify(copy); }
+  function registryHash(value) { let a = 2166136261, b = 5381; for (let i = 0; i < value.length; i++) { a = Math.imul(a ^ value.charCodeAt(i), 16777619) >>> 0; b = (Math.imul(b, 33) ^ value.charCodeAt(i)) >>> 0; } return a.toString(16) + '-' + b.toString(16); }
+  function comparisonWork(before, bundle) {
+    if (!before || before.schemaVersion !== 13 || before.municipalityKey !== 'nakama') throw Error('中間市の作業を開いてから比較を開始してください。');
+    const verified = validate(bundle), stops = verified.stops.filter(s => point(s) && !s.excludeFromNearby);
+    if (!stops.length) throw Error('比較に使える実MPの座標がありません。');
+    const work = JSON.parse(JSON.stringify(before));
+    const points = stops.map(stop => {
+      const link = { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, coordinateBasis: ('応募版の公開台帳 ' + text(verified.updatedAt) + '／' + text(stop.coordinateBasis)).slice(0, 1000) };
+      link.key = JSON.stringify([link.municipality, link.service, link.mpId]);
+      return { id: 'field-' + registryHash(link.key), name: ('MP ' + stop.id + ' ' + stop.name).slice(0, 120), lat: stop.lat, lon: stop.lon, z: null, active: true, source: 'field_registry_coordinate', originalCoordinate: { lat: stop.lat, lon: stop.lon }, projectionOffsetM: null, placementBasis: 'registered_coordinate_unprojected', fieldRegistryLink: link };
+    });
+    work.scenarios = ['A', 'B', 'C'].map((id, i) => ({ id, label: i ? '実位置' + points.length + '地点から検討する案' : '登録済み実MP ' + points.length + '地点の基準案', activeStopIds: [], customStops: JSON.parse(JSON.stringify(points)) }));
+    work.selectedScenario = 0; work.parameters.uphillWeight = 0; work.evaluationMode = 'mp';
+    work.learningRecord = null; work.decisionNote = null; work.recordKinds = []; work.countPlanning = null;
+    if (work.expansionWork) work.expansionWork.workflow = null;
+    if (work.accessPolicy) { work.accessPolicy.coverage = 'partial'; work.accessPolicy.coverageFingerprint = null; }
+    work.accessPolicyPending = false; work.accessDraft = null;
+    work.notice = '登録済み実MPのみの部分的な配置比較。元座標を保持し標高は欠測。徒歩経路、停車・横断の安全性、全213地点の現況評価を保証しない。';
+    return work;
+  }
+  async function comparisonContext() {
+    if (!api.publicMpComparison) throw Error('比較開始の部品を読み込めません。ページを更新してください。');
+    api.publicMpComparison.assertReady(); await ensureRegion(); api.publicMpComparison.assertReady();
+    return api.getState();
+  }
+  async function saveComparisonWork() {
+    try {
+      const current = await comparisonContext();
+      api.expansion.downloadFile(comparisonBackup ? '実位置で編集中の比較作業.json' : '実位置比較の開始前の作業.json', JSON.stringify(current, null, 2));
+      savedWorkSignature = workSignature(current); status('作業JSONの保存リンクを作成しました。端末にできたファイルを確認してください。');
+    } catch (e) { status(e.message, true); }
+  }
+  async function startComparison() {
+    if (comparisonBusy || comparisonBackup || !data) return;
+    comparisonBusy = true; renderComparison();
+    try {
+      const before = await comparisonContext();
+      if (api.getEditState().dirty && savedWorkSignature !== workSignature(before)) throw Error('現在の中間市の作業に未保存の変更があります。「開始前の作業JSONを保存」を押してから開始してください。');
+      const next = comparisonWork(before, data);
+      comparisonBackup = before;
+      await api.publicMpComparison.apply(next, before);
+      savedWorkSignature = '';
+      status('登録済み実位置 ' + next.scenarios[0].customStops.length + '地点をA・B・C案へ反映しました。開始前の作業は、このページを閉じるまで復元できます。');
+      const result = api.workspace.navigate('compare', { audience: 'municipal' });
+      if (result && result.ok === false) status(result.reason, true);
+    } catch (e) {
+      if (comparisonBackup) { try { if (workSignature(api.getState()) === workSignature(comparisonBackup)) comparisonBackup = null; } catch (_) { /* Keep the recovery snapshot if the state cannot be read. */ } }
+      status(e.message + (comparisonBackup ? ' 開始前の作業を保管しています。保存・復元ボタンを利用できます。' : ''), true);
+    }
+    finally { comparisonBusy = false; renderComparison(); renderPlans(); }
+  }
+  async function restoreComparison() {
+    if (comparisonBusy || !comparisonBackup) return;
+    comparisonBusy = true; renderComparison();
+    try {
+      const current = await comparisonContext();
+      if (api.getEditState().dirty && savedWorkSignature !== workSignature(current)) throw Error('現在の比較作業を残すため「現在の比較作業JSONを保存」を押してから復元してください。');
+      await api.publicMpComparison.apply(comparisonBackup, current);
+      comparisonBackup = null; savedWorkSignature = ''; status('実位置比較を始める前の中間市の作業へ戻しました。');
+    } catch (e) { status(e.message, true); }
+    finally { comparisonBusy = false; renderComparison(); renderPlans(); }
+  }
+  function renderComparison() {
+    if (!ui) return;
+    const count = data ? data.stops.filter(s => point(s) && !s.excludeFromNearby).length : 0;
+    ui.startComparison.textContent = '取得済み' + count + '地点の位置で比較を開始';
+    ui.startComparison.disabled = !count || comparisonBusy || !!comparisonBackup;
+    ui.saveComparison.disabled = comparisonBusy;
+    ui.saveComparison.textContent = comparisonBackup ? '現在の比較作業JSONを保存' : '開始前の作業JSONを保存';
+    ui.restoreComparison.hidden = !comparisonBackup; ui.restoreComparison.disabled = comparisonBusy;
+    const total = data && Number.isInteger(data.totalPlanned) ? data.totalPlanned : null;
+    const remaining = total === null ? '' : ' 全' + total + '地点のうち比較位置未収録・除外 ' + Math.max(0, total - count) + '地点。';
+    ui.comparisonNote.textContent = 'A・B・C案を同じ登録済み実MPから始めます。初期213仮配置は計算対象から外して保管します。位置を道路上へ移さず、標高は欠測のまま、上り重み0の道路距離で開始します。道路への接続範囲外は未評価です。' + remaining + '市全体の現況評価ではありません。';
+    if (ui.comparisonBanner) {
+      let summary; try { summary = api.getRegionSummary(); } catch (_) { return; }
+      const included = summary.key === 'nakama' ? list(summary.scenarios).map(s => list(s.customStops).filter(p => p.active !== false && p.source === 'field_registry_coordinate').length) : [];
+      ui.comparisonBanner.hidden = !included.some(Boolean);
+      ui.comparisonBannerText.textContent = '台帳由来の位置を計算に使用：' + included.map((n, i) => String.fromCharCode(65 + i) + '案 ' + n + '地点').join(' ／ ') + '。位置の出典は各候補の台帳対応情報に保持します。標高欠測の接続は上り重みが0より大きい場合に未評価になります。' + remaining + '市全体の現況評価ではなく、登録範囲での比較です。';
+    }
   }
   function el(tag, attrs, value) {
     const node = global.document.createElement(tag);
@@ -143,9 +224,9 @@
     const table = el('table', { class: 'lg-table' }), head = el('thead'), row = el('tr');
     for (const title of ['配置案', '案内とは別の配置点', '施設代表点との最短の直線距離']) row.append(el('th', { scope: 'col' }, title));
     head.append(row); table.append(head); const body = el('tbody');
-    for (const result of planDistances(facility, summary)) { const tr = el('tr'); tr.append(el('th', { scope: 'row' }, result.label), el('td', {}, result.count + '地点'), el('td', {}, result.nearest ? metres(result.nearest.distanceM) + ' ／ 配置点 ' + result.nearest.stop.id : '比較できる配置点なし')); body.append(tr); }
+    for (const result of planDistances(facility, summary)) { const tr = el('tr'), stop = result.nearest && result.nearest.stop; tr.append(el('th', { scope: 'row' }, result.label), el('td', {}, result.count + '地点'), el('td', {}, stop ? metres(result.nearest.distanceM) + ' ／ ' + (stop.fieldRegistryLink ? '実MP ' + stop.fieldRegistryLink.mpId : '配置点 ' + stop.id) : '比較できる配置点なし')); body.append(tr); }
     table.append(body); const scroll = el('div', { class: 'lg-table-scroll' }); scroll.append(table); ui.plans.append(scroll);
-    ui.plans.append(note('上表は現在のA・B・C案の配置点との比較です。初期213地点は計算した仮配置で、実MP169地点と同じ番号でも結び付けません。道路距離・人口・標高を用いる既存の比較は、施設評価点として追加した後に確認できます。'));
+    ui.plans.append(note('上表は現在のA・B・C案の配置点との比較です。初期213地点は計算した仮配置です。「取得済み位置で比較を開始」を選ぶと、実MPを別の候補として計算に使用します。道路距離・人口・標高を用いる既存の施設比較は、施設評価点として追加した後に確認できます。'));
     ui.plans.append(button('施設評価点の入力欄へ引き継ぐ', () => prepareFacility(facility)), button('A・B・C案の比較画面を開く', () => { const result = api.workspace.navigate('compare', { audience: 'municipal' }); if (result && !result.ok) status(result.reason, true); }));
   }
   function prepareFacility(facility) {
@@ -227,6 +308,9 @@
     const statusNode = el('p', { class: 'lg-note', role: 'status', 'aria-live': 'polite' }, '公開データを読み込んでいます…');
     const summary = el('p', { class: 'lg-summary' });
     const source = note(''), refreshButton = button('公開収録データを更新', () => refresh());
+    const comparisonControls = el('section', { class: 'lg-comparison-controls' }), comparisonNote = note('');
+    const startComparisonButton = button('実位置で比較を開始', startComparison), saveComparisonButton = button('開始前の作業JSONを保存', saveComparisonWork), restoreComparisonButton = button('開始前の作業へ戻す', restoreComparison);
+    comparisonControls.append(el('h3', {}, '担当者向け：取得済みの位置を配置計算に反映'), comparisonNote, note('開始すると現在の中間市の3案を置き換えます。現在の作業はJSONで保存でき、開始後はページを閉じるまで復元できます。元の学習・判断・件数調整記録は退避し、新しい比較の実績には引き継ぎません。'), saveComparisonButton, startComparisonButton, restoreComparisonButton);
     const searchLabel = el('label', { class: 'lg-search-label' }, '施設名・住所・旧名から選ぶ'), search = el('input', { type: 'search', id: 'lg-search', placeholder: '例：イオン、なかま病院、中間南小学校' }); searchLabel.append(search);
     const searchCount = el('p', { class: 'lg-note', role: 'status' }), choices = el('div', { class: 'lg-choices' }), facility = el('section', { class: 'lg-facility' });
     const candidatesHost = el('div', { class: 'lg-cards' }), nearbyHost = el('div', { class: 'lg-cards' }), plans = el('div', { class: 'lg-plans' });
@@ -235,7 +319,7 @@
     staff.addEventListener('toggle', () => { if (staff.open && data) renderPlans(); });
     const mapLabel = el('label', { class: 'lg-map-toggle' }), mapCheck = el('input', { type: 'checkbox' }); mapCheck.checked = true;
     mapLabel.append(mapCheck, global.document.createTextNode('配置検討の地図に実MPの参考位置を表示（青緑の丸）'));
-    host.append(el('p', { class: 'lg-eyebrow' }, 'のるーとなかま / 現地資料と施設'), heading, intro, summary, source, statusNode, refreshButton, searchLabel, searchCount, choices, facility, el('h3', {}, '周辺MPの確認候補'), note('事前調査で挙がった候補です。施設入口からの最寄り・徒歩経路として確定した一覧ではありません。'), candidatesHost, nearDetails, staff, mapLabel);
+    host.append(el('p', { class: 'lg-eyebrow' }, 'のるーとなかま / 現地資料と施設'), heading, intro, summary, source, statusNode, refreshButton, comparisonControls, searchLabel, searchCount, choices, facility, el('h3', {}, '周辺MPの確認候補'), note('事前調査で挙がった候補です。施設入口からの最寄り・徒歩経路として確定した一覧ではありません。'), candidatesHost, nearDetails, staff, mapLabel);
     const dialog = el('dialog', { class: 'lg-dialog', 'aria-labelledby': 'lg-detail-title' }), detailTitle = el('h2', { id: 'lg-detail-title' }), detail = el('div');
     const dialogHead = el('div', { class: 'lg-dialog-heading' }); dialogHead.append(detailTitle, button('閉じる', closeDialog)); dialog.append(dialogHead, detail); dialog.hidden = true; global.document.body.append(dialog);
     const canvas = global.document.getElementById('planner-map');
@@ -245,22 +329,27 @@
     if (mapCaption) {
       mapCaption.replaceChildren(); const label = el('label'); mapCaptionCheck = el('input', { type: 'checkbox' }); mapCaptionCheck.checked = enabled;
       label.append(mapCaptionCheck, global.document.createTextNode('実MPの参考位置を表示（青緑の丸）'));
-      mapCaption.append(label, button('施設・実MP・写真を見る', openHome), note('中間市の初期213地点は計算した仮配置です。実MPは別のレイヤーで表示し、配置の計算には加えません。'));
+      mapCaption.append(label, button('施設・実MP・写真を見る', openHome), note('中間市の初期213地点は計算した仮配置です。実MPの案内レイヤーは独立しています。「取得済み位置で比較を開始」を選ぶと計算にも使用します。'));
       mapCaptionCheck.addEventListener('change', () => { enabled = mapCaptionCheck.checked; mapCheck.checked = enabled; draw(); });
     }
-    ui = { host, heading, status: statusNode, summary, source, refresh: refreshButton, search, searchCount, choices, facility, candidates: candidatesHost, nearby: nearbyHost, plans, mapCheck, mapCaption, dialog, detailTitle, detail };
+    const comparisonCards = global.document.getElementById('scenario-cards'), comparisonBanner = el('div', { class: 'lg-comparison-banner' }), comparisonBannerText = note('');
+    comparisonBanner.append(comparisonBannerText, button('開始前の保存・復元と実MPの出典を見る', openHome)); comparisonBanner.hidden = true;
+    if (comparisonCards) comparisonCards.insertAdjacentElement('beforebegin', comparisonBanner);
+    ui = { host, heading, status: statusNode, summary, source, refresh: refreshButton, search, searchCount, choices, facility, candidates: candidatesHost, nearby: nearbyHost, plans, mapCheck, mapCaption, dialog, detailTitle, detail, startComparison: startComparisonButton, saveComparison: saveComparisonButton, restoreComparison: restoreComparisonButton, comparisonNote, comparisonBanner, comparisonBannerText };
+    renderComparison();
     search.addEventListener('input', renderChoices); mapCheck.addEventListener('change', () => { enabled = mapCheck.checked; if (mapCaptionCheck) mapCaptionCheck.checked = enabled; draw(); });
     dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); });
     global.document.querySelectorAll('[data-landmark-open]').forEach(b => b.addEventListener('click', openHome));
     global.addEventListener('resize', () => draw());
     global.document.addEventListener('noriba-pilot-region-changed', () => { lastDraw = null; for (const marker of markers.values()) marker.hidden = true; if (data) renderPlans(); });
     global.document.addEventListener('noriba-pilot-work-changed', () => { if (data) renderPlans(); });
+    global.document.addEventListener('noriba-expansion-changed', renderComparison);
     return true;
   }
   function refresh() {
     if (!ui) return Promise.resolve(false);
     if (refreshing) return refreshing;
-    closeDialog(); data = null; selectedStop = '';
+    closeDialog(); data = null; selectedStop = ''; renderComparison();
     for (const marker of markers.values()) marker.remove(); markers.clear();
     for (const node of [ui.facility, ui.candidates, ui.nearby, ui.plans, ui.choices]) node.replaceChildren();
     ui.summary.textContent = '公開収録データを確認中'; ui.source.textContent = ''; ui.searchCount.textContent = '';
@@ -272,7 +361,7 @@
         ui.summary.textContent = '応募版の実MP ' + data.stops.length + '地点 ／ 座標 ' + located + '地点 ／ 写真 ' + withPhoto + '地点 ／ 公開動画リンク ' + withVideo + '地点 ／ 施設 ' + data.facilities.length + '件';
         status('台帳更新：' + (text(data.updatedAt) || '未記録') + '。実MPの資料と、配置検討の初期213仮配置は別のデータです。');
         ui.source.textContent = text(data.sourceNote);
-        renderChoices(); renderFacility(); if (api.publicWaitingMap) api.publicWaitingMap.refresh(); return true;
+        renderChoices(); renderFacility(); renderComparison(); if (api.publicWaitingMap) api.publicWaitingMap.refresh(); return true;
       } catch (error) { ui.summary.textContent = '公開収録データは未読込です'; status((error.name === 'AbortError' ? '公開データの読込が時間内に完了しませんでした。' : error.message) + '「公開収録データを更新」で再試行してください。', true); return false; }
       finally { ui.refresh.disabled = false; ui.search.disabled = !data; refreshing = null; }
     })(); return refreshing;
@@ -281,6 +370,6 @@
     if (loading) return loading; api = planner; if (!mount()) return Promise.resolve(false);
     loading = refresh(); return loading;
   }
-  const exported = Object.freeze({ init, refresh, draw, validate, distance, nearby, candidates, safeURL, planDistances, point });
+  const exported = Object.freeze({ init, refresh, draw, validate, distance, nearby, candidates, safeURL, planDistances, point, comparisonWork, workSignature });
   global.LandmarkGuide = exported; if (typeof module === 'object' && module.exports) module.exports = exported;
 })(typeof window !== 'undefined' ? window : globalThis);
