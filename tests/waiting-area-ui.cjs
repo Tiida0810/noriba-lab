@@ -1,4 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+require('../field/mp-field-registry.js');
 const repo=path.resolve(__dirname,'..'),M=require(path.join(repo,'field/waiting-area-model.js')),UI=require(path.join(repo,'field/waiting-area-ui.js'));
 const stops=M.catalog(JSON.parse(fs.readFileSync(path.join(repo,'public-data/udc2026.json'),'utf8')));
 const pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+yOWQAAAAASUVORK5CYII=';
@@ -52,6 +53,33 @@ test('photo replacement resets geometry/evidence but preserves the selected MP; 
 test('unreadable storage permits creating a JSON record without pretending existing records are absent',async()=>{
   const storage=store();storage.get=async()=>{throw Error('端末保存を利用できません');};const {editor}=session({store:storage});
   await editor.select('513');assert.equal(editor.snapshot().record.stop.id,'513');assert.match(editor.snapshot().storageWarning,/保存済み記録を確認できない/);assert.equal(editor.snapshot().revision,0);
+});
+
+test('reusing a registered photo preserves bytes and position but clears the previous photo annotations',async()=>{
+  const {editor,storage}=session(),old=record('641');
+  Object.assign(old,{landmark:'前の目印',description:'前の写真の説明',confirmation:'recorded',confirmedBy:'担当',confirmedAt:'2026-11-30',confirmationSource:'前の確認'});
+  await editor.importFrom(async()=>JSON.stringify(old));
+  const media={url:pixel,name:'既存.png',mime:'image/png',capturePosition:{lat:33.81,lon:130.73,observedAt:'2026-11-22',basis:'元の記録'},processingNote:'既存の処理説明'};
+  const beforeMedia=clone(media);
+  await editor.replacePhoto({stopId:'641'},async()=>({media,width:1,height:1,photoDate:'2026-11-21'}));
+  const next=editor.snapshot().record;
+  assert.equal(next.photo.dataUrl,pixel);assert.deepEqual(next.photo.capturePosition,media.capturePosition);assert.equal(next.photo.processingNote,media.processingNote);assert.equal(next.photoDate,'2026-11-21');
+  assert.equal(next.landmark,'');assert.equal(next.description,'');assert.equal(next.confirmation,'unconfirmed');assert.equal(next.confirmedBy,'');assert.deepEqual(next.polygon.points,[]);
+  assert.deepEqual(media,beforeMedia);assert.equal(storage.rows.size,0);
+});
+
+test('registered photo preparation locks MP changes and retains the old record when decoding fails',async()=>{
+  const {editor}=session();await editor.importFrom(async()=>JSON.stringify(record('641')));const before=editor.snapshot();
+  let rejectPhoto;const loading=editor.replacePhoto({},()=>new Promise((_,reject)=>{rejectPhoto=reject;}));
+  assert.equal(editor.snapshot().busy,true);await assert.rejects(editor.select('625'),/処理/);assert.throws(()=>editor.mutate(r=>r.landmark='別の内容'),/処理/);
+  rejectPhoto(Error('登録写真を開けません'));await assert.rejects(loading,/登録写真/);assert.deepEqual(editor.snapshot(),before);
+});
+
+test('declining photo replacement does not read the candidate or change the previous record',async()=>{
+  const {editor}=session({ask:()=>false});await editor.select('641');
+  await editor.replacePhoto({},async()=>({media:{url:pixel},width:1,height:1}));const before=editor.snapshot();let reads=0;
+  assert.equal(await editor.replacePhoto({},async()=>{reads++;return {media:{url:pixel},width:1,height:1};}),false);
+  assert.equal(reads,0);assert.deepEqual(editor.snapshot(),before);
 });
 test('photo clicks bubble from the image, empty SVG and drawn SVG child to one shared stage listener',()=>{
   class Node extends EventTarget { constructor(parent=null){super();this.parent=parent;} dispatchEvent(event){const result=super.dispatchEvent(event);if(event.bubbles&&this.parent)this.parent.dispatchEvent(event);return result;} }

@@ -57,3 +57,46 @@ test('公開169地点を写真なしの選択用カタログに変換し、撮�
   assert.equal(picked.name,'中間南小学校');assert.equal(picked.confirmation,'unconfirmed');assert.equal(picked.photo,null);assert.match(picked.coordinateBasis,/現地で未照合/);assert.equal(JSON.stringify(raw),before);
   assert.throws(()=>Catalog.fromPublicData({schemaVersion:1,stops:[{name:'番号なし',lat:33,lon:130}]}),/番号/);
 });
+
+test('既存写真のバイトと位置メタデータを保ち、PC再取込では写真を増やさず範囲だけ更新する',()=>{
+  const first=record('641'),fields=M.toCapture(first).entries[0].fields;
+  const media={...fields.photo,name:'既存の南小学校.png',mime:'image/png',capturePosition:{lat:33.8151,lon:130.7382,observedAt:'2026-11-22',basis:'写真を登録したときの位置記録'},processingNote:'既存の表示用コピー・元画像は別保管'};
+  const base=Registry.upsert(Registry.empty(),{...fields,photo:media}),before=Registry.stringify(base);
+  const edited=record('641');edited.photo={dataUrl:media.url,width:1,height:1,name:media.name,mime:media.mime,capturePosition:media.capturePosition,processingNote:media.processingNote};
+  edited.polygon.points=[{x:.2,y:.3},{x:.7,y:.3},{x:.7,y:.6}];
+  const restored=M.parse(JSON.stringify(edited),stops),bundle=M.toCapture(restored),incoming=bundle.entries[0].fields.photo;
+  assert.equal(restored.photo.dataUrl,media.url);assert.equal(incoming.url,media.url);assert.equal(incoming.name,media.name);assert.equal(incoming.mime,media.mime);assert.equal(incoming.processingNote,media.processingNote);assert.deepEqual(incoming.capturePosition,media.capturePosition);
+  assert.equal(restored.photoDate,'');assert.equal(bundle.entries[0].fields.observedAt,'');assert.equal(incoming.waitingArea.confirmation,'unconfirmed');
+  const result=importCapture(base,bundle);assert.equal(result.preview.summary.photosAdded,0);assert.equal(result.preview.summary.waitingAreasUpdated,1);assert.equal(result.workspace.records[0].additionalPhotos.length,0);assert.equal(result.workspace.records[0].photo.url,media.url);assert.deepEqual(result.workspace.records[0].photo.capturePosition,media.capturePosition);assert.deepEqual(result.workspace.records[0].photo.waitingArea.polygon,edited.polygon.points);
+  assert.equal(Registry.stringify(base),before);assert.equal(importCapture(result.workspace,bundle).preview.summary.waitingAreasUpdated,0);
+});
+
+test('写真の任意メタデータは台帳と同じ制限で検証し、不正な位置や長すぎる説明を保持しない',()=>{
+  const original={dataUrl:pixel,width:1,height:1,name:'写'.repeat(240),mime:'IMAGE/PNG',processingNote:'説'.repeat(500),capturePosition:{lat:'33.8',lon:'130.7',observedAt:'2026-11-22',basis:'根'.repeat(500)}};
+  const normalized=M.normalizePhoto(original),expected=Registry.normalizeRecord({municipality:'中間市',service:'のるーとなかま',mpId:'641',name:'検証',photo:{...original,url:pixel}}).photo;
+  for(const key of ['name','mime','capturePosition','processingNote'])assert.deepEqual(normalized[key],expected[key]);
+  assert.equal(original.capturePosition.lat,'33.8');assert.equal(normalized.dataUrl,pixel);
+  for(const patch of [{name:'写'.repeat(241)},{processingNote:'説'.repeat(501)},{processingNote:{}},{capturePosition:{lat:91,lon:130}},{capturePosition:{lat:33,lon:null}},{capturePosition:{lat:33,lon:130,observedAt:'2026-02-30'}}])assert.throws(()=>M.normalizePhoto({...original,...patch}));
+});
+
+test('旧写真JSON形状を維持し、選択元の待つ範囲・確認根拠・外部URLは写真メタデータへ取り込まない',()=>{
+  const old=record('607');assert.deepEqual(M.parse(JSON.stringify(old)),old);assert.deepEqual(M.normalizePhoto(old.photo),old.photo);
+  const incoming={...old.photo,name:'既存写真.png',waitingArea:{polygon:[{x:0,y:0},{x:1,y:0},{x:1,y:1}],confirmation:'field',confirmedBy:'古い確認者',confirmedAt:'2026-11-22',confirmedSource:'古い回答'},confirmedBy:'旧根拠',sourceUrl:'https://example.com/private.png'};
+  const normalized=M.normalizePhoto(incoming);assert.deepEqual(Object.keys(normalized).sort(),['dataUrl','height','name','width']);
+  old.photo=normalized;const exported=M.toCapture(old).entries[0].fields.photo;assert.equal(exported.waitingArea.confirmation,'unconfirmed');assert.equal(exported.waitingArea.confirmedBy,'');assert.equal(exported.waitingArea.confirmedSource,'');assert.equal(exported.waitingArea.photoDate,'');assert.equal(exported.sourceUrl,undefined);
+});
+
+test('旧サービス表記の写真は元の台帳キーへ戻し、同じMPの別レコードを作らない',()=>{
+  const v=record('641'),original=M.toCapture(v).entries[0].fields;
+  const base=Registry.upsert(Registry.empty(),{...original,service:'のるーと中間'}),key=base.records[0].key;
+  v.photo.sourceService='のるーと中間';v.polygon.points=[{x:.2,y:.3},{x:.7,y:.3},{x:.7,y:.6}];
+  const roundtrip=M.parse(JSON.stringify(v),stops);assert.equal(roundtrip.stop.service,'のるーとなかま');assert.equal(roundtrip.photo.sourceService,'のるーと中間');
+  const bundle=M.toCapture(roundtrip),fields=bundle.entries[0].fields;assert.equal(fields.service,'のるーと中間');assert.equal(fields.municipality,'中間市');assert.equal(fields.mpId,'641');assert.equal(fields.photo.sourceService,undefined);
+  const result=importCapture(base,bundle);assert.equal(result.preview.summary.added,0);assert.equal(result.preview.summary.photosAdded,0);assert.equal(result.preview.summary.waitingAreasUpdated,1);assert.equal(result.workspace.records.length,1);assert.equal(result.workspace.records[0].key,key);
+});
+
+test('保存元サービス名は中間市の既知2表記だけを許可し、指定なしは従来のキーを使う',()=>{
+  for(const service of ['別サービス','',null,123,' のるーと中間 '])assert.throws(()=>M.normalizePhoto({...record().photo,sourceService:service}),/サービス名/);
+  const canonical=record();canonical.photo.sourceService='のるーとなかま';assert.equal(M.toCapture(canonical).entries[0].fields.service,'のるーとなかま');
+  const old=record();assert.equal(M.parse(JSON.stringify(old)).photo.sourceService,undefined);assert.equal(M.toCapture(old).entries[0].fields.service,'のるーとなかま');
+});

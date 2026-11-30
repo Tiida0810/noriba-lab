@@ -17,7 +17,23 @@
     if(Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p.x*q.y-q.x*p.y;},0))/2<0.0002)return false;
     for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){if(j===i+1||i===0&&j===points.length-1)continue;if(intersects(points[i],points[(i+1)%points.length],points[j],points[(j+1)%points.length]))return false;}return true;
   }
-  function photo(raw){object(raw,'写真');const match=typeof raw.dataUrl==='string'&&raw.dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/);if(!match||raw.dataUrl.length>MAX_BYTES||match[2].length%4||!Number.isInteger(raw.width)||!Number.isInteger(raw.height)||raw.width<1||raw.height<1||raw.width>4096||raw.height>4096)throw Error('写真の形式・サイズを確認してください。');let bytes;try{bytes=global.atob(match[2]);}catch(_){throw Error('写真のデータを読み込めません。');}if(!(match[1]==='jpeg'?bytes.startsWith('\xff\xd8\xff'):match[1]==='png'?bytes.startsWith('\x89PNG\r\n\x1a\n'):bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP'))throw Error('写真の形式が一致しません。');return {dataUrl:raw.dataUrl,width:raw.width,height:raw.height};}
+  const PHOTO_METADATA=['name','mime','capturePosition','processingNote'];
+  function photo(raw){
+    object(raw,'写真');const match=typeof raw.dataUrl==='string'&&raw.dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
+    if(!match||raw.dataUrl.length>MAX_BYTES||match[2].length%4||!Number.isInteger(raw.width)||!Number.isInteger(raw.height)||raw.width<1||raw.height<1||raw.width>4096||raw.height>4096)throw Error('写真の形式・サイズを確認してください。');
+    let bytes;try{bytes=global.atob(match[2]);}catch(_){throw Error('写真のデータを読み込めません。');}
+    if(!(match[1]==='jpeg'?bytes.startsWith('\xff\xd8\xff'):match[1]==='png'?bytes.startsWith('\x89PNG\r\n\x1a\n'):bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP'))throw Error('写真の形式が一致しません。');
+    const out={dataUrl:raw.dataUrl,width:raw.width,height:raw.height};
+    if(raw.sourceService!==undefined){if(!['のるーとなかま','のるーと中間'].includes(raw.sourceService))throw Error('元の写真のサービス名を確認してください。');out.sourceService=raw.sourceService;}
+    if(PHOTO_METADATA.some(key=>raw[key]!==undefined)){
+      const C=global.MPFieldRegistry;if(!C)throw Error('写真台帳の検証部品を読み込めません。');
+      const media={url:raw.dataUrl};for(const key of PHOTO_METADATA)if(raw[key]!==undefined)media[key]=raw[key];
+      // Reuse the registry's media validation without importing the old photo's waiting area or evidence.
+      const normalized=C.normalizeRecord({municipality:'中間市',service:'のるーとなかま',mpId:'photo-validation',name:'写真',photo:media}).photo;
+      for(const key of PHOTO_METADATA)if(raw[key]!==undefined&&normalized[key]!==undefined)out[key]=copy(normalized[key]);
+    }
+    return out;
+  }
   function validate(raw,stops){
     object(raw,'待つ範囲の記録');if(raw.schemaVersion!==1||raw.kind!=='noriba-waiting-photo')throw Error('待つ範囲の記録JSONを選んでください。');let stop=normalizeStop(raw.stop);
     if(stops){const found=stops.find(item=>item.id===stop.id);if(!found)throw Error('このMPは登録済み地点の一覧にありません。');stop=normalizeStop(found);}
@@ -32,8 +48,10 @@
   function parse(source,stops){if(typeof source!=='string'||new TextEncoder().encode(source).length>MAX_BYTES)throw Error('記録JSONは12MiB以内です。');let raw;try{raw=JSON.parse(source.replace(/^\uFEFF/,''));}catch(_){throw Error('JSON形式の記録を選んでください。');}return validate(raw,stops);}
   function resetConfirmation(record){const out=copy(record);out.confirmation='unconfirmed';out.confirmedBy='';out.confirmedAt='';out.confirmationSource='';return out;}
   function toCapture(raw){const record=validate(raw),M=global.FieldCaptureModel;if(!M)throw Error('PC用の保存部品を読み込めません。');const area={polygon:record.polygon.points,photoDate:record.photoDate,landmark:record.landmark,description:record.description,confirmation:record.confirmation==='recorded'?'field':'unconfirmed',confirmedBy:record.confirmedBy,confirmedAt:record.confirmedAt,confirmedSource:record.confirmationSource};const loc=record.stop.referenceLocation;
-    let bundle=M.saveDraft(M.empty(),{municipality:record.stop.municipality,service:record.stop.service,mpId:record.stop.id,name:record.stop.name,lat:loc.lat,lon:loc.lon,coordinateBasis:loc.basis,confirmation:'unconfirmed',notes:record.description,observedAt:'',photo:{url:record.photo.dataUrl,mime:record.photo.dataUrl.slice(5,record.photo.dataUrl.indexOf(';')),name:'MP'+record.stop.id+'-waiting.jpg',waitingArea:area},additionalPhotos:[],video:null});
+    const media={url:record.photo.dataUrl,mime:record.photo.dataUrl.slice(5,record.photo.dataUrl.indexOf(';')),name:'MP'+record.stop.id+'-waiting.jpg',waitingArea:area};
+    for(const key of PHOTO_METADATA)if(record.photo[key]!==undefined)media[key]=copy(record.photo[key]);
+    let bundle=M.saveDraft(M.empty(),{municipality:record.stop.municipality,service:record.photo.sourceService||record.stop.service,mpId:record.stop.id,name:record.stop.name,lat:loc.lat,lon:loc.lon,coordinateBasis:loc.basis,confirmation:'unconfirmed',notes:record.description,observedAt:'',photo:media,additionalPhotos:[],video:null});
     bundle=M.register(bundle,bundle.entries[0].id,{reviewed:true});return bundle;
   }
-  const api=Object.freeze({version:'1.0.0',MAX_BYTES,catalog,normalizeStop,blank,validate,parse,validPolygon,resetConfirmation,toCapture});global.WaitingAreaModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
+  const api=Object.freeze({version:'1.0.0',MAX_BYTES,catalog,normalizeStop,normalizePhoto:photo,blank,validate,parse,validPolygon,resetConfirmation,toCapture});global.WaitingAreaModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
