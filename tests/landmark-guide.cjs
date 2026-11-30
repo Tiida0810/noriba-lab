@@ -60,7 +60,7 @@ test('a replacement error after mutation keeps a usable session recovery snapsho
 test('published data: 169 unique real MPs; candidate references remain distinct', () => {
   const data = guide.validate(source);
   assert.equal(data.stops.length, 169); assert.equal(new Set(data.stops.map(s => s.id)).size, 169);
-  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 6); assert.equal(data.stops.filter(s => s.videos.length).length, 93);
+  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 169); assert.equal(data.stops.reduce((count,s) => count+s.photos.length,0),338); assert.equal(data.stops.filter(s => s.videos.length).length, 93);
 });
 test('missing or string coordinates never become zero coordinates', () => {
   assert.equal(guide.point({lat:null,lon:null}), false); assert.equal(guide.point({lat:'33',lon:'130'}), false);
@@ -81,9 +81,19 @@ test('duplicate IDs and invalid coordinates reject the entire bundle', () => {
 test('media links are restricted to reviewed local images and valid YouTube routes', () => {
   for(const url of ['javascript:alert(1)','https://example.com/x.jpg','public-data/../outside.jpg','public-data/x.svg','data:image/png;base64,AAAA']) assert.equal(guide.safeURL(url,'photo'),'');
   assert(guide.safeURL('public-data/photos/213.jpg','photo'));
+  assert(guide.safeURL('public-data/photos/213-02.jpg','photo','213'));
+  assert(guide.safeURL('public-data/photos/518.jpeg','photo','518'));
+  for(const url of ['public-data/photos/625.jpg','public-data/photos/625-02.jpg','public-data/photos/213-01.jpg','public-data/photos/213-02.jpg?source=x','public-data/photos/213-02.jpg#fragment','public-data/outside/213.jpg']) assert.equal(guide.safeURL(url,'photo','213'),'');
   assert(guide.safeURL('https://www.youtube.com/watch?v=abcdefghijk','video'));
   assert(guide.safeURL('https://youtu.be/abcdefghijk','video'));
   for(const url of ['https://youtube.com.evil.test/watch?v=abcdefghijk','https://www.youtube.com/redirect?q=bad','https://user:pass@www.youtube.com/watch?v=abcdefghijk']) assert.equal(guide.safeURL(url,'video'),'');
+});
+
+test('multiple photographs remain bound to their own MP in the published guide', () => {
+  const fixture={schemaVersion:1,stops:[{id:'213',name:'駅の乗り場',photos:[{url:'public-data/photos/213.jpg'},{url:'public-data/photos/213-02.jpg'},{url:'public-data/photos/214.jpg'},{url:'public-data/photos/214-02.jpg'}],videos:[]}],facilities:[]};
+  const validated=guide.validate(fixture);
+  assert.deepEqual(validated.stops[0].photos.map(p=>p.url),['public-data/photos/213.jpg','public-data/photos/213-02.jpg']);
+  assert.equal(fixture.stops[0].photos.length,4);
 });
 test('scenario distances only use the active scenario coordinates, never the real-MP registry', () => {
   const f={lat:33,lon:130}, summary={key:'nakama',stops:[{id:'513',lat:33,lon:131},{id:'off',lat:33,lon:130}],scenarios:[{label:'test',activeStopIds:['513'],customStops:[{id:'custom',lat:33,lon:130.1,active:true},{id:'inactive',lat:33,lon:130,active:false}]}]};

@@ -5,6 +5,16 @@
   const FIELDS = ['photoDate', 'landmark', 'description', 'confirmation', 'confirmedBy', 'confirmedAt', 'confirmationSource'];
   const copy = value => JSON.parse(JSON.stringify(value));
 
+  function catalogSummary(publicData, stops) {
+    const ids = new Set(stops.map(stop => stop.id)), photos = new Set();
+    for (const row of publicData.stops || []) {
+      if (!ids.has(String(row.id)) || row.active === false || row.archived === true || row.prototype === true || row.planLink && row.planLink.prototype === true) continue;
+      const path = new RegExp('^public-data/photos/' + row.id + '(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$', 'i');
+      for (const photo of Array.isArray(row.photos) ? row.photos : []) if (photo && typeof photo.url === 'string' && path.test(photo.url)) photos.add(photo.url);
+    }
+    return '登録済み ' + stops.length + '地点・公開写真 ' + photos.size + '枚。地点を選ぶと登録写真を表示します。全市の乗り場を網羅した一覧ではありません。';
+  }
+
   function updatePublicLink(link, status, stop) {
     const available = PUBLIC_REGISTRATION_READY && stop && typeof stop.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(stop.id);
     link.hidden = !available;
@@ -217,14 +227,18 @@
         photos.forEach((candidate, index) => {
           const card = element('figure', { class: 'wa-photo-choice' });
           const img = element('img', { src: candidate.url, alt: 'MP ' + stop.id + ' の登録写真 ' + (index + 1), loading: 'lazy' });
-          const caption = element('figcaption', {}, candidate.sourceLabel + (candidate.photoDate ? ' ／ 撮影日 ' + candidate.photoDate : ' ／ 撮影日未記録'));
+          const caption = element('figcaption');
+          const title = element('strong', { class: 'wa-photo-title' }, candidate.name || 'MP ' + stop.id + ' の登録写真');
+          const source = element('span', { class: 'wa-photo-source' }, candidate.sourceLabel + ' ／ ' + (candidate.role === 'additional' ? '追加写真' : '代表写真') + (candidate.photoDate ? ' ／ 撮影日 ' + candidate.photoDate : ' ／ 撮影日未記録'));
+          caption.append(title, source);
+          if (candidate.warning) caption.append(element('p', { class: 'wa-notice' }, candidate.warning));
           const button = element('button', { type: 'button', 'aria-label': '登録写真' + (index + 1) + 'を使う' }, 'この写真を使う');
           img.addEventListener('error', () => { img.alt = '写真のプレビューを表示できません。'; });
           button.addEventListener('click', () => run(async () => {
             const current = session.snapshot();
             if (photoLoading || token !== photoToken || !current.record || current.record.stop.id !== candidate.stopId) throw Error('現在のMPの写真一覧を更新してから選んでください。');
             const changed = await session.replacePhoto(candidate, item => global.WaitingPhotoLoader.prepare(item));
-            if (changed) { say('MP ' + candidate.stopId + ' の登録済み写真を読み込みました。元の写真・台帳は変更していません。下の写真に範囲の候補を描いてください。'); $('wa-stage').scrollIntoView({ block: 'center', behavior: 'auto' }); }
+            if (changed) { say('MP ' + candidate.stopId + ' の登録済み写真を読み込みました。元の写真・台帳は変更していません。下の写真に範囲の候補を描いてください。' + (candidate.warning ? ' ' + candidate.warning : '')); $('wa-stage').scrollIntoView({ block: 'center', behavior: 'auto' }); }
           }));
           card.append(img, caption, button); $('wa-photo-choices').append(card);
         });
@@ -283,7 +297,7 @@
         photoSources = global.WaitingPhotoSources.create({ publicData });
         session = createSession({ model, store, stops, ask: message => global.confirm(message), verifyPhoto, onChange: reason => { if (['select', 'photo', 'import'].includes(reason)) { selectedPoint = -1; overlayVisible = true; } render(); } });
         ready = true; renderCatalog(); render();
-        $('wa-catalog-status').textContent = '登録済み ' + stops.length + '地点から選べます。全市の乗り場を網羅した一覧ではありません。';
+        $('wa-catalog-status').textContent = catalogSummary(publicData, stops);
         say('記録を作る地点を選んでください。番号は初期選択していません。');
         await refreshSaved();
       } catch (error) { say(error.message || '地点一覧を読み込めませんでした。', true); $('wa-retry').hidden = false; $('wa-retry').disabled = false; }
@@ -291,7 +305,7 @@
     $('wa-retry').addEventListener('click', () => run(loadCatalog));
     await loadCatalog();
   }
-  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, init });
+  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, catalogSummary, init });
   global.WaitingAreaUI = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (global.document) { if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', init, { once: true }); else init(); }

@@ -118,3 +118,18 @@ test('clearing or invalidating a selected MP removes the previously prepared man
   UI.updatePublicLink(link,status,null);assert.equal(link.hidden,true);assert.equal(link.href,undefined);
   UI.updatePublicLink(link,status,{id:'641&other=1'});assert.equal(link.hidden,true);assert.equal(link.href,undefined);
 });
+
+test('catalog summary counts all registered photos dynamically and keeps the incomplete-city scope visible',()=>{
+  const data={stops:stops.map(stop=>({id:stop.id,locationReviewRequired:stop.id==='205',photos:[{url:'public-data/photos/'+stop.id+'.jpg'},{url:'public-data/photos/'+stop.id+'-02.jpg'}]}))};
+  assert.equal(stops.length,169);const summary=UI.catalogSummary(data,stops);assert.match(summary,/169地点・公開写真 338枚/);assert.match(summary,/全市.*網羅した一覧ではありません/);
+  data.stops[0].photos.push({url:data.stops[0].photos[0].url},{url:'https://example.com/a.jpg'},{url:'public-data/photos/999.jpg'});
+  assert.equal(UI.catalogSummary(data,stops),summary);
+});
+
+test('MP109 can use either selected photo without inheriting old geometry, evidence or another MP',async()=>{
+  const {editor}=session();await editor.select('109');
+  await editor.replacePhoto({url:'109.jpg'},async()=>({media:{url:pixel,name:'109 看板'},width:1,height:1}));
+  editor.mutate(r=>{r.polygon={space:'normalized-photo',closed:true,points:[{x:.1,y:.1},{x:.8,y:.1},{x:.1,y:.8}]};r.landmark='旧写真の目印';r.confirmation='recorded';r.confirmedBy='以前の確認';});
+  await editor.replacePhoto({url:'109-02.jpg'},async()=>({media:{url:pixel,name:'109 周辺'},width:1,height:1}));
+  const r=editor.snapshot().record;assert.equal(r.stop.id,'109');assert.equal(r.photo.name,'109 周辺');assert.equal(r.polygon.closed,false);assert.deepEqual(r.polygon.points,[]);assert.equal(r.landmark,'');assert.equal(r.confirmation,'unconfirmed');assert.equal(r.confirmedBy,'');
+});

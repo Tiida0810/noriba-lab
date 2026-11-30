@@ -16,8 +16,9 @@
     catch (_) { throw Error('登録写真のURLを確認してください。'); }
     const prefix = root.pathname + 'public-data/photos/';
     const filename = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : '';
-    const match = /^(.*)\.(jpg|jpeg|png|webp)$/.exec(filename);
-    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== page.origin || url.username || url.password || url.search || url.hash || !match || match[1] !== stopId) throw Error('このMPの公開写真だけを選んでください。別地点・外部サイトの写真は読み込めません。');
+    const match = /^(.*)\.(jpg|jpeg|png|webp)$/i.exec(filename);
+    const sameStop = match && (match[1] === stopId || match[1].startsWith(stopId + '-') && /^[0-9]+$/.test(match[1].slice(stopId.length + 1)));
+    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== page.origin || url.username || url.password || url.search || url.hash || !sameStop) throw Error('このMPの公開写真だけを選んでください。別地点・外部サイトの写真は読み込めません。');
     return url.href;
   }
 

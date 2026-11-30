@@ -67,5 +67,5 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.29.1'"));assert(html.includes('公開版8.29.1'));
+  assert(checked>=10);assert(html.includes("version:'8.29.2'"));assert(html.includes('公開版8.29.2'));
 });

@@ -50,6 +50,16 @@ test('same-origin absolute public paths are accepted, but external, other-MP and
   for (const url of forbidden) await assert.rejects(Loader.prepare(published({ url }), deps({ fetch: () => { assert.fail('unsafe URL fetched: ' + url); } })), /公開写真|URL/);
 });
 
+test('MP109 accepts its representative and numbered additional photo but rejects another MP or unsafe suffix', async () => {
+  const requests=[];
+  for(const name of ['109.jpg','109-02.jpg','109-03.webp']) {
+    const result=await Loader.prepare(published({stopId:'109',url:'../public-data/photos/'+name}),deps({fetch:async url=>{requests.push(url);return response();}}));
+    assert.equal(result.media.url,pixel);
+  }
+  assert.equal(requests.length,3);
+  for(const name of ['110-02.jpg','109-a.jpg','109-.jpg','109-02.jpg?x=1','109-02.jpg#fragment','109-02/../110.jpg','%31%30%39-02.jpg'])await assert.rejects(Loader.prepare(published({stopId:'109',url:'../public-data/photos/'+name}),deps({fetch:()=>assert.fail('unsafe photo fetched')})),/公開写真/);
+});
+
 test('mismatched media and candidate URLs, invalid identity and invalid dates fail before reading', async () => {
   const options = deps({ fetch: () => { assert.fail('invalid selection fetched'); } });
   for (const candidate of [local({ stopId: '../641' }), local({ media: { url: 'different' } }), local({ photoDate: '2026-02-30' }), local({ photoDate: '2026-11-30T00:00:00Z' })]) await assert.rejects(Loader.prepare(candidate, options));

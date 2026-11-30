@@ -12,15 +12,17 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
     return 6371008.8 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, h))));
   }
-  function safeURL(raw, kind) {
+  function safeURL(raw, kind, stopId) {
     if (typeof raw !== 'string' || raw.length > 3000 || /[\u0000-\u0020\u007f\\]/.test(raw)) return '';
     const origin = global.location && /^https?:$/.test(global.location.protocol) ? global.location.href : 'https://noriba.invalid/noriba-lab/';
     try {
       const url = new URL(raw, origin);
       if (url.username || url.password || !['https:', 'http:'].includes(url.protocol)) return '';
       if (kind === 'photo') {
-        const base = new URL('public-data/', origin);
-        if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !/\.(jpe?g|png|webp)$/i.test(url.pathname)) return '';
+        const base = new URL('public-data/photos/', origin);
+        if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || url.search || url.hash) return '';
+        const filename = url.pathname.slice(base.pathname.length).match(/^(\d{3})(?:-(?:0[2-9]|[1-9]\d))?\.(jpe?g|png|webp)$/i);
+        if (!filename || (stopId != null && filename[1] !== String(stopId))) return '';
       } else if (kind === 'video') {
         if (url.protocol !== 'https:' || !['www.youtube.com', 'youtube.com', 'youtu.be'].includes(url.hostname)) return '';
         if (url.hostname === 'youtu.be' ? !/^\/[A-Za-z0-9_-]{11}$/.test(url.pathname) : !(/^\/(watch|shorts\/[A-Za-z0-9_-]{11})$/.test(url.pathname) && (url.pathname !== '/watch' || /^[A-Za-z0-9_-]{11}$/.test(url.searchParams.get('v') || '')))) return '';
@@ -39,7 +41,7 @@
       }
     }
     unique(raw.stops, '実MP'); unique(raw.facilities, '施設');
-    return { ...raw, stops: raw.stops.map(s => ({ ...s, photos: list(s.photos).filter(p => p && safeURL(p.url, 'photo')), videos: list(s.videos).filter(v => v && safeURL(v.url, 'video')) })), facilities: raw.facilities.map(f => ({ ...f, aliases: list(f.aliases).filter(a => typeof a === 'string'), candidateMpIds: list(f.candidateMpIds).map(String) })) };
+    return { ...raw, stops: raw.stops.map(s => ({ ...s, photos: list(s.photos).filter(p => p && safeURL(p.url, 'photo', s.id)), videos: list(s.videos).filter(v => v && safeURL(v.url, 'video')) })), facilities: raw.facilities.map(f => ({ ...f, aliases: list(f.aliases).filter(a => typeof a === 'string'), candidateMpIds: list(f.candidateMpIds).map(String) })) };
   }
   function candidates(facility, stops) {
     const byId = new Map(stops.map(s => [s.id, s]));
@@ -179,7 +181,7 @@
     if (!stop.photos.length) host.append(note('このMPの写真は応募版に未収録です。'));
     for (const photo of stop.photos) {
       const figure = el('figure', { class: 'lg-photo' });
-      const image = el('img', { src: safeURL(photo.url, 'photo'), alt: text(photo.caption) || stop.id + ' ' + stop.name + 'の現地写真', loading: 'lazy' });
+      const image = el('img', { src: safeURL(photo.url, 'photo', stop.id), alt: text(photo.caption) || stop.id + ' ' + stop.name + 'の現地写真', loading: 'lazy' });
       image.addEventListener('error', () => { image.hidden = true; figure.append(note('写真を読み込めませんでした。接続を確認して開き直してください。')); }, { once: true });
       figure.append(image, el('figcaption', {}, (text(photo.caption) || '現地の状況') + ' ／ 撮影日：' + (text(photo.photographedAt) || '未確認'))); host.append(figure);
     }

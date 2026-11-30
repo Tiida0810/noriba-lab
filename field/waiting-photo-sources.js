@@ -18,10 +18,13 @@
   }
   function skipReason(row){
     if(row.active===false||row.archived===true)return '保管済み・無効の記録';
-    if(row.locationReviewRequired===true)return '位置の再確認が必要な記録';
     if(row.prototype===true||row.planLink?.prototype===true)return '仮配置の記録';
     return '';
   }
+  function reviewWarning(row){
+    return row.locationReviewRequired===true||row.excludeFromNearby===true?'位置・現在の待つ場所は再確認が必要です。写真を範囲の編集候補として使えますが、地図の近隣案内や配置案の位置確認にはなりません。':'';
+  }
+  function joinWarnings(...values){return [...new Set(values.filter(Boolean))].join('\n');}
   // Opening without a version never upgrades an existing database. Abort the
   // upgrade transaction when the database does not exist, so no empty DB is made.
   async function readExisting(factory,name,storeName,keys){
@@ -60,8 +63,8 @@
       const warn=message=>{if(!warnings.includes(message))warnings.push(message);};
       const stop={municipality:text(input?.municipality),service:text(input?.service),id:String(input?.id??'').trim()};
       if(stop.municipality!=='中間市'||!service(stop.service)||!/^\d{3}$/.test(stop.id)){warn('中間市の登録済みMPを選んでから写真を読み込んでください。');return {photos,warnings};}
-      const publicPattern=new RegExp('^public-data/photos/'+stop.id+'\\.(jpg|jpeg|png|webp)$','i');
-      const relativePattern=new RegExp('^\\.\\./public-data/photos/'+stop.id+'\\.(jpg|jpeg|png|webp)$','i');
+      const publicPattern=new RegExp('^public-data/photos/'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
+      const relativePattern=new RegExp('^\\.\\./public-data/photos/'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
       function urlFor(raw,source){
         if(typeof raw!=='string'||/[\u0000-\u0020\u007f]/.test(raw))throw Error('写真URLの形式を確認できません。');
         if(source==='public'){
@@ -76,7 +79,7 @@
         if(relativePattern.test(raw))return raw;
         let value,base;
         try{base=new URL('../public-data/photos/',global.location.href);value=new URL(raw,global.location.href);}catch(_){throw Error('同じサイトの公開写真パスを確認できません。');}
-        const file=new RegExp('^'+stop.id+'\\.(jpg|jpeg|png|webp)$','i');
+        const file=new RegExp('^'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
         if(!['https:','http:'].includes(value.protocol)||value.origin!==base.origin||value.username||value.password||value.search||value.hash||!value.pathname.startsWith(base.pathname)||!file.test(value.pathname.slice(base.pathname.length)))throw Error('外部URLや対応外の写真パスは自動読込しません。写真ファイルを選んでください。');
         return '../public-data/photos/'+value.pathname.slice(base.pathname.length);
       }
@@ -90,12 +93,13 @@
         if(photo.processingNote!==undefined){if(typeof photo.processingNote!=='string'||photo.processingNote.length>500)throw Error('写真の加工記録を読み取れません。');media.processingNote=photo.processingNote;}
         return media;
       }
-      function add(raw,sourceLabel,source,id,sourceService){
+      function add(raw,sourceLabel,source,id,sourceService,sourceRole='primary',warning=''){
         const photo=typeof raw==='string'?{url:raw}:raw;
         if(!photo||typeof photo!=='object'){warn(sourceLabel+'：写真の形式を読み取れません。');return;}
         try{
           const url=urlFor(photo.url,source),name=text(photo.name)||text(photo.caption)||'MP'+stop.id+'の登録写真';
-          const candidate={id,stopId:stop.id,url,name,sourceLabel,photoDate:photoDay(photo,message=>warn(sourceLabel+'：'+message)),media:mediaFor(photo,url,name)};
+          const role=['primary','additional'].includes(photo.role)?photo.role:sourceRole;
+          const candidate={id,stopId:stop.id,url,name,sourceLabel,role,warning,photoDate:photoDay(photo,message=>warn(sourceLabel+'：'+message)),media:mediaFor(photo,url,name)};
           if(source==='local'&&service(sourceService))candidate.media.sourceService=text(sourceService);
           const key=(candidate.media.sourceService||'public')+'\n'+url;
           let previous=seen.get(key);
@@ -106,6 +110,7 @@
           }
           if(previous){
             if(!previous.sourceLabel.includes(sourceLabel))previous.sourceLabel+=' / '+sourceLabel;
+            previous.warning=joinWarnings(previous.warning,candidate.warning);
             if(previous.photoDate!==candidate.photoDate){previous.photoDate='';warn('同じ写真の撮影日が保存先によって異なるため、撮影日は空欄にしています。');}
             if(JSON.stringify(previous.media.capturePosition||null)!==JSON.stringify(candidate.media.capturePosition||null))warn('同じ写真の位置記録が保存先によって異なります。候補では先に表示した保存先の位置記録を保持しています。');
             return;
@@ -114,13 +119,14 @@
           seen.set(key,candidate);photos.push(candidate);
         }catch(error){warn(sourceLabel+'：'+error.message);}
       }
-      function recordPhotos(row,label,source,prefix){
+      function recordPhotos(row,label,source,prefix,inheritedWarning=''){
         if(!sameStop(row,stop))return;
         const reason=skipReason(row);if(reason){warn(label+'：'+reason+'の写真は候補から除外しました。');return;}
+        const warning=joinWarnings(inheritedWarning,reviewWarning(row));if(warning)warn(label+'：'+warning);
         const sourceService=text(row.service),photoLabel=label+'［'+sourceService+'］';
-        if(row.photo)add(row.photo,photoLabel,source,prefix+'-0',sourceService);
+        if(row.photo)add(row.photo,photoLabel,source,prefix+'-0',sourceService,'primary',warning);
         if(row.additionalPhotos!==undefined&&!Array.isArray(row.additionalPhotos)){warn(label+'：追加写真の形式を読み取れません。');return;}
-        (row.additionalPhotos||[]).forEach((photo,index)=>add(photo,photoLabel,source,prefix+'-'+(index+1),sourceService));
+        (row.additionalPhotos||[]).forEach((photo,index)=>add(photo,photoLabel,source,prefix+'-'+(index+1),sourceService,'additional',warning));
       }
       const results=await Promise.allSettled([
         readExisting(factory,'mp-field-registry-1','workspaces',['main-v2','main']),
@@ -139,7 +145,7 @@
             if(!sameStop(entry?.fields,stop))return;
             if(entry.status!=='registered'){warn('現地メモ：仮登録・未確認の写真は除外しました。元の現地メモで確認して本登録してください。');return;}
             const reason=skipReason(entry);if(reason){warn(labels[index]+'：'+reason+'の写真は候補から除外しました。');return;}
-            recordPhotos(entry.fields,labels[index],'local','capture-'+stop.id+'-'+i);
+            recordPhotos(entry.fields,labels[index],'local','capture-'+stop.id+'-'+i,reviewWarning(entry));
           });
         }
       });
@@ -148,8 +154,9 @@
         if(String(row?.id??'')!==stop.id)return;
         if(row.municipality!==undefined&&text(row.municipality)!=='中間市'||row.service!==undefined&&!service(row.service))return;
         const reason=skipReason(row);if(reason){warn('公開写真：'+reason+'の写真は除外しました。');return;}
+        const warning=reviewWarning(row);if(warning)warn('公開写真：'+warning);
         if(!Array.isArray(row.photos)){warn('公開写真：写真一覧の形式を読み取れません。');return;}
-        row.photos.forEach((photo,j)=>add(photo,'公開収録写真','public','public-'+stop.id+'-'+i+'-'+j));
+        row.photos.forEach((photo,j)=>add(photo,'公開収録写真','public','public-'+stop.id+'-'+i+'-'+j,undefined,j===0?'primary':'additional',warning));
       });
       return {photos,warnings};
     }

@@ -12,6 +12,7 @@ const workspace=records=>({schemaVersion:2,records,updatedAt:''});
 const bundle=entries=>({format:'noriba-field-capture',schemaVersion:1,revision:1,entries});
 const entry=(fields,status='registered')=>({id:'entry',status,fields});
 const emptyPublic={schemaVersion:1,stops:[]};
+const singlePublic={schemaVersion:1,stops:[{id:'641',photos:[{url:'public-data/photos/641.jpg'}]}]};
 function idb(values={},options={}){
   const state={opens:[],gets:[],transactions:[],aborts:0,closes:0,writes:0};
   const factory={open(name,...version){
@@ -35,10 +36,10 @@ function idb(values={},options={}){
 }
 const local=(main,notes)=>({'mp-field-registry-1':{workspaces:main},'field-capture-1':{collections:{main:notes??bundle([])}}});
 
-test('公開169カタログの写真6地点だけを同じMPの安全な相対URLで返す',async()=>{
+test('公開カタログの写真を同じMPの安全な相対URLで返し、枚数を固定しない',async()=>{
   const db=idb(),adapter=P.create({publicData,indexedDB:db.factory});let count=0;
-  for(const item of publicData.stops){const result=await adapter.list(stop(item.id));count+=result.photos.length;assert.deepEqual(result.warnings,[]);for(const p of result.photos){assert.equal(p.stopId,item.id);assert.match(p.url,new RegExp('^\\.\\./public-data/photos/'+item.id+'\\.(jpg|jpeg|png|webp)$'));assert.equal(p.photoDate,'');assert.equal(p.media.url,p.url);assert.equal(p.media.waitingArea,undefined);}}
-  assert.equal(count,6);assert.equal(db.state.opens.length,0);assert.equal(db.state.writes,0);
+  for(const item of publicData.stops){const result=await adapter.list(stop(item.id));count+=result.photos.length;if(item.locationReviewRequired||item.excludeFromNearby)assert.match(result.warnings.join(''),/再確認/);else assert.deepEqual(result.warnings,[]);for(const p of result.photos){assert.equal(p.stopId,item.id);assert.match(p.url,new RegExp('^\\.\\./public-data/photos/'+item.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$'));assert.equal(p.photoDate,'');assert.equal(p.media.url,p.url);assert.equal(p.media.waitingArea,undefined);}}
+  assert.equal(count,publicData.stops.reduce((sum,item)=>sum+(item.photos||[]).length,0));assert.equal(db.state.opens.length,0);assert.equal(db.state.writes,0);
 });
 
 test('本体現行main-v2を読み、同番号の別自治体・別サービスを除外する',async()=>{
@@ -53,10 +54,25 @@ test('main-v2が無い場合だけlegacy mainを読む・現行破損を旧控�
   db=idb(local({'main-v2':{broken:true},main:workspace([row()])}));result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,0);assert.match(result.warnings.join(''),/形式/);assert.deepEqual(db.state.gets.filter(x=>x.name==='mp-field-registry-1').map(x=>x.key),['main-v2']);assert.equal(db.state.writes,0);
 });
 
-test('現地メモは本登録だけ、保管・無効・位置再確認・仮配置も除外理由を返す',async()=>{
-  const flags=[{archived:true},{active:false},{locationReviewRequired:true},{prototype:true},{planLink:{prototype:true}}];
+test('現地メモは本登録だけ、保管・無効・仮配置も除外理由を返す',async()=>{
+  const flags=[{archived:true},{active:false},{prototype:true},{planLink:{prototype:true}}];
   const db=idb(local({'main-v2':workspace(flags.map(flag=>row(flag)))},bundle([entry(row({photo:{url:SECOND}})),entry(row(),'draft')])));
-  const result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,1);assert.equal(result.photos[0].url,SECOND);assert.match(result.photos[0].sourceLabel,/本登録/);for(const word of ['保管','位置の再確認','仮配置','仮登録'])assert.match(result.warnings.join(''),new RegExp(word));assert.equal(db.state.writes,0);
+  const result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,1);assert.equal(result.photos[0].url,SECOND);assert.match(result.photos[0].sourceLabel,/本登録/);for(const word of ['保管','仮配置','仮登録'])assert.match(result.warnings.join(''),new RegExp(word));assert.equal(db.state.writes,0);
+});
+
+test('169地点それぞれの代表・追加写真を選べ、109と205の位置再確認も写真利用を妨げない',async()=>{
+  const expanded={schemaVersion:1,stops:publicData.stops.map(item=>({id:item.id,locationReviewRequired:item.id==='205',excludeFromNearby:item.id==='205',photos:[{url:'public-data/photos/'+item.id+'.jpg',caption:'MP'+item.id+' 看板の写真'},{url:'public-data/photos/'+item.id+'-02.jpg',caption:'MP'+item.id+' 周辺の写真'}]}))};
+  const before=JSON.stringify(expanded),db=idb(),adapter=P.create({publicData:expanded,indexedDB:db.factory});let count=0;
+  assert.equal(expanded.stops.length,169);
+  for(const item of expanded.stops){const result=await adapter.list(stop(item.id));assert.equal(result.photos.length,2,item.id);assert.deepEqual(result.photos.map(p=>p.role),['primary','additional']);assert.match(result.photos[0].name,/看板/);assert.match(result.photos[1].name,/周辺/);assert.equal(result.photos[1].url,'../public-data/photos/'+item.id+'-02.jpg');count+=result.photos.length;if(item.id==='205'){assert.ok(result.photos.every(p=>/再確認/.test(p.warning)));assert.match(result.warnings.join(''),/編集候補/);}else assert.deepEqual(result.warnings,[]);}
+  assert.equal(count,338);assert.equal(JSON.stringify(expanded),before);assert.equal(db.state.writes,0);
+});
+
+test('端末台帳・本登録メモの位置再確認は警告付きで残り、重複写真にも警告を保持する',async()=>{
+  const registered={...entry(row({mpId:'109',photo:{url:DATA}})),locationReviewRequired:true};
+  const data=local({'main-v2':workspace([row({mpId:'109',photo:{url:DATA}})])},bundle([registered])),before=JSON.stringify(data),db=idb(data);
+  const result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop('109'));
+  assert.equal(result.photos.length,1);assert.equal(result.photos[0].media.url,DATA);assert.equal(result.photos[0].media.sourceService,'のるーとなかま');assert.match(result.photos[0].warning,/再確認/);assert.match(result.photos[0].sourceLabel,/現地台帳.*本登録/);assert.equal(JSON.stringify(data),before);assert.equal(db.state.writes,0);
 });
 
 test('写真バイト・位置メタデータを保持し元範囲と私的確認情報は候補へ渡さない',async()=>{
@@ -72,7 +88,7 @@ test('同一画像を重複排除し日付の不一致を空欄と警告にす�
 
 test('外部・別MP・SVG・不正パスを候補にせず公開同一originパスは正規化する',async()=>{
   const urls=['https://example.com/photo.jpg','https://tiida0810.github.io/noriba-lab/public-data/photos/607.jpg','data:image/svg+xml;base64,PHN2Zy8+','https://tiida0810.github.io/private/photo.jpg','javascript:alert(1)','public-data/photos/641.jpg','https://tiida0810.github.io/noriba-lab/public-data/photos/641.jpg'];
-  const db=idb(local({'main-v2':workspace([row({photo:null,additionalPhotos:urls.map(url=>({url}))})])}));const result=await P.create({publicData,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,1);assert.equal(result.photos[0].url,'../public-data/photos/641.jpg');assert.ok(result.warnings.length>=1);
+  const db=idb(local({'main-v2':workspace([row({photo:null,additionalPhotos:urls.map(url=>({url}))})])}));const result=await P.create({publicData:singlePublic,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,1);assert.equal(result.photos[0].url,'../public-data/photos/641.jpg');assert.ok(result.warnings.length>=1);
   const malicious={schemaVersion:1,stops:[{id:'641',photos:[{url:'public-data/photos/../641.jpg'},{url:'public-data/photos/641.jpg?leak=1'},{url:'public-data/photos/607.jpg'}]}]};const unsafe=await P.create({publicData:malicious,indexedDB:idb().factory}).list(stop());assert.equal(unsafe.photos.length,0);assert.ok(unsafe.warnings.length>0);
 });
 
@@ -97,8 +113,8 @@ test('同画像の旧名・現行名が併存すると保存元サービス別�
 
 test('公開写真は保存元が一つなら併合し、旧名・現行名で曖昧な場合は独立候補にする',async()=>{
   const url='https://tiida0810.github.io/noriba-lab/public-data/photos/641.jpg',old=row({service:'のるーと中間',photo:{url}}),current=row({photo:{url}});
-  let db=idb(local({'main-v2':workspace([old])})),result=await P.create({publicData,indexedDB:db.factory}).list(stop());
+  let db=idb(local({'main-v2':workspace([old])})),result=await P.create({publicData:singlePublic,indexedDB:db.factory}).list(stop());
   assert.equal(result.photos.length,1);assert.equal(result.photos[0].media.sourceService,'のるーと中間');assert.match(result.photos[0].sourceLabel,/公開収録写真/);
-  db=idb(local({'main-v2':workspace([old,current])}));result=await P.create({publicData,indexedDB:db.factory}).list(stop());
+  db=idb(local({'main-v2':workspace([old,current])}));result=await P.create({publicData:singlePublic,indexedDB:db.factory}).list(stop());
   assert.equal(result.photos.length,3);assert.deepEqual(result.photos.map(p=>p.media.sourceService),['のるーと中間','のるーとなかま',undefined]);assert.equal(new Set(result.photos.map(p=>p.id)).size,3);assert.match(result.warnings.join(''),/保存先未指定/);
 });

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "totalPlanned": 213,
-  "sourceNote": "中間市の実MP169地点を自主調査の受領台帳・原素材保存台帳と照合。計算上の仮配置213点とは別です。写真原本と動画原本は各169地点。公開収録写真は6地点、公開済み動画リンクは93地点（11月29日の公開状況記録）。受領日は撮影日と異なる場合があります。",
+  "sourceNote": "中間市の実MP169地点を自主調査の受領台帳・原素材保存台帳と照合。計算上の仮配置213点とは別です。取得済み169地点の写真338枚を番号で結び、携帯から登録写真を選べるよう収録。公開済み動画リンクは93地点（11月29日の公開状況記録）。写真は撮影時の状況で、受領日から撮影日を推定していません。",
   "stops": [
     {
       "id": "101",
@@ -15,7 +15,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/101.jpg",
+          "caption": "MP101 下大隈公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/101-02.jpg",
+          "caption": "MP101 下大隈公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -31,7 +46,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/102.jpg",
+          "caption": "MP102 下大隈JRガード横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/102-02.jpg",
+          "caption": "MP102 下大隈JRガード横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -47,7 +77,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/103.jpg",
+          "caption": "MP103 瀬戸の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/103-02.jpg",
+          "caption": "MP103 瀬戸の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -63,7 +108,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/104.jpg",
+          "caption": "MP104 中間中学校の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/104-02.jpg",
+          "caption": "MP104 中間中学校の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -79,7 +139,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/105.jpg",
+          "caption": "MP105 砂山公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/105-02.jpg",
+          "caption": "MP105 砂山公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -95,7 +170,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/106.jpg",
+          "caption": "MP106 砂山ゆかい農園前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/106-02.jpg",
+          "caption": "MP106 砂山ゆかい農園前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -111,7 +201,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/107.jpg",
+          "caption": "MP107 砂山7組の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/107-02.jpg",
+          "caption": "MP107 砂山7組の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -127,7 +232,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/108.jpg",
+          "caption": "MP108 中底井野公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/108-02.jpg",
+          "caption": "MP108 中底井野公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -143,7 +263,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/109.jpg",
+          "caption": "MP109 中底井野3組（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/109-02.jpg",
+          "caption": "MP109 中底井野3組（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -159,7 +294,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/110.jpg",
+          "caption": "MP110 中底井野3組（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/110-02.jpg",
+          "caption": "MP110 中底井野3組（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -175,7 +325,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/111.jpg",
+          "caption": "MP111 中底井野集会所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/111-02.jpg",
+          "caption": "MP111 中底井野集会所の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -191,7 +356,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/112.jpg",
+          "caption": "MP112 砂山口（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/112-02.jpg",
+          "caption": "MP112 砂山口（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -207,7 +387,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/113.jpg",
+          "caption": "MP113 砂山口（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/113-02.jpg",
+          "caption": "MP113 砂山口（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -223,7 +418,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/114.jpg",
+          "caption": "MP114 地域交流センターさくら館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/114-02.jpg",
+          "caption": "MP114 地域交流センターさくら館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -239,7 +449,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/115.jpg",
+          "caption": "MP115 垣生町さくら館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/115-02.jpg",
+          "caption": "MP115 垣生町さくら館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -255,7 +480,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/116.jpg",
+          "caption": "MP116 JR筑前垣生駅の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/116-02.jpg",
+          "caption": "MP116 JR筑前垣生駅の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -271,7 +511,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/117.jpg",
+          "caption": "MP117 垣生町入口（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/117-02.jpg",
+          "caption": "MP117 垣生町入口（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -287,7 +542,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/118.jpg",
+          "caption": "MP118 垣生町入口（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/118-02.jpg",
+          "caption": "MP118 垣生町入口（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -303,7 +573,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/119.jpg",
+          "caption": "MP119 底井野校区まちづくり協議会事務所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/119-02.jpg",
+          "caption": "MP119 底井野校区まちづくり協議会事務所の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -319,7 +604,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/120.jpg",
+          "caption": "MP120 底井野郵便局の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/120-02.jpg",
+          "caption": "MP120 底井野郵便局の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -335,7 +635,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/121.jpg",
+          "caption": "MP121 上底井野15組（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/121-02.jpg",
+          "caption": "MP121 上底井野15組（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -351,7 +666,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/122.jpg",
+          "caption": "MP122 上底井野15組（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/122-02.jpg",
+          "caption": "MP122 上底井野15組（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -367,7 +697,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/123.jpg",
+          "caption": "MP123 上底井野7組入口（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/123-02.jpg",
+          "caption": "MP123 上底井野7組入口（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -383,7 +728,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/124.jpg",
+          "caption": "MP124 上底井野7組入口（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/124-02.jpg",
+          "caption": "MP124 上底井野7組入口（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -399,7 +759,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/125.jpg",
+          "caption": "MP125 上底井野公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/125-02.jpg",
+          "caption": "MP125 上底井野公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -415,7 +790,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/126.jpg",
+          "caption": "MP126 底井野小学校横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/126-02.jpg",
+          "caption": "MP126 底井野小学校横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -431,7 +821,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/127.jpg",
+          "caption": "MP127 シルバー人材センターの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/127-02.jpg",
+          "caption": "MP127 シルバー人材センターの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -447,7 +852,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/128.jpg",
+          "caption": "MP128 垣生砂山の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/128-02.jpg",
+          "caption": "MP128 垣生砂山の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -463,7 +883,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/201.jpg",
+          "caption": "MP201 岩瀬西町二区第4公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/201-02.jpg",
+          "caption": "MP201 岩瀬西町二区第4公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -479,7 +914,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/202.jpg",
+          "caption": "MP202 岩瀬西町信号前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/202-02.jpg",
+          "caption": "MP202 岩瀬西町信号前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -495,7 +945,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/203.jpg",
+          "caption": "MP203 岩瀬西町（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/203-02.jpg",
+          "caption": "MP203 岩瀬西町（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -511,7 +976,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/204.jpg",
+          "caption": "MP204 岩瀬西町（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/204-02.jpg",
+          "caption": "MP204 岩瀬西町（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -527,7 +1007,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/205.jpg",
+          "caption": "MP205 岩瀬西町一区公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/205-02.jpg",
+          "caption": "MP205 岩瀬西町一区公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": "2026年11月1日に須賀神社駐車場へ移設。11月29日受領の写真・座標資料を採用。市の移設告知 https://www.city.nakama.lg.jp/soshiki/19/21398.html と受領記録の場所説明を照合。"
@@ -543,7 +1038,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/206.jpg",
+          "caption": "MP206 大膳橋（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/206-02.jpg",
+          "caption": "MP206 大膳橋（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -559,7 +1069,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/207.jpg",
+          "caption": "MP207 大膳橋（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/207-02.jpg",
+          "caption": "MP207 大膳橋（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -575,7 +1100,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/211.jpg",
+          "caption": "MP211 栄町公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/211-02.jpg",
+          "caption": "MP211 栄町公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/GYp8TGZgj2E",
@@ -598,7 +1138,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/212.jpg",
+          "caption": "MP212 中間駅西口（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/212-02.jpg",
+          "caption": "MP212 中間駅西口（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7uAQdAxeN6Q",
@@ -624,8 +1179,17 @@
       "photos": [
         {
           "url": "public-data/photos/213.jpg",
-          "caption": "MP213 中間駅西口（南向き）の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP213 中間駅西口（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/213-02.jpg",
+          "caption": "MP213 中間駅西口（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
         }
       ],
       "videos": [
@@ -650,7 +1214,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/214.jpg",
+          "caption": "MP214 JR中間駅前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/214-02.jpg",
+          "caption": "MP214 JR中間駅前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/sp0dVN1H0sU",
@@ -673,7 +1252,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/215.jpg",
+          "caption": "MP215 御館町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/215-02.jpg",
+          "caption": "MP215 御館町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -689,7 +1283,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/216.jpg",
+          "caption": "MP216 中央二丁目（御館町）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/216-02.jpg",
+          "caption": "MP216 中央二丁目（御館町）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -705,7 +1314,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/217.jpg",
+          "caption": "MP217 昭和町（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/217-02.jpg",
+          "caption": "MP217 昭和町（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/NCdOSgizGjg",
@@ -728,7 +1352,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/218.jpg",
+          "caption": "MP218 昭和町（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/218-02.jpg",
+          "caption": "MP218 昭和町（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/6M0qcv9mz0c",
@@ -751,7 +1390,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/219.jpg",
+          "caption": "MP219 昭和町イベント広場の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/219-02.jpg",
+          "caption": "MP219 昭和町イベント広場の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/uW8hfvXvtp8",
@@ -774,7 +1428,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/229.jpg",
+          "caption": "MP229 仲町一丁目（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/229-02.jpg",
+          "caption": "MP229 仲町一丁目（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7m3UKT5Q9mI",
@@ -797,7 +1466,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/230.jpg",
+          "caption": "MP230 仲町一丁目（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/230-02.jpg",
+          "caption": "MP230 仲町一丁目（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dS5JPGuyNHg",
@@ -820,7 +1504,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/231.jpg",
+          "caption": "MP231 仲町三丁目（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/231-02.jpg",
+          "caption": "MP231 仲町三丁目（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/vjjMD8Jzok0",
@@ -843,7 +1542,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/232.jpg",
+          "caption": "MP232 仲町三丁目（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/232-02.jpg",
+          "caption": "MP232 仲町三丁目（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/UAaTQOqJcTo",
@@ -866,7 +1580,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/233.jpg",
+          "caption": "MP233 太陽の広場の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/233-02.jpg",
+          "caption": "MP233 太陽の広場の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/0wGYwV5udCo",
@@ -889,7 +1618,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/234.jpg",
+          "caption": "MP234 鳥森（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/234-02.jpg",
+          "caption": "MP234 鳥森（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Z5IGBFQ-cQ0",
@@ -912,7 +1656,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/235.jpg",
+          "caption": "MP235 鳥森（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/235-02.jpg",
+          "caption": "MP235 鳥森（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/NQiHDBtlGV8",
@@ -935,7 +1694,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/236.jpg",
+          "caption": "MP236 鳥森公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/236-02.jpg",
+          "caption": "MP236 鳥森公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/1XyDixT22eE",
@@ -958,7 +1732,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/237.jpg",
+          "caption": "MP237 中央二丁目（鳥森）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/237-02.jpg",
+          "caption": "MP237 中央二丁目（鳥森）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/v-lj8_Gk1uU",
@@ -981,7 +1770,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/301.jpg",
+          "caption": "MP301 岩瀬東町（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/301-02.jpg",
+          "caption": "MP301 岩瀬東町（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -997,7 +1801,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/302.jpg",
+          "caption": "MP302 岩瀬東町（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/302-02.jpg",
+          "caption": "MP302 岩瀬東町（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1013,7 +1832,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/303.jpg",
+          "caption": "MP303 岩瀬東町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/303-02.jpg",
+          "caption": "MP303 岩瀬東町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1029,7 +1863,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/304.jpg",
+          "caption": "MP304 寿町（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/304-02.jpg",
+          "caption": "MP304 寿町（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1045,7 +1894,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/305.jpg",
+          "caption": "MP305 寿町（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/305-02.jpg",
+          "caption": "MP305 寿町（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1061,7 +1925,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/306.jpg",
+          "caption": "MP306 人権センターの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/306-02.jpg",
+          "caption": "MP306 人権センターの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1077,7 +1956,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/307.jpg",
+          "caption": "MP307 寿団地集会所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/307-02.jpg",
+          "caption": "MP307 寿団地集会所の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1093,7 +1987,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/308.jpg",
+          "caption": "MP308 岩瀬南町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/308-02.jpg",
+          "caption": "MP308 岩瀬南町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1109,7 +2018,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/309.jpg",
+          "caption": "MP309 岩瀬北町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/309-02.jpg",
+          "caption": "MP309 岩瀬北町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1125,7 +2049,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/310.jpg",
+          "caption": "MP310 岩瀬北町公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/310-02.jpg",
+          "caption": "MP310 岩瀬北町公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1141,7 +2080,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/311.jpg",
+          "caption": "MP311 中間ハーモニーホール（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/311-02.jpg",
+          "caption": "MP311 中間ハーモニーホール（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1157,7 +2111,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/312.jpg",
+          "caption": "MP312 中間ハーモニーホール（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/312-02.jpg",
+          "caption": "MP312 中間ハーモニーホール（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1173,7 +2142,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/313.jpg",
+          "caption": "MP313 蓮花寺三丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/313-02.jpg",
+          "caption": "MP313 蓮花寺三丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1189,7 +2173,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/314.jpg",
+          "caption": "MP314 下蓮花寺公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/314-02.jpg",
+          "caption": "MP314 下蓮花寺公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1205,7 +2204,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/315.jpg",
+          "caption": "MP315 中間北小学校そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/315-02.jpg",
+          "caption": "MP315 中間北小学校そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1221,7 +2235,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/316.jpg",
+          "caption": "MP316 自由ヶ丘公民館横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/316-02.jpg",
+          "caption": "MP316 自由ヶ丘公民館横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1237,7 +2266,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/317.jpg",
+          "caption": "MP317 高見公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/317-02.jpg",
+          "caption": "MP317 高見公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1253,7 +2297,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/318.jpg",
+          "caption": "MP318 中牟田公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/318-02.jpg",
+          "caption": "MP318 中牟田公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1269,7 +2328,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/319.jpg",
+          "caption": "MP319 中牟田公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/319-02.jpg",
+          "caption": "MP319 中牟田公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1285,7 +2359,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/320.jpg",
+          "caption": "MP320 切畑公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/320-02.jpg",
+          "caption": "MP320 切畑公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1301,7 +2390,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/321.jpg",
+          "caption": "MP321 宮林（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/321-02.jpg",
+          "caption": "MP321 宮林（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1317,7 +2421,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/322.jpg",
+          "caption": "MP322 宮林（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/322-02.jpg",
+          "caption": "MP322 宮林（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1333,7 +2452,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/323.jpg",
+          "caption": "MP323 曙公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/323-02.jpg",
+          "caption": "MP323 曙公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1349,7 +2483,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/324.jpg",
+          "caption": "MP324 白天公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context"
+        },
+        {
+          "url": "public-data/photos/324-02.jpg",
+          "caption": "MP324 白天公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1365,7 +2514,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/501.jpg",
+          "caption": "MP501 新手（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dGUaQBoeEsw",
@@ -1388,7 +2545,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/502.jpg",
+          "caption": "MP502 新手（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/502-02.jpg",
+          "caption": "MP502 新手（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/m7cd1GOJZo0",
@@ -1411,7 +2583,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/503.jpg",
+          "caption": "MP503 ジョイパルなかま庭球場の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/503-02.jpg",
+          "caption": "MP503 ジョイパルなかま庭球場の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/B5QTGIyuoS4",
@@ -1434,7 +2621,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/504.jpg",
+          "caption": "MP504 新手小公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/504-02.jpg",
+          "caption": "MP504 新手小公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/YW7JQVRqU1k",
@@ -1457,7 +2659,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/505.jpg",
+          "caption": "MP505 中間二丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/505-02.jpg",
+          "caption": "MP505 中間二丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/T_Yat6jPQBk",
@@ -1480,7 +2697,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/506.jpg",
+          "caption": "MP506 中間三丁目（新手）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/506-02.jpg",
+          "caption": "MP506 中間三丁目（新手）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/-5wMtuzt9HU",
@@ -1503,7 +2735,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/507.jpg",
+          "caption": "MP507 扇ヶ浦一丁目5番の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/507-02.jpg",
+          "caption": "MP507 扇ヶ浦一丁目5番の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1519,7 +2766,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/508.jpg",
+          "caption": "MP508 扇ヶ浦一区公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/508-02.jpg",
+          "caption": "MP508 扇ヶ浦一区公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1535,7 +2797,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/509.jpg",
+          "caption": "MP509 扇ヶ浦一区公民館横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/509-02.jpg",
+          "caption": "MP509 扇ヶ浦一区公民館横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1551,7 +2828,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/510.jpg",
+          "caption": "MP510 扇ヶ浦二丁目12番の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/510-02.jpg",
+          "caption": "MP510 扇ヶ浦二丁目12番の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1567,7 +2859,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/511.jpg",
+          "caption": "MP511 扇ヶ浦二区第2公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/511-02.jpg",
+          "caption": "MP511 扇ヶ浦二区第2公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1583,7 +2890,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/512.jpg",
+          "caption": "MP512 扇ヶ浦二区公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/512-02.jpg",
+          "caption": "MP512 扇ヶ浦二区公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1599,7 +2921,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/513.jpg",
+          "caption": "MP513 イオンなかま店の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/513-02.jpg",
+          "caption": "MP513 イオンなかま店の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/iruhXeiXlqk",
@@ -1622,7 +2959,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/514.jpg",
+          "caption": "MP514 犬王（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/514-02.jpg",
+          "caption": "MP514 犬王（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/6EZnDBYtjAs",
@@ -1645,7 +2997,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/515.jpg",
+          "caption": "MP515 犬王（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/515-02.jpg",
+          "caption": "MP515 犬王（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/YoNyk_jGQAg",
@@ -1668,7 +3035,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/516.jpg",
+          "caption": "MP516 中間市立病院前（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/516-02.jpg",
+          "caption": "MP516 中間市立病院前（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/45GzWikSZ7c",
@@ -1691,7 +3073,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/517.jpg",
+          "caption": "MP517 中間市立病院前（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/517-02.jpg",
+          "caption": "MP517 中間市立病院前（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/HP1aP60mK90",
@@ -1717,8 +3114,10 @@
       "photos": [
         {
           "url": "public-data/photos/518.jpeg",
-          "caption": "MP518 中間市役所の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP518 中間市役所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
         }
       ],
       "videos": [],
@@ -1736,7 +3135,29 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/519.jpg",
+          "caption": "MP519 徳若（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/519-02.jpg",
+          "caption": "MP519 徳若（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/519-03.jpg",
+          "caption": "MP519 徳若（北向き）の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/S0zx6ff3J4k",
@@ -1759,7 +3180,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/520.jpg",
+          "caption": "MP520 徳若（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/520-02.jpg",
+          "caption": "MP520 徳若（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Jzj8MKHtDbk",
@@ -1782,7 +3218,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/521.jpg",
+          "caption": "MP521 レガネット中間の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/521-02.jpg",
+          "caption": "MP521 レガネット中間の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1798,7 +3249,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/522.jpg",
+          "caption": "MP522 中尾第1公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/522-02.jpg",
+          "caption": "MP522 中尾第1公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1814,7 +3280,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/523.jpg",
+          "caption": "MP523 中間三丁目（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/523-02.jpg",
+          "caption": "MP523 中間三丁目（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/lAx3-AybL5E",
@@ -1837,7 +3318,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/524.jpg",
+          "caption": "MP524 中間三丁目（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/524-02.jpg",
+          "caption": "MP524 中間三丁目（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/m1AVqOueHFU",
@@ -1860,7 +3356,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/525.jpg",
+          "caption": "MP525 中尾三丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/525-02.jpg",
+          "caption": "MP525 中尾三丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1876,7 +3387,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/526.jpg",
+          "caption": "MP526 中尾第2公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/526-02.jpg",
+          "caption": "MP526 中尾第2公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1892,7 +3418,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/527.jpg",
+          "caption": "MP527 中尾第3公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/527-02.jpg",
+          "caption": "MP527 中尾第3公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1908,7 +3449,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/528.jpg",
+          "caption": "MP528 中尾二丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/528-02.jpg",
+          "caption": "MP528 中尾二丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -1924,7 +3480,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/529.jpg",
+          "caption": "MP529 本町公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/529-02.jpg",
+          "caption": "MP529 本町公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZUCuGpdVJkc",
@@ -1947,7 +3518,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/530.jpg",
+          "caption": "MP530 中央一丁目（本町）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/530-02.jpg",
+          "caption": "MP530 中央一丁目（本町）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/upsFRM-A5vA",
@@ -1970,7 +3556,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/531.jpg",
+          "caption": "MP531 松ヶ岡一区公民館前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/531-02.jpg",
+          "caption": "MP531 松ヶ岡一区公民館前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/1oMJCIMCvm0",
@@ -1993,7 +3594,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/532.jpg",
+          "caption": "MP532 松ヶ岡二区公民館横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/532-02.jpg",
+          "caption": "MP532 松ヶ岡二区公民館横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/4sN3m1kB4Fc",
@@ -2016,7 +3632,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/533.jpg",
+          "caption": "MP533 遠賀川水源地ポンプ室の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/533-02.jpg",
+          "caption": "MP533 遠賀川水源地ポンプ室の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/vT2b0G1C9QY",
@@ -2039,7 +3670,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/534.jpg",
+          "caption": "MP534 土手ノ内一区第2公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/534-02.jpg",
+          "caption": "MP534 土手ノ内一区第2公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/M2CnnMwkWa0",
@@ -2062,7 +3708,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/535.jpg",
+          "caption": "MP535 土手ノ内一区公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/535-02.jpg",
+          "caption": "MP535 土手ノ内一区公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/yjSGV8rvEwA",
@@ -2085,7 +3746,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/536.jpg",
+          "caption": "MP536 土手ノ内二区第1公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/MwqYpGU4UvE",
@@ -2108,7 +3777,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/537.jpg",
+          "caption": "MP537 土手ノ内二区第2公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/mPBiWhm6aww",
@@ -2131,7 +3808,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/538.jpg",
+          "caption": "MP538 土手ノ内二区公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/SmvoKo25Sog",
@@ -2154,7 +3839,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/539.jpg",
+          "caption": "MP539 土手の内郵便局の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/539-02.jpg",
+          "caption": "MP539 土手の内郵便局の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/l6XPKV83JU8",
@@ -2177,7 +3877,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/540.jpg",
+          "caption": "MP540 土手ノ内三区お地蔵公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/540-02.jpg",
+          "caption": "MP540 土手ノ内三区お地蔵公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/q1uGT_uiYSs",
@@ -2200,7 +3915,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/541.jpg",
+          "caption": "MP541 土手ノ内三丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/541-02.jpg",
+          "caption": "MP541 土手ノ内三丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dgpbbG3XMLQ",
@@ -2223,7 +3953,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/601.jpg",
+          "caption": "MP601 朝霧公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/601-02.jpg",
+          "caption": "MP601 朝霧公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Z5hbAJ-M9l0",
@@ -2246,7 +3991,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/602.jpg",
+          "caption": "MP602 朝霧公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/602-02.jpg",
+          "caption": "MP602 朝霧公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/JL6TN5mwaxA",
@@ -2269,7 +4029,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/603.jpg",
+          "caption": "MP603 朝霧の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/603-02.jpg",
+          "caption": "MP603 朝霧の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/bLnOaI1_ECI",
@@ -2292,7 +4067,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/604.jpg",
+          "caption": "MP604 中間高校下（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/604-02.jpg",
+          "caption": "MP604 中間高校下（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/DLpZV6UPl9k",
@@ -2315,7 +4105,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/605.jpg",
+          "caption": "MP605 中間高校下（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/605-02.jpg",
+          "caption": "MP605 中間高校下（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/9Qu2doJuOp0",
@@ -2338,7 +4143,29 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/606.jpg",
+          "caption": "MP606 朝霧四丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/606-02.jpg",
+          "caption": "MP606 朝霧四丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/606-03.jpg",
+          "caption": "MP606 朝霧四丁目の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZIjC3JhnqMc",
@@ -2361,7 +4188,29 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/607.jpg",
+          "caption": "MP607 桜台一丁目入口の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/607-02.jpg",
+          "caption": "MP607 桜台一丁目入口の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/607-03.jpg",
+          "caption": "MP607 桜台一丁目入口の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/pCqa9XUUSVI",
@@ -2384,7 +4233,29 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/608.jpg",
+          "caption": "MP608 桜台一丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/608-02.jpg",
+          "caption": "MP608 桜台一丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/608-03.jpg",
+          "caption": "MP608 桜台一丁目の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/K_TKHgylmVc",
@@ -2407,7 +4278,36 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/609.jpg",
+          "caption": "MP609 桜台一丁目20番の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/609-02.jpg",
+          "caption": "MP609 桜台一丁目20番の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/609-03.jpg",
+          "caption": "MP609 桜台一丁目20番の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/609-04.jpg",
+          "caption": "MP609 桜台一丁目20番の現地写真4（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/g6_l7yIquls",
@@ -2430,7 +4330,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/610.jpg",
+          "caption": "MP610 桜台二丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/610-02.jpg",
+          "caption": "MP610 桜台二丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/r03Muvfwy6Y",
@@ -2453,7 +4368,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/611.jpg",
+          "caption": "MP611 桜台公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/611-02.jpg",
+          "caption": "MP611 桜台公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZxAkD1R3Rmk",
@@ -2476,7 +4406,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/612.jpg",
+          "caption": "MP612 通谷五区第1公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/612-02.jpg",
+          "caption": "MP612 通谷五区第1公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/OvMoYEYlAtw",
@@ -2499,7 +4444,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/613.jpg",
+          "caption": "MP613 セブンイレブン中間通谷店の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/613-02.jpg",
+          "caption": "MP613 セブンイレブン中間通谷店の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/AueHqn_xA40",
@@ -2522,7 +4482,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/614.jpg",
+          "caption": "MP614 太賀通り一丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/614-02.jpg",
+          "caption": "MP614 太賀通り一丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Yk5ouOU-cfY",
@@ -2545,7 +4520,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/615.jpg",
+          "caption": "MP615 太賀中央通り二丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/HT_NBdSOwFo",
@@ -2568,7 +4551,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/616.jpg",
+          "caption": "MP616 太賀通り二丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/616-02.jpg",
+          "caption": "MP616 太賀通り二丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/o_D7cvIapUg",
@@ -2591,7 +4589,15 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/617.jpg",
+          "caption": "MP617 太賀中央通り三丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/WEpp4ocQTyU",
@@ -2614,7 +4620,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/618.jpg",
+          "caption": "MP618 太賀二区公民館前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/618-02.jpg",
+          "caption": "MP618 太賀二区公民館前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/cvYjbRvZBf8",
@@ -2637,7 +4658,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/619.jpg",
+          "caption": "MP619 太賀三区公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/619-02.jpg",
+          "caption": "MP619 太賀三区公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/IIYF08L5ik4",
@@ -2660,7 +4696,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/620.jpg",
+          "caption": "MP620 太賀四丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/620-02.jpg",
+          "caption": "MP620 太賀四丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/fM3uzC3KkF8",
@@ -2683,7 +4734,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/621.jpg",
+          "caption": "MP621 通谷一区公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/621-02.jpg",
+          "caption": "MP621 通谷一区公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/GN9KeiJ4laM",
@@ -2706,7 +4772,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/622.jpg",
+          "caption": "MP622 通谷一丁目公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/622-02.jpg",
+          "caption": "MP622 通谷一丁目公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/25IPHJLv-hU",
@@ -2729,7 +4810,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/623.jpg",
+          "caption": "MP623 通谷一丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/623-02.jpg",
+          "caption": "MP623 通谷一丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/zB_YNk3_lO0",
@@ -2752,7 +4848,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/624.jpg",
+          "caption": "MP624 通谷一丁目24番の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/624-02.jpg",
+          "caption": "MP624 通谷一丁目24番の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/aDLKHy72VVw",
@@ -2778,8 +4889,17 @@
       "photos": [
         {
           "url": "public-data/photos/625.jpg",
-          "caption": "MP625 通谷団地口（北向き）の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP625 通谷団地口（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/625-02.jpg",
+          "caption": "MP625 通谷団地口（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
         }
       ],
       "videos": [
@@ -2807,8 +4927,17 @@
       "photos": [
         {
           "url": "public-data/photos/626.jpg",
-          "caption": "MP626 通谷団地口（南向き）の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP626 通谷団地口（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/626-02.jpg",
+          "caption": "MP626 通谷団地口（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
         }
       ],
       "videos": [
@@ -2833,7 +4962,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/627.jpg",
+          "caption": "MP627 通谷電停（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/627-02.jpg",
+          "caption": "MP627 通谷電停（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/F8eFMA_AVN4",
@@ -2856,7 +5000,29 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/628.jpg",
+          "caption": "MP628 通谷電停（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/628-02.jpg",
+          "caption": "MP628 通谷電停（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/628-03.jpg",
+          "caption": "MP628 通谷電停（西向き）の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/CrPR3oamIRk",
@@ -2879,7 +5045,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/629.jpg",
+          "caption": "MP629 ハピネスなかまの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/629-02.jpg",
+          "caption": "MP629 ハピネスなかまの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/tziHbxCAmKI",
@@ -2902,7 +5083,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/630.jpg",
+          "caption": "MP630 通谷二区公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/630-02.jpg",
+          "caption": "MP630 通谷二区公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/79l78LBHOXU",
@@ -2925,7 +5121,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/631.jpg",
+          "caption": "MP631 通谷給水塔そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/631-02.jpg",
+          "caption": "MP631 通谷給水塔そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/-ItaIR874ns",
@@ -2948,7 +5159,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/632.jpg",
+          "caption": "MP632 通谷二区公園そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/632-02.jpg",
+          "caption": "MP632 通谷二区公園そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/XDsiIZxSxw0",
@@ -2971,7 +5197,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/633.jpg",
+          "caption": "MP633 通谷二区（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/633-02.jpg",
+          "caption": "MP633 通谷二区（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/lJ00RxW08to",
@@ -2994,7 +5235,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/634.jpg",
+          "caption": "MP634 通谷二区（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/634-02.jpg",
+          "caption": "MP634 通谷二区（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/2R8zcj5CtUE",
@@ -3017,7 +5273,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/635.jpg",
+          "caption": "MP635 通谷三区公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/635-02.jpg",
+          "caption": "MP635 通谷三区公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/45lVKnttii8",
@@ -3040,7 +5311,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/636.jpg",
+          "caption": "MP636 通谷四丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/636-02.jpg",
+          "caption": "MP636 通谷四丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/u45s2yJ3orI",
@@ -3066,8 +5352,17 @@
       "photos": [
         {
           "url": "public-data/photos/637.jpg",
-          "caption": "MP637 中間南小学校前（北向き）の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP637 中間南小学校前（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/637-02.jpg",
+          "caption": "MP637 中間南小学校前（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
         }
       ],
       "videos": [
@@ -3092,7 +5387,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/638.jpg",
+          "caption": "MP638 中間南小学校前（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/638-02.jpg",
+          "caption": "MP638 中間南小学校前（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/SYidWRv39zg",
@@ -3115,7 +5425,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/639.jpg",
+          "caption": "MP639 塔野口（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/639-02.jpg",
+          "caption": "MP639 塔野口（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/pTnlSgqz4R8",
@@ -3138,7 +5463,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/640.jpg",
+          "caption": "MP640 塔野口（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/640-02.jpg",
+          "caption": "MP640 塔野口（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/DsxUlKO46Ds",
@@ -3164,8 +5504,17 @@
       "photos": [
         {
           "url": "public-data/photos/641.jpg",
-          "caption": "MP641 中間南小学校の現地写真（撮影時の状況）",
-          "photographedAt": ""
+          "caption": "MP641 中間南小学校の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/641-02.jpg",
+          "caption": "MP641 中間南小学校の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
         }
       ],
       "videos": [
@@ -3190,7 +5539,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/642.jpg",
+          "caption": "MP642 通谷四区第1公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/642-02.jpg",
+          "caption": "MP642 通谷四区第1公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/8gJxLjdYQ7k",
@@ -3213,7 +5577,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/643.jpg",
+          "caption": "MP643 通谷四区第4公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/643-02.jpg",
+          "caption": "MP643 通谷四区第4公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/e1zhYelFUxk",
@@ -3236,7 +5615,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/644.jpg",
+          "caption": "MP644 通谷五丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/644-02.jpg",
+          "caption": "MP644 通谷五丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -3252,7 +5646,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/645.jpg",
+          "caption": "MP645 通谷六丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/645-02.jpg",
+          "caption": "MP645 通谷六丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [],
       "excludeFromNearby": false,
       "note": ""
@@ -3268,7 +5677,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/646.jpg",
+          "caption": "MP646 星ヶ丘公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/646-02.jpg",
+          "caption": "MP646 星ヶ丘公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/bfnrD3cJ6zg",
@@ -3291,7 +5715,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/647.jpg",
+          "caption": "MP647 星ヶ丘団地の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/647-02.jpg",
+          "caption": "MP647 星ヶ丘団地の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/8XASUi7KrCQ",
@@ -3314,7 +5753,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/648.jpg",
+          "caption": "MP648 鍋山商店街前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/648-02.jpg",
+          "caption": "MP648 鍋山商店街前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/wiDNhnEti6U",
@@ -3337,7 +5791,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/649.jpg",
+          "caption": "MP649 鍋山の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/649-02.jpg",
+          "caption": "MP649 鍋山の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7cfs1sELMqU",
@@ -3360,7 +5829,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/650.jpg",
+          "caption": "MP650 鍋山公民館下の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/650-02.jpg",
+          "caption": "MP650 鍋山公民館下の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/h_7WTBnuw2Y",
@@ -3383,7 +5867,22 @@
       "photoDate": "",
       "photoAvailable": true,
       "videoAvailable": true,
-      "photos": [],
+      "photos": [
+        {
+          "url": "public-data/photos/651.jpg",
+          "caption": "MP651 脾胃坂児童公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "photo"
+        },
+        {
+          "url": "public-data/photos/651-02.jpg",
+          "caption": "MP651 脾胃坂児童公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "photo"
+        }
+      ],
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/_kXEZ8DTqbU",
@@ -3943,7 +6442,15 @@
     "entranceConfirmed": 0,
     "routeConfirmed": 0,
     "userTrials": 0,
-    "staffTrials": 0
+    "staffTrials": 0,
+    "photoCollection": {
+      "updatedAt": "2026-12-01",
+      "stops": 169,
+      "photos": 338,
+      "originalFilesMatched": 338,
+      "existingPublicFilesPreserved": 6,
+      "waitingAreaFieldConfirmationAdded": 0
+    }
   },
   "policy": "登録済み地点の中の候補。距離は入口未確認の代表点からの直線距離です。市全体の最寄り、徒歩経路、徒歩時間、安全・利用可能性を確定しません。",
   "sources": {
