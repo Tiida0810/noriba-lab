@@ -16,3 +16,11 @@ cache/
 *-review/
 *-tools/
 __pycache__/
+
+# Only the six photographs individually reviewed for the UDC release.
+!public-data/photos/213.jpg
+!public-data/photos/518.jpeg
+!public-data/photos/625.jpg
+!public-data/photos/626.jpg
+!public-data/photos/637.jpg
+!public-data/photos/641.jpg

@@ -1,0 +1,3954 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-30",
+  "totalPlanned": 213,
+  "sourceNote": "中間市の実MP169地点を自主調査の受領台帳・原素材保存台帳と照合。計算上の仮配置213点とは別です。写真原本と動画原本は各169地点。公開収録写真は6地点、公開済み動画リンクは93地点（11月29日の公開状況記録）。受領日は撮影日と異なる場合があります。",
+  "stops": [
+    {
+      "id": "101",
+      "name": "下大隈公民館",
+      "lat": 33.812731,
+      "lon": 130.701232,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "102",
+      "name": "下大隈JRガード横",
+      "lat": 33.811858,
+      "lon": 130.698802,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "103",
+      "name": "瀬戸",
+      "lat": 33.807597,
+      "lon": 130.6937,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "104",
+      "name": "中間中学校",
+      "lat": 33.816016,
+      "lon": 130.702219,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "105",
+      "name": "砂山公民館",
+      "lat": 33.824252,
+      "lon": 130.695272,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "106",
+      "name": "砂山ゆかい農園前",
+      "lat": 33.822746,
+      "lon": 130.697117,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "107",
+      "name": "砂山7組",
+      "lat": 33.829693,
+      "lon": 130.691436,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "108",
+      "name": "中底井野公民館",
+      "lat": 33.820519,
+      "lon": 130.678315,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "109",
+      "name": "中底井野3組（東向き）",
+      "lat": 33.822287,
+      "lon": 130.677457,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "110",
+      "name": "中底井野3組（西向き）",
+      "lat": 33.822251,
+      "lon": 130.677752,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "111",
+      "name": "中底井野集会所",
+      "lat": 33.82437,
+      "lon": 130.682394,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "112",
+      "name": "砂山口（東向き）",
+      "lat": 33.818744,
+      "lon": 130.695969,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "113",
+      "name": "砂山口（西向き）",
+      "lat": 33.818597,
+      "lon": 130.695948,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "114",
+      "name": "地域交流センターさくら館",
+      "lat": 33.817766,
+      "lon": 130.699685,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "115",
+      "name": "垣生町さくら館そば",
+      "lat": 33.818396,
+      "lon": 130.699542,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "116",
+      "name": "JR筑前垣生駅",
+      "lat": 33.818267,
+      "lon": 130.701763,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "117",
+      "name": "垣生町入口（北向き）",
+      "lat": 33.816818,
+      "lon": 130.703914,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "118",
+      "name": "垣生町入口（南向き）",
+      "lat": 33.816808,
+      "lon": 130.704084,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "119",
+      "name": "底井野校区まちづくり協議会事務所",
+      "lat": 33.817228,
+      "lon": 130.694896,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "120",
+      "name": "底井野郵便局",
+      "lat": 33.814002,
+      "lon": 130.690753,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "121",
+      "name": "上底井野15組（北向き）",
+      "lat": 33.816132,
+      "lon": 130.69296,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "122",
+      "name": "上底井野15組（南向き）",
+      "lat": 33.81603,
+      "lon": 130.693062,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "123",
+      "name": "上底井野7組入口（北向き）",
+      "lat": 33.815388,
+      "lon": 130.68192,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "124",
+      "name": "上底井野7組入口（南向き）",
+      "lat": 33.815358,
+      "lon": 130.682051,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "125",
+      "name": "上底井野公民館",
+      "lat": 33.813382,
+      "lon": 130.686292,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "126",
+      "name": "底井野小学校横",
+      "lat": 33.81279,
+      "lon": 130.692098,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-22提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "127",
+      "name": "シルバー人材センター",
+      "lat": 33.813837,
+      "lon": 130.695857,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "128",
+      "name": "垣生砂山",
+      "lat": 33.826079,
+      "lon": 130.692037,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-23提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "201",
+      "name": "岩瀬西町二区第4公園",
+      "lat": 33.835818,
+      "lon": 130.702919,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "202",
+      "name": "岩瀬西町信号前",
+      "lat": 33.835917,
+      "lon": 130.706188,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "203",
+      "name": "岩瀬西町（北向き）",
+      "lat": 33.833401,
+      "lon": 130.706929,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "204",
+      "name": "岩瀬西町（南向き）",
+      "lat": 33.833383,
+      "lon": 130.707025,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "205",
+      "name": "岩瀬西町一区公民館",
+      "lat": 33.834403,
+      "lon": 130.704649,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "2026年11月1日に須賀神社駐車場へ移設。11月29日受領の写真・座標資料を採用。市の移設告知 https://www.city.nakama.lg.jp/soshiki/19/21398.html と受領記録の場所説明を照合。"
+    },
+    {
+      "id": "206",
+      "name": "大膳橋（東向き）",
+      "lat": 33.840096,
+      "lon": 130.704657,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "207",
+      "name": "大膳橋（西向き）",
+      "lat": 33.839997,
+      "lon": 130.705132,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "211",
+      "name": "栄町公園",
+      "lat": 33.827104,
+      "lon": 130.707133,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/GYp8TGZgj2E",
+          "title": "MP211の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "212",
+      "name": "中間駅西口（北向き）",
+      "lat": 33.827381,
+      "lon": 130.707959,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7uAQdAxeN6Q",
+          "title": "MP212の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "213",
+      "name": "中間駅西口（南向き）",
+      "lat": 33.827987,
+      "lon": 130.709171,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/213.jpg",
+          "caption": "MP213 中間駅西口（南向き）の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/i5rUjbP2zLM",
+          "title": "MP213の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "214",
+      "name": "JR中間駅前",
+      "lat": 33.827483,
+      "lon": 130.710244,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/sp0dVN1H0sU",
+          "title": "MP214の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "215",
+      "name": "御館町公民館",
+      "lat": 33.825959,
+      "lon": 130.710972,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "216",
+      "name": "中央二丁目（御館町）",
+      "lat": 33.828642,
+      "lon": 130.709428,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "217",
+      "name": "昭和町（北向き）",
+      "lat": 33.824733,
+      "lon": 130.708184,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/NCdOSgizGjg",
+          "title": "MP217の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "218",
+      "name": "昭和町（南向き）",
+      "lat": 33.82521,
+      "lon": 130.709702,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/6M0qcv9mz0c",
+          "title": "MP218の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "219",
+      "name": "昭和町イベント広場",
+      "lat": 33.825816,
+      "lon": 130.706521,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/uW8hfvXvtp8",
+          "title": "MP219の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "229",
+      "name": "仲町一丁目（北向き）",
+      "lat": 33.819363,
+      "lon": 130.70938,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7m3UKT5Q9mI",
+          "title": "MP229の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "230",
+      "name": "仲町一丁目（南向き）",
+      "lat": 33.81902,
+      "lon": 130.709579,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dS5JPGuyNHg",
+          "title": "MP230の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "231",
+      "name": "仲町三丁目（北向き）",
+      "lat": 33.821146,
+      "lon": 130.708517,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/vjjMD8Jzok0",
+          "title": "MP231の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "232",
+      "name": "仲町三丁目（南向き）",
+      "lat": 33.821257,
+      "lon": 130.708608,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/UAaTQOqJcTo",
+          "title": "MP232の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "233",
+      "name": "太陽の広場",
+      "lat": 33.821623,
+      "lon": 130.709665,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/0wGYwV5udCo",
+          "title": "MP233の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "234",
+      "name": "鳥森（北向き）",
+      "lat": 33.821128,
+      "lon": 130.710566,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Z5IGBFQ-cQ0",
+          "title": "MP234の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "235",
+      "name": "鳥森（南向き）",
+      "lat": 33.821645,
+      "lon": 130.710668,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/NQiHDBtlGV8",
+          "title": "MP235の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "236",
+      "name": "鳥森公民館",
+      "lat": 33.821823,
+      "lon": 130.713098,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/1XyDixT22eE",
+          "title": "MP236の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "237",
+      "name": "中央二丁目（鳥森）",
+      "lat": 33.823695,
+      "lon": 130.711982,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/v-lj8_Gk1uU",
+          "title": "MP237の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "301",
+      "name": "岩瀬東町（北向き）",
+      "lat": 33.831792,
+      "lon": 130.708275,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "302",
+      "name": "岩瀬東町（南向き）",
+      "lat": 33.832068,
+      "lon": 130.708313,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "303",
+      "name": "岩瀬東町公民館",
+      "lat": 33.832104,
+      "lon": 130.709589,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "304",
+      "name": "寿町（東向き）",
+      "lat": 33.827982,
+      "lon": 130.713226,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "305",
+      "name": "寿町（西向き）",
+      "lat": 33.827848,
+      "lon": 130.712958,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "306",
+      "name": "人権センター",
+      "lat": 33.829396,
+      "lon": 130.714723,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "307",
+      "name": "寿団地集会所",
+      "lat": 33.830593,
+      "lon": 130.711735,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "308",
+      "name": "岩瀬南町公民館",
+      "lat": 33.829613,
+      "lon": 130.712138,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "309",
+      "name": "岩瀬北町公民館",
+      "lat": 33.835615,
+      "lon": 130.710732,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "310",
+      "name": "岩瀬北町公園",
+      "lat": 33.835222,
+      "lon": 130.712377,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "311",
+      "name": "中間ハーモニーホール（東向き）",
+      "lat": 33.827314,
+      "lon": 130.717389,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "312",
+      "name": "中間ハーモニーホール（西向き）",
+      "lat": 33.827189,
+      "lon": 130.717341,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "313",
+      "name": "蓮花寺三丁目",
+      "lat": 33.830946,
+      "lon": 130.715442,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "314",
+      "name": "下蓮花寺公民館そば",
+      "lat": 33.828553,
+      "lon": 130.717706,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "315",
+      "name": "中間北小学校そば",
+      "lat": 33.832149,
+      "lon": 130.713849,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "316",
+      "name": "自由ヶ丘公民館横",
+      "lat": 33.834626,
+      "lon": 130.715345,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "317",
+      "name": "高見公園",
+      "lat": 33.822603,
+      "lon": 130.715152,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "318",
+      "name": "中牟田公園",
+      "lat": 33.823374,
+      "lon": 130.717202,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "319",
+      "name": "中牟田公民館",
+      "lat": 33.824506,
+      "lon": 130.718081,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "320",
+      "name": "切畑公園",
+      "lat": 33.82225,
+      "lon": 130.72132,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "321",
+      "name": "宮林（東向き）",
+      "lat": 33.822149,
+      "lon": 130.719326,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "322",
+      "name": "宮林（西向き）",
+      "lat": 33.82218,
+      "lon": 130.71954,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "323",
+      "name": "曙公園",
+      "lat": 33.824751,
+      "lon": 130.714176,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "324",
+      "name": "白天公民館",
+      "lat": 33.821601,
+      "lon": 130.716708,
+      "coordinateBasis": "受領座標画面を実見して転記・現地看板番号と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-29提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "501",
+      "name": "新手（東向き）",
+      "lat": 33.817113,
+      "lon": 130.711236,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dGUaQBoeEsw",
+          "title": "MP501の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "502",
+      "name": "新手（西向き）",
+      "lat": 33.817197,
+      "lon": 130.711569,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/m7cd1GOJZo0",
+          "title": "MP502の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "503",
+      "name": "ジョイパルなかま庭球場",
+      "lat": 33.812379,
+      "lon": 130.711526,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/B5QTGIyuoS4",
+          "title": "MP503の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "504",
+      "name": "新手小公園",
+      "lat": 33.814358,
+      "lon": 130.713307,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/YW7JQVRqU1k",
+          "title": "MP504の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "505",
+      "name": "中間二丁目",
+      "lat": 33.814122,
+      "lon": 130.710802,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/T_Yat6jPQBk",
+          "title": "MP505の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "506",
+      "name": "中間三丁目（新手）",
+      "lat": 33.814782,
+      "lon": 130.711923,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-5wMtuzt9HU",
+          "title": "MP506の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "507",
+      "name": "扇ヶ浦一丁目5番",
+      "lat": 33.818669,
+      "lon": 130.721318,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "508",
+      "name": "扇ヶ浦一区公園",
+      "lat": 33.819212,
+      "lon": 130.724186,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "509",
+      "name": "扇ヶ浦一区公民館横",
+      "lat": 33.820513,
+      "lon": 130.722603,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "510",
+      "name": "扇ヶ浦二丁目12番",
+      "lat": 33.817102,
+      "lon": 130.723948,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "511",
+      "name": "扇ヶ浦二区第2公園",
+      "lat": 33.818909,
+      "lon": 130.716788,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "512",
+      "name": "扇ヶ浦二区公民館",
+      "lat": 33.819457,
+      "lon": 130.719868,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "513",
+      "name": "イオンなかま店",
+      "lat": 33.823847,
+      "lon": 130.723285,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/iruhXeiXlqk",
+          "title": "MP513の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "514",
+      "name": "犬王（東向き）",
+      "lat": 33.825259,
+      "lon": 130.721541,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/6EZnDBYtjAs",
+          "title": "MP514の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "515",
+      "name": "犬王（西向き）",
+      "lat": 33.825152,
+      "lon": 130.721547,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/YoNyk_jGQAg",
+          "title": "MP515の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "516",
+      "name": "中間市立病院前（東向き）",
+      "lat": 33.826327,
+      "lon": 130.719353,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/45GzWikSZ7c",
+          "title": "MP516の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。"
+    },
+    {
+      "id": "517",
+      "name": "中間市立病院前（西向き）",
+      "lat": 33.826259,
+      "lon": 130.719272,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/HP1aP60mK90",
+          "title": "MP517の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。"
+    },
+    {
+      "id": "518",
+      "name": "中間市役所",
+      "lat": 33.816301,
+      "lon": 130.70893,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/518.jpeg",
+          "caption": "MP518 中間市役所の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "519",
+      "name": "徳若（北向き）",
+      "lat": 33.818066,
+      "lon": 130.714392,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/S0zx6ff3J4k",
+          "title": "MP519の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "520",
+      "name": "徳若（南向き）",
+      "lat": 33.818383,
+      "lon": 130.71423,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Jzj8MKHtDbk",
+          "title": "MP520の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "521",
+      "name": "レガネット中間",
+      "lat": 33.816404,
+      "lon": 130.71612,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "522",
+      "name": "中尾第1公民館",
+      "lat": 33.816997,
+      "lon": 130.71343,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "523",
+      "name": "中間三丁目（北向き）",
+      "lat": 33.816801,
+      "lon": 130.712411,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/lAx3-AybL5E",
+          "title": "MP523の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "524",
+      "name": "中間三丁目（南向き）",
+      "lat": 33.817028,
+      "lon": 130.712454,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/m1AVqOueHFU",
+          "title": "MP524の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "525",
+      "name": "中尾三丁目",
+      "lat": 33.8148,
+      "lon": 130.716807,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "526",
+      "name": "中尾第2公民館",
+      "lat": 33.813479,
+      "lon": 130.71721,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "527",
+      "name": "中尾第3公民館",
+      "lat": 33.812615,
+      "lon": 130.714895,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "528",
+      "name": "中尾二丁目",
+      "lat": 33.811265,
+      "lon": 130.715789,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "529",
+      "name": "本町公園",
+      "lat": 33.818387,
+      "lon": 130.711415,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ZUCuGpdVJkc",
+          "title": "MP529の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "530",
+      "name": "中央一丁目（本町）",
+      "lat": 33.819898,
+      "lon": 130.712878,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/upsFRM-A5vA",
+          "title": "MP530の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "531",
+      "name": "松ヶ岡一区公民館前",
+      "lat": 33.816203,
+      "lon": 130.722523,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/1oMJCIMCvm0",
+          "title": "MP531の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "532",
+      "name": "松ヶ岡二区公民館横",
+      "lat": 33.816327,
+      "lon": 130.720117,
+      "coordinateBasis": "元の地図画像と照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/4sN3m1kB4Fc",
+          "title": "MP532の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "533",
+      "name": "遠賀川水源地ポンプ室",
+      "lat": 33.810481,
+      "lon": 130.706392,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/vT2b0G1C9QY",
+          "title": "MP533の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "534",
+      "name": "土手ノ内一区第2公園",
+      "lat": 33.805631,
+      "lon": 130.70702,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/M2CnnMwkWa0",
+          "title": "MP534の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "535",
+      "name": "土手ノ内一区公民館",
+      "lat": 33.809678,
+      "lon": 130.708286,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/yjSGV8rvEwA",
+          "title": "MP535の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "536",
+      "name": "土手ノ内二区第1公園",
+      "lat": 33.810788,
+      "lon": 130.710523,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/MwqYpGU4UvE",
+          "title": "MP536の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "537",
+      "name": "土手ノ内二区第2公園",
+      "lat": 33.807276,
+      "lon": 130.710373,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/mPBiWhm6aww",
+          "title": "MP537の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "538",
+      "name": "土手ノ内二区公民館",
+      "lat": 33.8086,
+      "lon": 130.710104,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/SmvoKo25Sog",
+          "title": "MP538の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "539",
+      "name": "土手の内郵便局",
+      "lat": 33.808827,
+      "lon": 130.712154,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/l6XPKV83JU8",
+          "title": "MP539の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "540",
+      "name": "土手ノ内三区お地蔵公園",
+      "lat": 33.807307,
+      "lon": 130.71379,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/q1uGT_uiYSs",
+          "title": "MP540の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "541",
+      "name": "土手ノ内三丁目",
+      "lat": 33.807111,
+      "lon": 130.715447,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dgpbbG3XMLQ",
+          "title": "MP541の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "601",
+      "name": "朝霧公民館",
+      "lat": 33.816297,
+      "lon": 130.729722,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Z5hbAJ-M9l0",
+          "title": "MP601の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "602",
+      "name": "朝霧公民館そば",
+      "lat": 33.817179,
+      "lon": 130.729277,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/JL6TN5mwaxA",
+          "title": "MP602の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "603",
+      "name": "朝霧",
+      "lat": 33.817273,
+      "lon": 130.730795,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/bLnOaI1_ECI",
+          "title": "MP603の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "604",
+      "name": "中間高校下（東向き）",
+      "lat": 33.815285,
+      "lon": 130.732635,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/DLpZV6UPl9k",
+          "title": "MP604の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "605",
+      "name": "中間高校下（西向き）",
+      "lat": 33.814911,
+      "lon": 130.731594,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/9Qu2doJuOp0",
+          "title": "MP605の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "606",
+      "name": "朝霧四丁目",
+      "lat": 33.815272,
+      "lon": 130.728032,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-03",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ZIjC3JhnqMc",
+          "title": "MP606の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "607",
+      "name": "桜台一丁目入口",
+      "lat": 33.822117,
+      "lon": 130.735473,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/pCqa9XUUSVI",
+          "title": "MP607の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "608",
+      "name": "桜台一丁目",
+      "lat": 33.820794,
+      "lon": 130.736873,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/K_TKHgylmVc",
+          "title": "MP608の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "609",
+      "name": "桜台一丁目20番",
+      "lat": 33.819635,
+      "lon": 130.738386,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/g6_l7yIquls",
+          "title": "MP609の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "610",
+      "name": "桜台二丁目",
+      "lat": 33.820119,
+      "lon": 130.740505,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/r03Muvfwy6Y",
+          "title": "MP610の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "611",
+      "name": "桜台公民館そば",
+      "lat": 33.819127,
+      "lon": 130.742538,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ZxAkD1R3Rmk",
+          "title": "MP611の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "612",
+      "name": "通谷五区第1公園",
+      "lat": 33.817705,
+      "lon": 130.74316,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/OvMoYEYlAtw",
+          "title": "MP612の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "613",
+      "name": "セブンイレブン中間通谷店",
+      "lat": 33.817135,
+      "lon": 130.742591,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/AueHqn_xA40",
+          "title": "MP613の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "614",
+      "name": "太賀通り一丁目",
+      "lat": 33.825609,
+      "lon": 130.725679,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Yk5ouOU-cfY",
+          "title": "MP614の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "615",
+      "name": "太賀中央通り二丁目",
+      "lat": 33.825473,
+      "lon": 130.727142,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/HT_NBdSOwFo",
+          "title": "MP615の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "616",
+      "name": "太賀通り二丁目",
+      "lat": 33.82708,
+      "lon": 130.726832,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/o_D7cvIapUg",
+          "title": "MP616の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "617",
+      "name": "太賀中央通り三丁目",
+      "lat": 33.827327,
+      "lon": 130.728526,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/WEpp4ocQTyU",
+          "title": "MP617の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "618",
+      "name": "太賀二区公民館前",
+      "lat": 33.828585,
+      "lon": 130.727912,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/cvYjbRvZBf8",
+          "title": "MP618の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "619",
+      "name": "太賀三区公園",
+      "lat": 33.830482,
+      "lon": 130.728161,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/IIYF08L5ik4",
+          "title": "MP619の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "620",
+      "name": "太賀四丁目",
+      "lat": 33.830397,
+      "lon": 130.726761,
+      "coordinateBasis": "再取得した採用座標画面と過去台帳を再照合済み",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-24以前の取得済み記録",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/fM3uzC3KkF8",
+          "title": "MP620の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "621",
+      "name": "通谷一区公園",
+      "lat": 33.821042,
+      "lon": 130.729387,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/GN9KeiJ4laM",
+          "title": "MP621の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "622",
+      "name": "通谷一丁目公民館",
+      "lat": 33.822946,
+      "lon": 130.728815,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/25IPHJLv-hU",
+          "title": "MP622の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "623",
+      "name": "通谷一丁目",
+      "lat": 33.821351,
+      "lon": 130.731394,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/zB_YNk3_lO0",
+          "title": "MP623の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "624",
+      "name": "通谷一丁目24番",
+      "lat": 33.822241,
+      "lon": 130.731186,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/aDLKHy72VVw",
+          "title": "MP624の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "625",
+      "name": "通谷団地口（北向き）",
+      "lat": 33.823254,
+      "lon": 130.731503,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/625.jpg",
+          "caption": "MP625 通谷団地口（北向き）の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7vvJkd0B5k4",
+          "title": "MP625の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "626",
+      "name": "通谷団地口（南向き）",
+      "lat": 33.822984,
+      "lon": 130.731779,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/626.jpg",
+          "caption": "MP626 通谷団地口（南向き）の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/9gL82T_2UIo",
+          "title": "MP626の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "627",
+      "name": "通谷電停（東向き）",
+      "lat": 33.823316,
+      "lon": 130.725404,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/F8eFMA_AVN4",
+          "title": "MP627の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "628",
+      "name": "通谷電停（西向き）",
+      "lat": 33.823129,
+      "lon": 130.725527,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/CrPR3oamIRk",
+          "title": "MP628の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "629",
+      "name": "ハピネスなかま",
+      "lat": 33.822717,
+      "lon": 130.73223,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-10-31",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/tziHbxCAmKI",
+          "title": "MP629の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "630",
+      "name": "通谷二区公民館そば",
+      "lat": 33.818802,
+      "lon": 130.731782,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/79l78LBHOXU",
+          "title": "MP630の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "631",
+      "name": "通谷給水塔そば",
+      "lat": 33.820442,
+      "lon": 130.730441,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-ItaIR874ns",
+          "title": "MP631の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "632",
+      "name": "通谷二区公園そば",
+      "lat": 33.818815,
+      "lon": 130.733365,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/XDsiIZxSxw0",
+          "title": "MP632の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "633",
+      "name": "通谷二区（北向き）",
+      "lat": 33.821052,
+      "lon": 130.734196,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/lJ00RxW08to",
+          "title": "MP633の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "634",
+      "name": "通谷二区（南向き）",
+      "lat": 33.820731,
+      "lon": 130.734486,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/2R8zcj5CtUE",
+          "title": "MP634の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "635",
+      "name": "通谷三区公民館",
+      "lat": 33.817919,
+      "lon": 130.7375,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/45lVKnttii8",
+          "title": "MP635の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "636",
+      "name": "通谷四丁目",
+      "lat": 33.817416,
+      "lon": 130.736572,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/u45s2yJ3orI",
+          "title": "MP636の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "637",
+      "name": "中間南小学校前（北向き）",
+      "lat": 33.816636,
+      "lon": 130.737919,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/637.jpg",
+          "caption": "MP637 中間南小学校前（北向き）の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/HP7XZcM13Qg",
+          "title": "MP637の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "638",
+      "name": "中間南小学校前（南向き）",
+      "lat": 33.816426,
+      "lon": 130.737887,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/SYidWRv39zg",
+          "title": "MP638の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "639",
+      "name": "塔野口（東向き）",
+      "lat": 33.819354,
+      "lon": 130.738033,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/pTnlSgqz4R8",
+          "title": "MP639の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "640",
+      "name": "塔野口（西向き）",
+      "lat": 33.819198,
+      "lon": 130.737533,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/DsxUlKO46Ds",
+          "title": "MP640の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "641",
+      "name": "中間南小学校",
+      "lat": 33.815116,
+      "lon": 130.738203,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "url": "public-data/photos/641.jpg",
+          "caption": "MP641 中間南小学校の現地写真（撮影時の状況）",
+          "photographedAt": ""
+        }
+      ],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/2ENhkgw1kt8",
+          "title": "MP641の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "642",
+      "name": "通谷四区第1公園",
+      "lat": 33.817246,
+      "lon": 130.739174,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/8gJxLjdYQ7k",
+          "title": "MP642の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "643",
+      "name": "通谷四区第4公園",
+      "lat": 33.816796,
+      "lon": 130.741974,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/e1zhYelFUxk",
+          "title": "MP643の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "644",
+      "name": "通谷五丁目",
+      "lat": 33.814339,
+      "lon": 130.740059,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "645",
+      "name": "通谷六丁目",
+      "lat": 33.817884,
+      "lon": 130.74058,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "646",
+      "name": "星ヶ丘公園",
+      "lat": 33.820179,
+      "lon": 130.735956,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/bfnrD3cJ6zg",
+          "title": "MP646の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "647",
+      "name": "星ヶ丘団地",
+      "lat": 33.821574,
+      "lon": 130.735097,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/8XASUi7KrCQ",
+          "title": "MP647の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "648",
+      "name": "鍋山商店街前",
+      "lat": 33.821392,
+      "lon": 130.72642,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/wiDNhnEti6U",
+          "title": "MP648の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "649",
+      "name": "鍋山",
+      "lat": 33.819992,
+      "lon": 130.727426,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7cfs1sELMqU",
+          "title": "MP649の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "650",
+      "name": "鍋山公民館下",
+      "lat": 33.818699,
+      "lon": 130.728488,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/h_7WTBnuw2Y",
+          "title": "MP650の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    },
+    {
+      "id": "651",
+      "name": "脾胃坂児童公園",
+      "lat": 33.817581,
+      "lon": 130.727061,
+      "coordinateBasis": "受領地図画面の中心座標／過去保存台帳",
+      "positionStatus": "受領資料と保存台帳を照合（入口・徒歩経路・安全性の確認とは別）",
+      "acquiredAt": "2026-11-01",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/_kXEZ8DTqbU",
+          "title": "MP651の公開動画",
+          "publishedAt": "",
+          "checkedAt": "2026-11-29"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": ""
+    }
+  ],
+  "facilities": [
+    {
+      "id": "aeon_nakama",
+      "name": "イオンなかま店",
+      "aliases": [],
+      "priority": true,
+      "category": "商業",
+      "address": "福岡県中間市上蓮花寺1丁目1番1号",
+      "lat": 33.8231226,
+      "lon": 130.7231672,
+      "pointStatus": "representative",
+      "pointNote": "運営者公式ページのGeoCoordinatesによる施設代表点。入口・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "513"
+      ],
+      "sourceUrls": [
+        "https://tenpo.aeon-kyushu.info/detail/nakama/"
+      ],
+      "note": "",
+      "sourceRecordId": "operator:aeon-nakama",
+      "sourceDate": "2026",
+      "basis": "Operator page JSON-LD GeoCoordinates, facility representative not entrance"
+    },
+    {
+      "id": "nakama_hospital",
+      "name": "なかま病院",
+      "aliases": [
+        "新中間病院"
+      ],
+      "priority": true,
+      "category": "医療",
+      "address": "福岡県中間市通谷1丁目36番7号",
+      "lat": 33.8234949,
+      "lon": 130.7327514,
+      "pointStatus": "representative",
+      "pointNote": "移転後の病院公式プロフィールがリンクする住所ピン。新棟の代表点であり入口・車寄せ・徒歩経路未確認。旧病院座標は使用していない。",
+      "entranceStatus": "新棟の利用可能入口を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "625",
+        "626"
+      ],
+      "sourceUrls": [
+        "https://nakama.or.jp/about/profile/",
+        "https://nakama.or.jp/2026/04/06/post-4457/"
+      ],
+      "note": "公式2026-04-06告知で2026-04-12の名称変更・新棟移転を確認。旧位置・旧玄関のまま案内しない。625・626は周辺候補。",
+      "sourceRecordId": "operator:nakama-hospital-current",
+      "sourceDate": "2026",
+      "basis": "Official operator profile linked address-pin destination !3d/!4d; not embed viewport centre or certified entrance"
+    },
+    {
+      "id": "nakama_city_hall",
+      "name": "中間市役所",
+      "aliases": [],
+      "priority": true,
+      "category": "公共",
+      "address": "福岡県中間市中間一丁目1番1号",
+      "lat": null,
+      "lon": null,
+      "pointStatus": "unconfirmed",
+      "pointNote": "市公式マーカーとOSM代表点に約221mの差があるため距離評価保留。入口・徒歩経路未確認。",
+      "entranceStatus": "本館・別館の利用可能入口を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "518"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/soshiki/8/1420.html"
+      ],
+      "note": "公式アクセスページには旧コミュニティバス名称の記載があり、のるーとなかまの現行MP根拠には転用しない。",
+      "sourceRecordId": null,
+      "sourceDate": null,
+      "basis": "not_acquired"
+    },
+    {
+      "id": "jr_nakama",
+      "name": "JR中間駅",
+      "aliases": [
+        "中間駅"
+      ],
+      "priority": true,
+      "category": "駅",
+      "address": "",
+      "lat": 33.82776,
+      "lon": 130.709355,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 鉄道データ2025の駅区間の中点。駅出口・線路横断・徒歩経路未確認。",
+      "entranceStatus": "東口・西口あり、各出口位置は未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "214",
+        "212",
+        "213"
+      ],
+      "sourceUrls": [
+        "https://www.jrkyushu.co.jp/railway/station/1191734_1601.html",
+        "https://www.city.nakama.lg.jp/soshiki/19/1375.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html"
+      ],
+      "note": "JR公式で駅名確認。市営駐車場の公式案内に東口・西口の双方を確認。駅の住所番地と各出口座標は本調査で確定していない。東西口・線路横断を分けて確認する。",
+      "sourceRecordId": "N02:N02-25_GML:1611",
+      "sourceDate": "2025",
+      "basis": "N02 2025 EPSG6668→4326 representative point from station-line midpoint"
+    },
+    {
+      "id": "nakama_minami_elementary",
+      "name": "中間南小学校",
+      "aliases": [
+        "中間市立中間南小学校"
+      ],
+      "priority": true,
+      "category": "小学校",
+      "address": "福岡県中間市通谷五丁目14番1号",
+      "lat": 33.81474240239199,
+      "lon": 130.7395606630032,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "641",
+        "637",
+        "638"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1045.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:774",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "happiness_nakama",
+      "name": "ハピネスなかま本館",
+      "aliases": [
+        "総合会館ハピネスなかま",
+        "中間市総合会館"
+      ],
+      "priority": false,
+      "category": "公共",
+      "address": "福岡県中間市通谷一丁目36番10号",
+      "lat": 33.822816,
+      "lon": 130.73258,
+      "pointStatus": "representative",
+      "pointNote": "市公式施設地図の施設代表マーカー。入口・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "629"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/soshiki/16/1478.html",
+        "https://www.city.nakama.lg.jp/map/list/list101.html"
+      ],
+      "note": "別館は通谷一丁目36番16号。本館と別館を混同しない。",
+      "sourceRecordId": "citymap:101:2",
+      "sourceDate": "2026",
+      "basis": "City official setMarkers latitude/longitude; representative marker, not certified entrance"
+    },
+    {
+      "id": "reganet_nakama",
+      "name": "レガネット中間",
+      "aliases": [
+        "レガネット 中間"
+      ],
+      "priority": false,
+      "category": "商業",
+      "address": "福岡県中間市東中間1-8-8",
+      "lat": null,
+      "lon": null,
+      "pointStatus": "unconfirmed",
+      "pointNote": "代表点を未確定。入口・徒歩経路も未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "521"
+      ],
+      "sourceUrls": [
+        "https://nishitetsu-store.jp/shoplist_chirashi/shop-list/reganet_nakama/"
+      ],
+      "note": "",
+      "sourceRecordId": null,
+      "sourceDate": null,
+      "basis": "not_acquired"
+    },
+    {
+      "id": "jr_chikuzen_habu",
+      "name": "JR筑前垣生駅",
+      "aliases": [
+        "筑前垣生駅"
+      ],
+      "priority": false,
+      "category": "駅",
+      "address": "",
+      "lat": 33.818445,
+      "lon": 130.702375,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 鉄道データ2025の駅区間の中点。駅出口・線路横断・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "116"
+      ],
+      "sourceUrls": [
+        "https://www.jrkyushu.co.jp/railway/station/1191696_1601.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html"
+      ],
+      "note": "JR公式で現行駅名を確認。住所番地・駅入口座標は本調査で確定していない。",
+      "sourceRecordId": "N02:N02-25_GML:1607",
+      "sourceDate": "2025",
+      "basis": "N02 2025 EPSG6668→4326 representative point from station-line midpoint"
+    },
+    {
+      "id": "toritani_station",
+      "name": "通谷駅",
+      "aliases": [
+        "通谷電停"
+      ],
+      "priority": false,
+      "category": "駅",
+      "address": "",
+      "lat": 33.82303,
+      "lon": 130.72701,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 鉄道データ2025の駅区間の中点。駅出口・線路横断・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "627",
+        "628"
+      ],
+      "sourceUrls": [
+        "https://www.chikutetsu.co.jp/station/",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html"
+      ],
+      "note": "運行会社の駅一覧で通谷駅（CK11）を確認。住所番地・ホーム別入口座標は未確認。",
+      "sourceRecordId": "N02:N02-25_GML:5168",
+      "sourceDate": "2025",
+      "basis": "N02 2025 EPSG6668→4326 representative point from station-line midpoint"
+    },
+    {
+      "id": "nakama_harmony_hall",
+      "name": "なかまハーモニーホール",
+      "aliases": [
+        "中間市市民会館"
+      ],
+      "priority": false,
+      "category": "文化",
+      "address": "福岡県中間市蓮花寺三丁目7番1号",
+      "lat": 33.8276079,
+      "lon": 130.7177477,
+      "pointStatus": "representative",
+      "pointNote": "市公式施設地図の施設代表マーカー。入口・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "311",
+        "312"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1738.html",
+        "https://www.city.nakama.lg.jp/map/list/list95.html"
+      ],
+      "note": "",
+      "sourceRecordId": "citymap:95:3",
+      "sourceDate": "2026",
+      "basis": "City official setMarkers latitude/longitude; representative marker, not certified entrance"
+    },
+    {
+      "id": "nakama_library",
+      "name": "中間市民図書館",
+      "aliases": [],
+      "priority": false,
+      "category": "文化",
+      "address": "福岡県中間市蓮花寺三丁目1番2号",
+      "lat": 33.8269348,
+      "lon": 130.7158121,
+      "pointStatus": "representative",
+      "pointNote": "市公式施設地図の施設代表マーカー。入口・徒歩経路未確認。",
+      "entranceStatus": "未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [],
+      "sourceUrls": [
+        "https://www.nakamalibrary.jp/access/index.html",
+        "https://www.city.nakama.lg.jp/site/education/1298.html",
+        "https://www.city.nakama.lg.jp/map/list/list95.html"
+      ],
+      "note": "",
+      "sourceRecordId": "citymap:95:4",
+      "sourceDate": "2026",
+      "basis": "City official setMarkers latitude/longitude; representative marker, not certified entrance"
+    },
+    {
+      "id": "sokoino_elementary",
+      "name": "底井野小学校",
+      "aliases": [
+        "中間市立底井野小学校"
+      ],
+      "priority": false,
+      "category": "小学校",
+      "address": "福岡県中間市大字上底井野825番地",
+      "lat": 33.8132766242896,
+      "lon": 130.69193444432528,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "126"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1049.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:770",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_higashi_elementary",
+      "name": "中間東小学校",
+      "aliases": [
+        "中間市立中間東小学校"
+      ],
+      "priority": false,
+      "category": "小学校",
+      "address": "福岡県中間市中尾四丁目2番1号",
+      "lat": 33.81625308867748,
+      "lon": 130.7176505829955,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1048.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:771",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_elementary",
+      "name": "中間小学校",
+      "aliases": [
+        "中間市立中間小学校"
+      ],
+      "priority": false,
+      "category": "小学校",
+      "address": "福岡県中間市長津一丁目26番1号",
+      "lat": 33.82509520036073,
+      "lon": 130.70469850093784,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "238"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1047.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:772",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_kita_elementary",
+      "name": "中間北小学校",
+      "aliases": [
+        "中間市立中間北小学校"
+      ],
+      "priority": false,
+      "category": "小学校",
+      "address": "福岡県中間市岩瀬三丁目2番1号",
+      "lat": 33.83201294015462,
+      "lon": 130.71499651676532,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "315"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1046.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:773",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_nishi_elementary",
+      "name": "中間西小学校",
+      "aliases": [
+        "中間市立中間西小学校"
+      ],
+      "priority": false,
+      "category": "小学校",
+      "address": "福岡県中間市弥生二丁目1番1号",
+      "lat": 33.81164059712495,
+      "lon": 130.72388226857663,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "401"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1044.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:775",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_junior_high",
+      "name": "中間中学校",
+      "aliases": [
+        "中間市立中間中学校"
+      ],
+      "priority": false,
+      "category": "中学校",
+      "address": "福岡県中間市大字垣生510番地",
+      "lat": 33.815602721319074,
+      "lon": 130.7011470260181,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "104"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1043.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:1134",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_kita_junior_high",
+      "name": "中間北中学校",
+      "aliases": [
+        "中間市立中間北中学校"
+      ],
+      "priority": false,
+      "category": "中学校",
+      "address": "福岡県中間市岩瀬三丁目4番1号",
+      "lat": 33.832678966353,
+      "lon": 130.7120344035194,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1042.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:1135",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_higashi_junior_high",
+      "name": "中間東中学校",
+      "aliases": [
+        "中間市立中間東中学校"
+      ],
+      "priority": false,
+      "category": "中学校",
+      "address": "福岡県中間市扇ヶ浦三丁目21番1号",
+      "lat": 33.81610877398906,
+      "lon": 130.72580306487646,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "414"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1041.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "",
+      "sourceRecordId": "P29:P29-23_40_GML:1136",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    },
+    {
+      "id": "nakama_minami_junior_high",
+      "name": "中間南中学校",
+      "aliases": [
+        "中間市立中間南中学校"
+      ],
+      "priority": false,
+      "category": "中学校",
+      "address": "福岡県中間市朝霧五丁目2番1号",
+      "lat": 33.81452101324092,
+      "lon": 130.73535789941485,
+      "pointStatus": "representative",
+      "pointNote": "国土数値情報 学校データ2023の施設代表点（JGD2011からWGS84へ変換）。校門・徒歩経路未確認。",
+      "entranceStatus": "利用可能な校門を未確認",
+      "routeStatus": "未確認",
+      "candidateMpIds": [
+        "604",
+        "605"
+      ],
+      "sourceUrls": [
+        "https://www.city.nakama.lg.jp/site/education/1040.html",
+        "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html"
+      ],
+      "note": "604・605は周辺候補。",
+      "sourceRecordId": "P29:P29-23_40_GML:1137",
+      "sourceDate": "2023",
+      "basis": "P29 2023 EPSG6668→4326 representative point"
+    }
+  ],
+  "verification": {
+    "sourceAuditDate": "2026-11-30",
+    "sourceMediaFiles": 681,
+    "sourceMissingFiles": 0,
+    "sourceHashMismatches": 0,
+    "acquisitionRatio": 0.7934272300469484,
+    "entranceConfirmed": 0,
+    "routeConfirmed": 0,
+    "userTrials": 0,
+    "staffTrials": 0
+  },
+  "policy": "登録済み地点の中の候補。距離は入口未確認の代表点からの直線距離です。市全体の最寄り、徒歩経路、徒歩時間、安全・利用可能性を確定しません。",
+  "sources": {
+    "officialMpService": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
+    "survey": "自主調査・受領原素材照合台帳（2026-11-29、2026-11-30ファイル照合）",
+    "videoChannel": "https://www.youtube.com/@nakama-odekake-guide"
+  }
+}
