@@ -14,7 +14,7 @@
 <script src="waiting-area-store.js?v=8.29.0" defer></script>
 <script src="waiting-photo-sources.js?v=8.29.2" defer></script>
 <script src="waiting-photo-loader.js?v=8.29.2" defer></script>
-<script src="waiting-area-ui.js?v=8.29.2" defer></script>
+<script src="waiting-area-ui.js?v=8.29.3" defer></script>
 </head>
 <body>
 <header class="wa-head"><a href="../?entry=mobile">のりば設計室・入口へ</a><h1>写真に、待つ範囲を残す</h1><p>地点を選び、写真に範囲の候補を描きます。</p><a href="../?view=map">地図へ戻る</a></header>
@@ -43,7 +43,7 @@
 <p id="wa-drawing-help">写真を選んでから、境目に沿って3〜12点を順番に押してください。</p>
 <div id="wa-stage" class="wa-stage"><p id="wa-photo-empty">ここに選んだ写真を表示します</p><img id="wa-image" alt="選択したMPの現地写真" hidden><svg id="wa-overlay" xmlns="http://www.w3.org/2000/svg" aria-label="写真上の待つ範囲の候補" preserveAspectRatio="none" hidden></svg></div>
 <div class="wa-actions"><button id="wa-close-polygon" type="button">範囲を閉じる</button><button id="wa-undo" type="button">1点戻す</button><button id="wa-clear" type="button">描き直す</button><button id="wa-toggle" type="button" aria-pressed="true">範囲の色を隠す</button></div>
-<details id="wa-adjust"><summary>点の位置を微調整する</summary><p>点番号を選び、矢印で動かします。写真を押しにくい場合は中央へ点を追加して移動できます。</p><button id="wa-center" type="button">中央に点を追加</button><div id="wa-points" class="wa-points" role="group" aria-label="調整する点番号"></div><div class="wa-arrows" role="group" aria-label="選択した点を動かす"><button type="button" data-wa-move="0,-1">↑ 上へ</button><button type="button" data-wa-move="-1,0">← 左へ</button><button type="button" data-wa-move="1,0">右へ →</button><button type="button" data-wa-move="0,1">↓ 下へ</button></div></details>
+<details id="wa-adjust"><summary>点の位置を微調整する</summary><p>この欄を開いている間は、閉じた範囲にも点番号を表示します。番号を選び、矢印で動かしてください。欄を閉じると番号を隠します。写真を押しにくい場合は中央へ点を追加して移動できます。</p><button id="wa-center" type="button">中央に点を追加</button><div id="wa-points" class="wa-points" role="group" aria-label="調整する点番号"></div><div class="wa-arrows" role="group" aria-label="選択した点を動かす"><button type="button" data-wa-move="0,-1">↑ 上へ</button><button type="button" data-wa-move="-1,0">← 左へ</button><button type="button" data-wa-move="1,0">右へ →</button><button type="button" data-wa-move="0,1">↓ 下へ</button></div></details>
 <h3><span>4</span> 目印と確認状況を記録する</h3>
 <label>写真の撮影日（分かる場合）<input id="wa-photoDate" type="date"></label>
 <label>写真の中の目印<textarea id="wa-landmark" rows="2" maxlength="160" placeholder="例：青い標識の右側、白線の内側"></textarea></label>

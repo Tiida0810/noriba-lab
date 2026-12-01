@@ -1,4 +1,4 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 require('../field/mp-field-registry.js');
 const repo=path.resolve(__dirname,'..'),M=require(path.join(repo,'field/waiting-area-model.js')),UI=require(path.join(repo,'field/waiting-area-ui.js'));
 const stops=M.catalog(JSON.parse(fs.readFileSync(path.join(repo,'public-data/udc2026.json'),'utf8')));
@@ -132,4 +132,104 @@ test('MP109 can use either selected photo without inheriting old geometry, evide
   editor.mutate(r=>{r.polygon={space:'normalized-photo',closed:true,points:[{x:.1,y:.1},{x:.8,y:.1},{x:.1,y:.8}]};r.landmark='旧写真の目印';r.confirmation='recorded';r.confirmedBy='以前の確認';});
   await editor.replacePhoto({url:'109-02.jpg'},async()=>({media:{url:pixel,name:'109 周辺'},width:1,height:1}));
   const r=editor.snapshot().record;assert.equal(r.stop.id,'109');assert.equal(r.photo.name,'109 周辺');assert.equal(r.polygon.closed,false);assert.deepEqual(r.polygon.points,[]);assert.equal(r.landmark,'');assert.equal(r.confirmation,'unconfirmed');assert.equal(r.confirmedBy,'');
+});
+
+// Run the actual UI event handlers against a small DOM. Native details toggles
+// are queued/coalesced, so a synchronous-only state test cannot cover this flow.
+async function presentationHarness(){
+  const storage=store(),nodes=new Map(),all=[];let document,confirmation=true,prepare=async()=>({media:{url:pixel},width:1,height:1});
+  class Node{
+    constructor(tag,id=''){this.tagName=tag.toLowerCase();this.id=id;this.children=[];this.handlers={};this.attributes={};this.dataset={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.clientWidth=390;this.files=[];this._open=false;this.toggleQueued=false;all.push(this);}
+    set open(value){value=!!value;if(value===this._open)return;this._open=value;if(!this.toggleQueued){this.toggleQueued=true;queueMicrotask(()=>{this.toggleQueued=false;for(const fn of this.handlers.toggle||[])fn({target:this});});}}
+    get open(){return this._open;}
+    addEventListener(type,fn){(this.handlers[type]??=[]).push(fn);}
+    removeEventListener(type,fn){this.handlers[type]=(this.handlers[type]||[]).filter(x=>x!==fn);}
+    setAttribute(key,value){this.attributes[key]=String(value);if(key==='value')this.value=String(value);}
+    getAttribute(key){return Object.hasOwn(this.attributes,key)?this.attributes[key]:null;}
+    removeAttribute(key){delete this.attributes[key];}
+    toggleAttribute(key,value){if(value)this.setAttribute(key,'');else this.removeAttribute(key);}
+    append(...children){this.children.push(...children);}
+    replaceChildren(...children){this.children=children;}
+    focus(){document.activeElement=this;}
+    scrollIntoView(){} remove(){} click(){}
+    getBoundingClientRect(){return {left:0,top:0,width:100,height:100};}
+    async fire(type,event={}){for(const fn of this.handlers[type]||[])await fn({target:this,preventDefault(){},...event});await new Promise(resolve=>setImmediate(resolve));}
+  }
+  const html=fs.readFileSync(path.join(repo,'field/waiting.html'),'utf8');
+  for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*\bid="([^"]+)"[^>]*>/gi))nodes.set(m[2],new Node(m[1],m[2]));
+  const get=id=>{assert.ok(nodes.has(id),id);return nodes.get(id);};
+  const moves=['0,-1','-1,0','1,0','0,1'].map(move=>{const n=new Node('button');n.dataset.waMove=move;return n;});
+  const descendants=n=>n.children.flatMap(child=>[child,...descendants(child)]);
+  document={readyState:'loading',activeElement:null,body:new Node('body'),getElementById:get,createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),addEventListener(){},querySelectorAll(selector){
+    if(selector==='[data-wa-move]')return moves;
+    if(selector==='#wa-photo-choices button')return descendants(get('wa-photo-choices')).filter(n=>n.tagName==='button');
+    if(selector==='input,select,textarea,button')return all.filter(n=>['input','select','textarea','button'].includes(n.tagName));
+    if(selector==='a')return all.filter(n=>n.tagName==='a');
+    throw Error('Unexpected selector '+selector);
+  }};
+  class Image{constructor(){this.naturalWidth=this.naturalHeight=1;}set src(value){if(value)queueMicrotask(()=>this.onload&&this.onload());}}
+  const ctx=vm.createContext({document,Image,WaitingAreaModel:M,WaitingAreaStore:{create:()=>storage},WaitingPhotoSources:{create:()=>({list:async()=>({photos:[],warnings:[]})})},FieldCapturePhoto:{prepare:(...args)=>prepare(...args)},confirm:()=>confirmation,fetch:async()=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(repo,'public-data/udc2026.json'),'utf8'))}),addEventListener(){},setTimeout,clearTimeout,URL,Blob,console});
+  vm.runInContext(fs.readFileSync(path.join(repo,'field/waiting-area-ui.js'),'utf8'),ctx);await ctx.WaitingAreaUI.init();
+  const registered=record('625');Object.assign(registered,{confirmation:'recorded',confirmedBy:'検証相手',confirmedAt:'2026-11-30',confirmationSource:'検証用の回答'});
+  storage.rows.set('625',{revision:1,record:registered});storage.rows.set('109',{revision:1,record:record('109')});
+  async function choose(id){get('wa-stop').value=id;await get('wa-stop').fire('change');}
+  async function open(value){get('wa-adjust').open=value;await new Promise(resolve=>setImmediate(resolve));}
+  async function importText(text){get('wa-import').files=[{size:Buffer.byteLength(text),text:async()=>text}];await get('wa-import').fire('change');}
+  const markers=()=>get('wa-overlay').children.filter(n=>['circle','text'].includes(n.tagName));
+  const polygon=()=>get('wa-overlay').children.filter(n=>n.tagName==='polygon').map(n=>n.attributes.points);
+  await choose('625');return {get,storage,moves,document,choose,open,importText,markers,polygon,setConfirm:value=>{confirmation=value;},setPrepare:value=>{prepare=value;}};
+}
+
+test('closed-photo markers appear only while adjustment is open; async toggles preserve data and focus',async()=>{
+  const h=await presentationHarness(),before=JSON.stringify(h.storage.rows.get('625')),points=h.polygon(),saved=h.get('wa-save-state').textContent;
+  assert.equal(h.markers().length,0);assert.match(h.get('wa-drawing-help').textContent,/番号を隠して/);
+  const details=h.get('wa-adjust');details.focus();await h.open(true);assert.equal(h.markers().length,8);assert.match(h.get('wa-drawing-help').textContent,/矢印/);
+  details.open=false;details.open=true;details.open=false;await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.markers().length,0);assert.equal(h.document.activeElement,details);assert.deepEqual(h.polygon(),points);assert.equal(h.get('wa-save-state').textContent,saved);assert.equal(h.get('wa-confirmation').value,'recorded');assert.equal(JSON.stringify(h.storage.rows.get('625')),before);
+});
+
+test('drawing retains markers; closing a valid polygon closes adjustment and hides them immediately',async()=>{
+  const h=await presentationHarness();await h.get('wa-undo').fire('click');
+  assert.equal(h.get('wa-adjust').open,false);assert.equal(h.markers().length,6);assert.match(h.get('wa-drawing-help').textContent,/順に押し/);
+  await h.open(true);await h.get('wa-close-polygon').fire('click');
+  assert.equal(h.get('wa-adjust').open,false);assert.equal(h.markers().length,0);assert.equal(h.get('wa-confirmation').value,'unconfirmed');assert.match(h.get('wa-save-state').textContent,/未保存/);
+});
+
+test('successful save closes adjustment, while failed save preserves the visible editing controls and draft',async()=>{
+  const h=await presentationHarness();await h.open(true);await h.get('wa-save').fire('click');
+  assert.equal(h.get('wa-adjust').open,false);assert.equal(h.markers().length,0);assert.equal(h.storage.rows.get('625').revision,2);
+  await h.open(true);h.get('wa-landmark').value='未保存の目印';await h.get('wa-landmark').fire('input');const points=h.polygon();
+  h.storage.save=async()=>{throw Error('容量不足');};await h.get('wa-save').fire('click');
+  assert.equal(h.get('wa-adjust').open,true);assert.equal(h.markers().length,8);assert.deepEqual(h.polygon(),points);assert.equal(h.get('wa-landmark').value,'未保存の目印');assert.match(h.get('wa-save-state').textContent,/未保存/);assert.equal(h.storage.rows.get('625').revision,2);assert.match(h.get('wa-message').textContent,/容量不足/);
+});
+
+test('MP switch cancellation or invalid saved record keeps adjustment open; successful switch closes it',async()=>{
+  const h=await presentationHarness();await h.open(true);h.get('wa-landmark').value='変更';await h.get('wa-landmark').fire('input');h.setConfirm(false);
+  await h.choose('109');assert.equal(h.get('wa-adjust').open,true);assert.equal(h.get('wa-stop').value,'625');assert.equal(h.markers().length,8);
+  h.setConfirm(true);h.storage.rows.get('109').record.photo.width=2;await h.choose('109');
+  assert.equal(h.get('wa-adjust').open,true);assert.equal(h.get('wa-stop').value,'625');assert.equal(h.get('wa-landmark').value,'変更');
+  h.storage.rows.get('109').record.photo.width=1;await h.choose('109');assert.equal(h.get('wa-adjust').open,false);assert.equal(h.get('wa-stop').value,'109');assert.equal(h.markers().length,0);
+});
+
+test('reload and import close adjustment only after valid records finish loading',async()=>{
+  const h=await presentationHarness();await h.open(true);h.storage.rows.get('625').record.photo.width=2;
+  await h.get('wa-reload').fire('click');assert.equal(h.get('wa-adjust').open,true);assert.equal(h.markers().length,8);
+  h.storage.rows.get('625').record.photo.width=1;await h.get('wa-reload').fire('click');assert.equal(h.get('wa-adjust').open,false);assert.equal(h.markers().length,0);
+  await h.open(true);await h.importText('{broken');assert.equal(h.get('wa-adjust').open,true);assert.equal(h.get('wa-stop').value,'625');
+  await h.importText(JSON.stringify(record('109')));assert.equal(h.get('wa-adjust').open,false);assert.equal(h.get('wa-stop').value,'109');assert.equal(h.markers().length,0);
+});
+
+test('photo replacement failure preserves adjustment; successful replacement closes it and clears old points',async()=>{
+  const h=await presentationHarness();await h.open(true);const points=h.polygon();
+  h.setPrepare(async()=>{throw Error('写真を開けません');});h.get('wa-photo').files=[{}];await h.get('wa-photo').fire('change');
+  assert.equal(h.get('wa-adjust').open,true);assert.equal(h.markers().length,8);assert.deepEqual(h.polygon(),points);assert.equal(h.get('wa-confirmation').value,'recorded');
+  h.setPrepare(async()=>({media:{url:pixel},width:1,height:1}));h.get('wa-photo').files=[{}];await h.get('wa-photo').fire('change');
+  assert.equal(h.get('wa-adjust').open,false);assert.equal(h.markers().length,0);assert.equal(h.get('wa-confirmation').value,'unconfirmed');assert.deepEqual(h.polygon(),[]);
+});
+
+test('moving a selected point still clears old confirmation; closing controls preserves the changed shape',async()=>{
+  const h=await presentationHarness();await h.open(true);const original=h.polygon();
+  await h.get('wa-points').children[0].fire('click');await h.moves[2].fire('click');
+  const moved=h.polygon();assert.notDeepEqual(moved,original);assert.equal(h.get('wa-confirmation').value,'unconfirmed');assert.equal(h.get('wa-confirmedBy').value,'');assert.equal(h.get('wa-adjust').open,true);assert.equal(h.markers().length,8);
+  await h.open(false);assert.equal(h.markers().length,0);assert.deepEqual(h.polygon(),moved);assert.match(h.get('wa-save-state').textContent,/未保存/);
 });

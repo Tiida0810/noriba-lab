@@ -49,7 +49,9 @@
     function discard() { return !state.dirty || ask('このMPの変更は端末に保存していません。変更を破棄して切り替えますか？'); }
     async function lock(job, reason) {
       idle(); state.busy = true; emit('busy');
-      try { return await job(); } finally { state.busy = false; emit(reason); }
+      let completed = false;
+      try { const result = await job(); completed = true; return result; }
+      finally { state.busy = false; emit(completed ? reason : reason + '-failed'); }
     }
     async function stored(id) {
       try { return { row: await store.get(id), warning: '' }; }
@@ -162,11 +164,19 @@
         svg.append(element('polygon', { points: values, fill: '#dc2626', 'fill-opacity': '.18' }, undefined, true));
       }
       svg.append(element(shape, { points: values, fill: record.polygon.closed ? 'url(#wa-hatch)' : 'none', stroke: '#dc2626', 'stroke-width': 3, 'stroke-dasharray': record.polygon.closed ? 'none' : '8 5', 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }, undefined, true));
-      points.forEach((point, i) => {
+      if (!record.polygon.closed || $('wa-adjust').open) points.forEach((point, i) => {
         svg.append(element('circle', { cx: point.x * width, cy: point.y * height, r: 12 * scale, fill: i === selectedPoint ? '#173e3a' : 'white', stroke: '#dc2626', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }, undefined, true));
         svg.append(element('text', { x: point.x * width, y: point.y * height, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: i === selectedPoint ? 'white' : '#173e3a', 'font-size': 13 * scale, 'font-weight': 700 }, String(i + 1), true));
       });
     }
+    function renderDrawingHelp(record) {
+      $('wa-drawing-help').textContent = !record.photo ? '写真を選んでから、境目に沿って3〜12点を順番に押してください。' : !record.polygon.closed ? '写真の境目を順に押します。3〜12点で囲み、「範囲を閉じる」を押してください。' : $('wa-adjust').open ? '点番号を選び、矢印で微調整できます。微調整を閉じると、番号を隠して範囲を表示します。' : '範囲を閉じました。番号を隠して表示しています。直す場合は「点の位置を微調整する」を開いてください。';
+    }
+    function refreshPhotoPresentation() {
+      const record = session && session.snapshot().record;
+      if (record) { renderPolygon(record); renderDrawingHelp(record); }
+    }
+    function closeAdjustment() { if ($('wa-adjust').open) $('wa-adjust').open = false; }
     function render() {
       const state = session ? session.snapshot() : { record: null, busy: true }, record = state.record;
       for (const node of document.querySelectorAll('input,select,textarea,button')) node.disabled = state.busy || !ready;
@@ -192,7 +202,7 @@
       $('wa-undo').disabled = $('wa-clear').disabled = state.busy || !points.length;
       $('wa-toggle').disabled = state.busy || !hasPhoto;
       $('wa-toggle').setAttribute('aria-pressed', String(overlayVisible)); $('wa-toggle').textContent = overlayVisible ? '範囲の色を隠す' : '範囲の色を表示';
-      $('wa-drawing-help').textContent = record.polygon.closed ? '範囲を閉じました。点番号を選び、矢印で微調整できます。' : hasPhoto ? '写真の境目を順に押します。3〜12点で囲み、「範囲を閉じる」を押してください。' : '写真を選んでから、境目に沿って3〜12点を順番に押してください。';
+      renderDrawingHelp(record);
       $('wa-confirmation-status').textContent = record.confirmation === 'recorded' ? '確認の記録として保存します。相手・日付・回答の3項目が必要です。安全性の認証ではありません。' : '待つ範囲の候補・未確認です。利用可否は自治体・運行事業者への確認が必要です。';
       $('wa-points').replaceChildren();
       points.forEach((_, i) => { const button = element('button', { type: 'button', 'aria-label': '点' + (i + 1) + 'を調整', 'aria-pressed': String(i === selectedPoint) }, String(i + 1)); button.disabled = state.busy; button.addEventListener('click', () => { if (session.snapshot().busy) return; selectedPoint = i; render(); }); $('wa-points').append(button); });
@@ -270,10 +280,13 @@
     $('wa-saved').addEventListener('change', event => run(() => choose(event.target.value)));
     $('wa-refresh-saved').addEventListener('click', () => run(refreshSaved));
     $('wa-refresh-photos').addEventListener('click', () => run(refreshPhotos));
+    // A native details toggle is asynchronous and may be coalesced. Read its
+    // current state, redraw only the photo/help, and leave focus and data intact.
+    $('wa-adjust').addEventListener('toggle', refreshPhotoPresentation);
     for (const id of ['wa-photo', 'wa-camera']) $(id).addEventListener('change', event => { const file = event.target.files[0]; event.target.value = ''; if (!file) return; run(async () => { const changed = await session.replacePhoto(file, value => global.FieldCapturePhoto.prepare(value)); if (changed) say('写真を読み込みました。境目を順に押して範囲を描いてください。'); }); });
     bindPhotoStage($('wa-stage'), $('wa-image'), point => run(() => addPoint(point)));
     $('wa-center').addEventListener('click', () => run(() => addPoint({ x: .5, y: .5 })));
-    $('wa-close-polygon').addEventListener('click', () => run(() => { geometry(record => { if (!model.validPolygon(record.polygon.points)) throw Error('線が交差しない、広さのある範囲を3〜12点で囲んでください。'); record.polygon.closed = true; }); say('範囲を閉じました。確認状況を選んで、端末に保存してください。'); }));
+    $('wa-close-polygon').addEventListener('click', () => run(() => { geometry(record => { if (!model.validPolygon(record.polygon.points)) throw Error('線が交差しない、広さのある範囲を3〜12点で囲んでください。'); record.polygon.closed = true; }); closeAdjustment(); refreshPhotoPresentation(); say('範囲を閉じました。番号を隠して表示しています。確認状況を選んで、端末に保存してください。'); }));
     $('wa-undo').addEventListener('click', () => run(() => { selectedPoint = Math.max(-1, session.snapshot().record.polygon.points.length - 2); geometry(record => { record.polygon.closed = false; record.polygon.points.pop(); }); }));
     $('wa-clear').addEventListener('click', () => run(() => { if (!global.confirm('描いた範囲を消して、描き直しますか？')) return; selectedPoint = -1; geometry(record => { record.polygon = { points: [], closed: false, space: 'normalized-photo' }; }); }));
     $('wa-toggle').addEventListener('click', () => { if (session.snapshot().busy) return; overlayVisible = !overlayVisible; render(); });
@@ -295,7 +308,7 @@
         const publicData = await response.json();
         stops = model.catalog(publicData);
         photoSources = global.WaitingPhotoSources.create({ publicData });
-        session = createSession({ model, store, stops, ask: message => global.confirm(message), verifyPhoto, onChange: reason => { if (['select', 'photo', 'import'].includes(reason)) { selectedPoint = -1; overlayVisible = true; } render(); } });
+        session = createSession({ model, store, stops, ask: message => global.confirm(message), verifyPhoto, onChange: reason => { if (['select', 'photo', 'import'].includes(reason)) { selectedPoint = -1; overlayVisible = true; } if (['select', 'photo', 'import', 'save'].includes(reason)) closeAdjustment(); render(); } });
         ready = true; renderCatalog(); render();
         $('wa-catalog-status').textContent = catalogSummary(publicData, stops);
         say('記録を作る地点を選んでください。番号は初期選択していません。');
