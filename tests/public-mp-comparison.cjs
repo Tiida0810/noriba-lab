@@ -7,7 +7,7 @@ const bundle = JSON.parse(fs.readFileSync(__dirname + '/../public-data/udc2026.j
 const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
 const copy = x => JSON.parse(JSON.stringify(x));
 function implementation(name) {
-  const start = html.indexOf('  function ' + name + '(');
+  const start = html.indexOf('\n  function ' + name + '(');
   assert(start >= 0, name);
   const end = html.indexOf('\n  function ', start + 1);
   return html.slice(start, end);
@@ -67,5 +67,49 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.29.3'"));assert(html.includes('公開版8.29.3'));
+  assert(checked>=10);assert(html.includes("version:'8.29.4'"));assert(html.includes('公開版8.29.4'));
+});
+
+
+function mapCreditHarness() {
+  const m={key:'nakama',countPlanningProfile:{kind:'nakama_fresh213'},stops:Array.from({length:213},(_,i)=>({id:'NZ'+String(i+1).padStart(3,'0')}))};
+  const original={activeStopIds:m.stops.map(p=>p.id),customStops:[]};
+  const real=guide.comparisonWork(beforeWork(),bundle).scenarios[0];
+  const credit={innerHTML:''},empty={};
+  const context={state:{selected:0,scenarios:[copy(original),copy(real),copy(real)],map:{width:300,height:300,bounds:null}},letters:['A','B','C'],stops:m=>m.stops,stopId:p=>p.id,region:()=>m,scenario:()=>context.state.scenarios[context.state.selected],esc:s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),document:{querySelector:selector=>selector==='.map-credit'?credit:null},window:{},resizeCanvas:()=>{},pilotMapSymbolScale:()=>1,expansionCurrentFilter:null};
+  context.$=id=>id==='planner-map'?{width:300,getContext:()=>({setTransform(){},clearRect(){},fillRect(){}})}:id==='map-empty'?empty:null;
+  for(const name of ['countPrototypeMapLabel','updateCountPrototypeMapCredit','drawMap'])vm.runInNewContext(implementation(name),context);
+  return {context,credit,m,original,real,draw:()=>context.drawMap()};
+}
+
+test('map credit follows the selected real or initial plan on the actual draw path, including restoration',()=>{
+  const h=mapCreditHarness();h.draw();
+  assert.match(h.credit.innerHTML,/A案／初期213地点の計算仮配置（現行MP未入力）/);
+  h.context.state.selected=1;h.draw();
+  assert.match(h.credit.innerHTML,/B案／実MPの登録位置を基にした配置案 169地点/);
+  assert.doesNotMatch(h.credit.innerHTML,/現行MP未入力|計算仮配置/);
+  // A saved/restored work object, rather than a transient launch flag, determines the note.
+  h.context.state.scenarios=JSON.parse(JSON.stringify([h.real,h.real,h.original]));h.context.state.selected=0;h.draw();
+  assert.match(h.credit.innerHTML,/A案／実MPの登録位置/);
+  h.context.state.scenarios=JSON.parse(JSON.stringify([h.original,h.original,h.original]));h.draw();
+  assert.match(h.credit.innerHTML,/A案／初期213地点/);
+  assert.match(h.credit.innerHTML,/© OpenStreetMap contributors.*国土数値情報N03/);
+});
+
+test('mixed, edited and inactive points are not described as a complete real-MP baseline',()=>{
+  const h=mapCreditHarness(),s=copy(h.real);h.context.state.selected=2;h.context.state.scenarios[2]=s;
+  s.activeStopIds=['NZ001','NZ002'];s.customStops[0].active=false;s.customStops.push({id:'manual',active:true},{id:'disabled',active:false});h.draw();
+  assert.match(h.credit.innerHTML,/C案／初期仮配置 2地点・実MP由来 168地点・その他の追加候補 1地点（検討用）/);
+  assert.doesNotMatch(h.credit.innerHTML,/現行MP未入力|全213地点の一部/);
+  s.activeStopIds=[];s.customStops=[{id:'manual',active:true}];h.draw();
+  assert.match(h.credit.innerHTML,/その他の追加候補 1地点（検討用）/);
+  s.customStops[0].active=false;h.draw();assert.match(h.credit.innerHTML,/計算対象の配置点なし/);
+  s.activeStopIds=['NZ001'];h.draw();assert.match(h.credit.innerHTML,/初期仮配置から1地点を使用（現行MP未入力）/);
+});
+
+test('map credit does not override imported/other municipality sources or repeatedly rewrite unchanged notes',()=>{
+  const h=mapCreditHarness();let writes=0,value='';Object.defineProperty(h.credit,'innerHTML',{get:()=>value,set:x=>{value=x;writes++;}});
+  h.draw();h.draw();assert.equal(writes,1);
+  h.m.key='other';h.credit.innerHTML='別自治体の出典';h.draw();assert.equal(h.credit.innerHTML,'別自治体の出典');assert.equal(writes,2);
+  h.m.key='nakama';delete h.m.countPlanningProfile;h.draw();assert.equal(h.credit.innerHTML,'別自治体の出典');
 });
