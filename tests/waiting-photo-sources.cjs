@@ -42,6 +42,12 @@ test('公開カタログの写真を同じMPの安全な相対URLで返し、枚
   assert.equal(count,publicData.stops.reduce((sum,item)=>sum+(item.photos||[]).length,0));assert.equal(db.state.opens.length,0);assert.equal(db.state.writes,0);
 });
 
+test('追加15MPの公開写真31枚を同じMPの編集候補として返し、220の3枚を省略しない',async()=>{
+  const db=idb(),adapter=P.create({publicData,indexedDB:db.factory}),ids=['208','209','210','220','221','222','223','224','225','226','227','228','238','239','240'];let total=0;
+  for(const id of ids){const result=await adapter.list(stop(id));assert.equal(result.photos.length,id==='220'?3:2,id);assert.equal(new Set(result.photos.map(photo=>photo.url)).size,result.photos.length);for(const photo of result.photos){assert.equal(photo.stopId,id);assert.match(photo.url,new RegExp('^\\.\\./public-data/photos/'+id+'(?:-[0-9]+)?\\.jpg$'));}total+=result.photos.length;}
+  assert.equal(total,31);assert.equal(db.state.opens.length,0);assert.equal(db.state.writes,0);
+});
+
 test('本体現行main-v2を読み、同番号の別自治体・別サービスを除外する',async()=>{
   const data=local({'main-v2':workspace([row(),row({municipality:'別市',photo:{url:SECOND}}),row({service:'別便',photo:{url:SECOND}})])}),before=JSON.stringify(data),db=idb(data);
   const result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop('641',{service:'のるーと中間'}));
@@ -60,12 +66,12 @@ test('現地メモは本登録だけ、保管・無効・仮配置も除外理�
   const result=await P.create({publicData:emptyPublic,indexedDB:db.factory}).list(stop());assert.equal(result.photos.length,1);assert.equal(result.photos[0].url,SECOND);assert.match(result.photos[0].sourceLabel,/本登録/);for(const word of ['保管','仮配置','仮登録'])assert.match(result.warnings.join(''),new RegExp(word));assert.equal(db.state.writes,0);
 });
 
-test('169地点それぞれの代表・追加写真を選べ、109と205の位置再確認も写真利用を妨げない',async()=>{
+test('184地点それぞれの代表・追加写真を選べ、109と205の位置再確認も写真利用を妨げない',async()=>{
   const expanded={schemaVersion:1,stops:publicData.stops.map(item=>({id:item.id,locationReviewRequired:item.id==='205',excludeFromNearby:item.id==='205',photos:[{url:'public-data/photos/'+item.id+'.jpg',caption:'MP'+item.id+' 看板の写真'},{url:'public-data/photos/'+item.id+'-02.jpg',caption:'MP'+item.id+' 周辺の写真'}]}))};
   const before=JSON.stringify(expanded),db=idb(),adapter=P.create({publicData:expanded,indexedDB:db.factory});let count=0;
-  assert.equal(expanded.stops.length,169);
+  assert.equal(expanded.stops.length,184);
   for(const item of expanded.stops){const result=await adapter.list(stop(item.id));assert.equal(result.photos.length,2,item.id);assert.deepEqual(result.photos.map(p=>p.role),['primary','additional']);assert.match(result.photos[0].name,/看板/);assert.match(result.photos[1].name,/周辺/);assert.equal(result.photos[1].url,'../public-data/photos/'+item.id+'-02.jpg');count+=result.photos.length;if(item.id==='205'){assert.ok(result.photos.every(p=>/再確認/.test(p.warning)));assert.match(result.warnings.join(''),/編集候補/);}else assert.deepEqual(result.warnings,[]);}
-  assert.equal(count,338);assert.equal(JSON.stringify(expanded),before);assert.equal(db.state.writes,0);
+  assert.equal(count,368);assert.equal(JSON.stringify(expanded),before);assert.equal(db.state.writes,0);
 });
 
 test('端末台帳・本登録メモの位置再確認は警告付きで残り、重複写真にも警告を保持する',async()=>{

@@ -19,10 +19,10 @@ async function harness(catalog=null,fetcher=null){
   const context=vm.createContext({document,console,TextEncoder,URL,Date,Intl,AbortController,setTimeout,clearTimeout,FieldCaptureModel:M,MPFieldRegistry:C,FieldStopCatalog:S,FieldCapturePhoto:{},FieldCaptureStore:{create:()=>({load:async()=>M.empty()})},FieldStopCatalogStore:{create:()=>({load:async()=>clone(state),save:async(value,options)=>{assert.equal(options.expectedRevision,state.revision);writes++;state={schemaVersion:1,revision:state.revision+1,catalog:S.validate(value)};return clone(state);}})},fetch:async(...args)=>{fetches++;return fetcher?fetcher(...args):{ok:true,status:200,text:async()=>JSON.stringify(raw)};},addEventListener(){},scrollTo(){},confirm:()=>true});
   vm.runInContext(source,context);await context.FieldCaptureUI.init();return {get,context,state:()=>state,writes:()=>writes,fetches:()=>fetches};
 }
-test('初回は自動通信せず、公開一覧のプレビュー後に確定したときだけ169件を保存',async()=>{
+test('初回は自動通信せず、公開一覧のプレビュー後に確定したときだけ184件を保存',async()=>{
   const h=await harness();assert.equal(h.fetches(),0);assert.equal(h.writes(),0);
-  await h.get('load-public-stop-catalog').fire('click');assert.equal(h.fetches(),1);assert.equal(h.writes(),0);assert.equal(h.get('stop-catalog-preview').hidden,false);assert.match(h.get('stop-catalog-preview-summary').textContent,/現在 0件 → 新しい一覧 169件/);
-  await h.get('confirm-stop-catalog').fire('click');assert.equal(h.writes(),1);assert.equal(h.state().catalog.entries.length,169);assert.match(h.get('stop-results-summary').textContent,/169件/);
+  await h.get('load-public-stop-catalog').fire('click');assert.equal(h.fetches(),1);assert.equal(h.writes(),0);assert.equal(h.get('stop-catalog-preview').hidden,false);assert.match(h.get('stop-catalog-preview-summary').textContent,/現在 0件 → 新しい一覧 184件/);
+  await h.get('confirm-stop-catalog').fire('click');assert.equal(h.writes(),1);assert.equal(h.state().catalog.entries.length,184);assert.match(h.get('stop-results-summary').textContent,/184件/);
   await h.get('stop-results').children[0].children[1].fire('click');assert.equal(h.get('mp-id').value,'101');assert.equal(h.get('field-confirmed').checked,false);assert.match(h.get('coordinate-basis').value,/現地で未照合/);
 });
 test('既存個人カタログは取込取消後も保持し、PCのファイル導線も残す',async()=>{
@@ -31,7 +31,7 @@ test('既存個人カタログは取込取消後も保持し、PCのファイル
   assert.equal(h.get('stop-catalog-file').handlers.change.length,1);
 });
 test('公開一覧読込失敗でも保存済み一覧を失わない',async()=>{
-  const personal=S.fromPublicData(raw);const h=await harness(personal,async()=>({ok:false,status:503}));await h.get('load-public-stop-catalog').fire('click');assert.equal(h.writes(),0);assert.equal(h.state().catalog.entries.length,169);assert.match(h.get('stop-catalog-status').textContent,/変更していません/);assert.equal(h.get('confirm-stop-catalog').disabled,true);
+  const personal=S.fromPublicData(raw);const h=await harness(personal,async()=>({ok:false,status:503}));await h.get('load-public-stop-catalog').fire('click');assert.equal(h.writes(),0);assert.equal(h.state().catalog.entries.length,184);assert.match(h.get('stop-catalog-status').textContent,/変更していません/);assert.equal(h.get('confirm-stop-catalog').disabled,true);
 });
 test('公開一覧を読込中に取消した後、遅れて返った結果をプレビューしない',async()=>{
   let resolve;const h=await harness(null,()=>new Promise(done=>{resolve=done;}));const loading=h.get('load-public-stop-catalog').fire('click');await h.get('cancel-stop-catalog').fire('click');resolve({ok:true,status:200,text:async()=>JSON.stringify(raw)});await loading;assert.equal(h.writes(),0);assert.equal(h.get('stop-catalog-preview').hidden,true);

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "totalPlanned": 213,
-  "sourceNote": "中間市の実MP169地点を自主調査の受領台帳・原素材保存台帳と照合。計算上の仮配置213点とは別です。取得済み169地点の写真338枚を番号で結び、携帯から登録写真を選べるよう収録。公開済み動画リンクは93地点（11月29日の公開状況記録）。写真は撮影時の状況で、受領日から撮影日を推定していません。",
+  "sourceNote": "中間市の実MP184地点を自主調査の受領台帳・原素材と照合。計算上の仮配置213点とは別です。既存169地点に2026年12月1日受領の15地点を追加し、写真は184地点369枚。公開済み動画リンクは93地点（11月29日の公開状況記録）で、新15地点の原本動画所持とは別です。写真の撮影日を受領日や動画日時から推定していません。",
   "stops": [
     {
       "id": "101",
@@ -5893,6 +5893,478 @@
       ],
       "excludeFromNearby": false,
       "note": ""
+    },
+    {
+      "id": "208",
+      "name": "川端公民館そば",
+      "lat": 33.828918,
+      "lon": 130.705153,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP208 川端公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/208.jpg"
+        },
+        {
+          "caption": "MP208 川端公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/208-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "209",
+      "name": "長津二丁目（東向き）",
+      "lat": 33.82915,
+      "lon": 130.706666,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP209 長津二丁目（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/209.jpg"
+        },
+        {
+          "caption": "MP209 長津二丁目（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/209-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "210",
+      "name": "長津二丁目（西向き）",
+      "lat": 33.829151,
+      "lon": 130.707172,
+      "coordinateBasis": "受領した地図中心座標（GPS実測ではなく、現地看板番号・地物と照合）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP210 長津二丁目（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/210.jpg"
+        },
+        {
+          "caption": "MP210 長津二丁目（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/210-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "220",
+      "name": "中鶴団地",
+      "lat": 33.829078,
+      "lon": 130.701945,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP220 中鶴団地の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/220.jpg"
+        },
+        {
+          "caption": "MP220 中鶴団地の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/220-02.jpg"
+        },
+        {
+          "caption": "MP220 中鶴団地の現地写真3（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "context",
+          "url": "public-data/photos/220-03.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "221",
+      "name": "浄花町公園",
+      "lat": 33.830879,
+      "lon": 130.698142,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP221 浄花町公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/221.jpg"
+        },
+        {
+          "caption": "MP221 浄花町公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/221-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "222",
+      "name": "浄花町公民館",
+      "lat": 33.830194,
+      "lon": 130.699574,
+      "coordinateBasis": "受領した地図中心座標（GPS実測ではなく、現地看板番号・地物と照合）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP222 浄花町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/222.jpg"
+        },
+        {
+          "caption": "MP222 浄花町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/222-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "223",
+      "name": "中鶴北部（北向き）",
+      "lat": 33.831921,
+      "lon": 130.700207,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP223 中鶴北部（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/223.jpg"
+        },
+        {
+          "caption": "MP223 中鶴北部（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/223-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "224",
+      "name": "中鶴北部（南向き）",
+      "lat": 33.831823,
+      "lon": 130.700352,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP224 中鶴北部（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/224.jpg"
+        },
+        {
+          "caption": "MP224 中鶴北部（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/224-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "225",
+      "name": "中鶴四丁目（東向き）",
+      "lat": 33.833071,
+      "lon": 130.702793,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP225 中鶴四丁目（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/225.jpg"
+        },
+        {
+          "caption": "MP225 中鶴四丁目（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/225-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "226",
+      "name": "中鶴四丁目（西向き）",
+      "lat": 33.832759,
+      "lon": 130.702299,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP226 中鶴四丁目（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/226.jpg"
+        },
+        {
+          "caption": "MP226 中鶴四丁目（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/226-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "227",
+      "name": "中鶴二丁目中央集会所",
+      "lat": 33.83048,
+      "lon": 130.702924,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP227 中鶴二丁目中央集会所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/227.jpg"
+        },
+        {
+          "caption": "MP227 中鶴二丁目中央集会所の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/227-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "228",
+      "name": "中鶴三区集会所",
+      "lat": 33.82692,
+      "lon": 130.702322,
+      "coordinateBasis": "受領した地図中心座標（GPS実測ではなく、現地看板番号・地物と照合）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP228 中鶴三区集会所の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/228.jpg"
+        },
+        {
+          "caption": "MP228 中鶴三区集会所の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/228-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "238",
+      "name": "中間小学校",
+      "lat": 33.825455,
+      "lon": 130.70504,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP238 中間小学校の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/238.jpg"
+        },
+        {
+          "caption": "MP238 中間小学校の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/238-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "239",
+      "name": "屋島公民館そば",
+      "lat": 33.824069,
+      "lon": 130.707154,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。動画の埋込GPSは不採用）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP239 屋島公民館そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/239.jpg"
+        },
+        {
+          "caption": "MP239 屋島公民館そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/239-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "240",
+      "name": "伊佐座取水場横",
+      "lat": 33.833719,
+      "lon": 130.699452,
+      "coordinateBasis": "訂正後の受領地図中心座標（GPS実測ではなく、現地看板番号・地物と照合）",
+      "positionStatus": "2026-12-01受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-01提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP240 伊佐座取水場横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/240.jpg"
+        },
+        {
+          "caption": "MP240 伊佐座取水場横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/240-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
     }
   ],
   "facilities": [
@@ -6434,51 +6906,40 @@
     }
   ],
   "verification": {
-    "sourceAuditDate": "2026-11-30",
-    "sourceMediaFiles": 681,
+    "sourceAuditDate": "2026-12-02",
+    "sourceMediaFiles": 742,
     "sourceMissingFiles": 0,
     "sourceHashMismatches": 0,
-    "acquisitionRatio": 0.7934272300469484,
+    "acquisitionRatio": 0.863849765258216,
     "entranceConfirmed": 0,
     "routeConfirmed": 0,
     "userTrials": 0,
     "staffTrials": 0,
     "photoCollection": {
-      "updatedAt": "2026-12-01",
-      "stops": 169,
-      "photos": 338,
-      "originalFilesMatched": 338,
+      "updatedAt": "2026-12-02",
+      "stops": 184,
+      "photos": 369,
+      "originalFilesMatched": 369,
       "existingPublicFilesPreserved": 6,
-      "waitingAreaFieldConfirmationAdded": 0
-    }
+      "waitingAreaFieldConfirmationAdded": 0,
+      "previousReleaseFilesPreserved": 338,
+      "newlyAddedStops": 15,
+      "newlyAddedPhotos": 31
+    },
+    "sourceAuditScopeNote": "旧681原素材は2026-11-30の監査記録、新15地点の標準60＋補足写真1を2026-12-02照合。既存公開画像338枚は今回ハッシュを再照合して保持。"
   },
   "policy": "登録済み地点の中の候補。距離は入口未確認の代表点からの直線距離です。市全体の最寄り、徒歩経路、徒歩時間、安全・利用可能性を確定しません。",
   "sources": {
     "officialMpService": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
-    "survey": "自主調査・受領原素材照合台帳（2026-11-29、2026-11-30ファイル照合）",
+    "survey": "自主調査・受領原素材照合台帳（2026-11-29受領・11-30照合、2026-12-01受領15地点・12-02照合）",
     "videoChannel": "https://www.youtube.com/@nakama-odekake-guide"
   },
   "currentPositionReview": {
-    "checkedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "officialMpCount": 213,
-    "observedCoordinateCount": 169,
+    "observedCoordinateCount": 184,
     "additionalOfficialCoordinates": 0,
     "missingCoordinateMpIds": [
-      "208",
-      "209",
-      "210",
-      "220",
-      "221",
-      "222",
-      "223",
-      "224",
-      "225",
-      "226",
-      "227",
-      "228",
-      "238",
-      "239",
-      "240",
       "401",
       "402",
       "403",
@@ -6514,6 +6975,7 @@
       "https://www.city.nakama.lg.jp/uploaded/attachment/14210.pdf",
       "https://www.city.nakama.lg.jp/soshiki/19/21398.html"
     ],
-    "note": "市の現行案内は213地点。公式番号・名称台帳と受領169地点が一致。追加44地点の公開緯度経度は確認範囲で未発見。受領座標を公式確定座標へ置き換えたものではありません。"
+    "note": "213地点の公式番号・名称の既存台帳と受領184地点が一致。未収録29地点は401〜429。今回追加した15地点も受領位置画面由来で、公式確定座標・測量値へ置き換えたものではありません。",
+    "officialListCheckedAt": "2026-11-30"
   }
 }

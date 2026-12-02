@@ -35,15 +35,15 @@ test('comparison UI requires saving dirty work, starts only by action, and resto
   const h=uiHarness([source],{getRegionSummary:()=>({key:'nakama',stops:[],scenarios:current.scenarios}),getState:()=>structuredClone(current),getEditState:()=>({dirty:true}),expansion:{downloadFile(){saved++;}},publicMpComparison:{assertReady(){if(pending)throw Error('未反映の入力');},apply(next,expected){assert.deepEqual(JSON.parse(JSON.stringify(expected)),current);applied++;current=JSON.parse(JSON.stringify(next));}}});
   await h.guide.init(h.planner);assert.equal(applied,0);
   const click=async label=>{const b=h.descendants(h.home).find(n=>n.tagName==='button'&&n.textContent===label);assert(b,label);b.click();await new Promise(resolve=>setImmediate(resolve));};
-  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);assert(h.home.textContent.includes('未保存の変更'));
+  await click('取得済み184地点の位置で比較を開始');assert.equal(applied,0);assert(h.home.textContent.includes('未保存の変更'));
   await click('開始前の作業JSONを保存');assert.equal(saved,1);
   current.parameters.uphillWeight=5;
-  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);
+  await click('取得済み184地点の位置で比較を開始');assert.equal(applied,0);
   await click('開始前の作業JSONを保存');
-  pending=true;await click('取得済み169地点の位置で比較を開始');assert.equal(applied,0);pending=false;
+  pending=true;await click('取得済み184地点の位置で比較を開始');assert.equal(applied,0);pending=false;
   const expectedBackup=structuredClone(current);
-  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,1);assert.equal(current.scenarios[0].customStops.length,169);assert.deepEqual(current.scenarios[0].activeStopIds,[]);
-  await click('取得済み169地点の位置で比較を開始');assert.equal(applied,1);
+  await click('取得済み184地点の位置で比較を開始');assert.equal(applied,1);assert.equal(current.scenarios[0].customStops.length,184);assert.deepEqual(current.scenarios[0].activeStopIds,[]);
+  await click('取得済み184地点の位置で比較を開始');assert.equal(applied,1);
   await click('開始前の作業へ戻す');assert.equal(applied,1);
   await click('現在の比較作業JSONを保存');await click('開始前の作業へ戻す');assert.equal(applied,2);assert.deepEqual(current,expectedBackup);
 });
@@ -53,14 +53,14 @@ test('a replacement error after mutation keeps a usable session recovery snapsho
   const h=uiHarness([source],{getRegionSummary:()=>({key:'nakama',stops:[],scenarios:current.scenarios}),getState:()=>structuredClone(current),getEditState:()=>({dirty:false}),publicMpComparison:{assertReady(){},apply(next){current=JSON.parse(JSON.stringify(next));if(fail){fail=false;throw Error('画面更新失敗');}}}});
   await h.guide.init(h.planner);
   const button=label=>h.descendants(h.home).find(n=>n.tagName==='button'&&n.textContent===label);
-  button('取得済み169地点の位置で比較を開始').click();await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(current.scenarios[0].customStops.length,169);assert.equal(button('開始前の作業へ戻す').hidden,false);assert(h.home.textContent.includes('開始前の作業を保管'));
+  button('取得済み184地点の位置で比較を開始').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(current.scenarios[0].customStops.length,184);assert.equal(button('開始前の作業へ戻す').hidden,false);assert(h.home.textContent.includes('開始前の作業を保管'));
   button('開始前の作業へ戻す').click();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(current,before);
 });
-test('published data: 169 unique real MPs; candidate references remain distinct', () => {
+test('published data: 184 unique real MPs; candidate references remain distinct', () => {
   const data = guide.validate(source);
-  assert.equal(data.stops.length, 169); assert.equal(new Set(data.stops.map(s => s.id)).size, 169);
-  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 169); assert.equal(data.stops.reduce((count,s) => count+s.photos.length,0),338); assert.equal(data.stops.filter(s => s.videos.length).length, 93);
+  assert.equal(data.stops.length, 184); assert.equal(new Set(data.stops.map(s => s.id)).size, 184);
+  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 184); assert.equal(data.stops.reduce((count,s) => count+s.photos.length,0),369); assert.equal(data.stops.filter(s => s.videos.length).length, 93);
 });
 test('missing or string coordinates never become zero coordinates', () => {
   assert.equal(guide.point({lat:null,lon:null}), false); assert.equal(guide.point({lat:'33',lon:'130'}), false);
@@ -94,6 +94,30 @@ test('multiple photographs remain bound to their own MP in the published guide',
   const validated=guide.validate(fixture);
   assert.deepEqual(validated.stops[0].photos.map(p=>p.url),['public-data/photos/213.jpg','public-data/photos/213-02.jpg']);
   assert.equal(fixture.stops[0].photos.length,4);
+});
+
+test('the fifteen newly received MPs include corrected coordinates and all 31 photographs', () => {
+  const data=guide.validate(source), ids=['208','209','210','220','221','222','223','224','225','226','227','228','238','239','240'];
+  assert.equal(new Set(data.stops.map(s=>s.id)).size,184);
+  let photos=0;
+  for(const id of ids){
+    const stop=data.stops.find(s=>s.id===id);assert(stop,id);assert(guide.point(stop),id);assert.notEqual(stop.excludeFromNearby,true,id);
+    assert.equal(stop.photos.length,id==='220'?3:2,id);photos+=stop.photos.length;
+    for(const photo of stop.photos){assert(guide.safeURL(photo.url,'photo',id),photo.url);assert(fs.existsSync(__dirname+'/../'+photo.url),photo.url);}
+  }
+  assert.equal(photos,31);
+  for(const [id,lat,lon] of [['225',33.833071,130.702793],['238',33.825455,130.70504],['240',33.833719,130.699452]]){
+    const stop=data.stops.find(s=>s.id===id);assert.equal(stop.lat,lat,id);assert.equal(stop.lon,lon,id);
+  }
+});
+
+test('Nakama elementary school now resolves candidate 238 and displays its registered photos and distance', async()=>{
+  const h=uiHarness([source]);assert.equal(await h.guide.init(h.planner),true);
+  const select=h.nodes.find(n=>n.tagName==='button'&&n.textContent==='中間小学校');assert(select);select.click();
+  const facility=source.facilities.find(f=>f.name==='中間小学校'),candidate=guide.candidates(facility,source.stops).find(x=>x.id==='238');
+  assert(candidate.stop);assert.equal(Math.round(candidate.distanceM),51);assert.equal(guide.nearby(facility,source.stops)[0].id,'238');
+  assert(h.home.textContent.includes('MP 238'));assert(h.home.textContent.includes('直線距離 51 m'));
+  assert(h.home.textContent.includes('応募版の写真 2枚'));assert(!h.home.textContent.includes('この番号は応募版の実MP台帳に未収録です。'));
 });
 test('scenario distances only use the active scenario coordinates, never the real-MP registry', () => {
   const f={lat:33,lon:130}, summary={key:'nakama',stops:[{id:'513',lat:33,lon:131},{id:'off',lat:33,lon:130}],scenarios:[{label:'test',activeStopIds:['513'],customStops:[{id:'custom',lat:33,lon:130.1,active:true},{id:'inactive',lat:33,lon:130,active:false}]}]};

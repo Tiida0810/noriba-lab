@@ -17,7 +17,7 @@ cache/
 *-tools/
 __pycache__/
 
-# Curated 169-MP photo collection; keep all other personal media ignored.
+# Curated 184-MP photo collection; keep all other personal media ignored.
 !public-data/photos/101.jpg
 !public-data/photos/101-02.jpg
 !public-data/photos/102.jpg
@@ -356,3 +356,36 @@ __pycache__/
 !public-data/photos/650-02.jpg
 !public-data/photos/651.jpg
 !public-data/photos/651-02.jpg
+
+# Additional 15 MPs received on 2026-12-01; public derivatives only.
+!public-data/photos/208.jpg
+!public-data/photos/208-02.jpg
+!public-data/photos/209.jpg
+!public-data/photos/209-02.jpg
+!public-data/photos/210.jpg
+!public-data/photos/210-02.jpg
+!public-data/photos/220.jpg
+!public-data/photos/220-02.jpg
+!public-data/photos/220-03.jpg
+!public-data/photos/221.jpg
+!public-data/photos/221-02.jpg
+!public-data/photos/222.jpg
+!public-data/photos/222-02.jpg
+!public-data/photos/223.jpg
+!public-data/photos/223-02.jpg
+!public-data/photos/224.jpg
+!public-data/photos/224-02.jpg
+!public-data/photos/225.jpg
+!public-data/photos/225-02.jpg
+!public-data/photos/226.jpg
+!public-data/photos/226-02.jpg
+!public-data/photos/227.jpg
+!public-data/photos/227-02.jpg
+!public-data/photos/228.jpg
+!public-data/photos/228-02.jpg
+!public-data/photos/238.jpg
+!public-data/photos/238-02.jpg
+!public-data/photos/239.jpg
+!public-data/photos/239-02.jpg
+!public-data/photos/240.jpg
+!public-data/photos/240-02.jpg

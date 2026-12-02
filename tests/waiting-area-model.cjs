@@ -5,7 +5,7 @@ const M=require('../field/waiting-area-model.js');
 const stops=M.catalog(JSON.parse(fs.readFileSync(require.resolve('../public-data/udc2026.json'),'utf8')));
 const pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+yOWQAAAAASUVORK5CYII=';
 function record(id='641') {const out=M.blank(stops.find(s=>s.id===id));out.photo={dataUrl:pixel,width:1,height:1};out.polygon={space:'normalized-photo',closed:true,points:[{x:.1,y:.2},{x:.8,y:.2},{x:.8,y:.7},{x:.1,y:.7}]};out.updatedAt='2026-11-30T12:00:00.000Z';return out;}
-test('公開169MPを同じカタログとして読み、607以外を選択できる',()=>{assert.equal(stops.length,169);for(const id of ['513','625','626','641','607'])assert.equal(M.validate(record(id),stops).stop.id,id);});
+test('公開184MPを同じカタログとして読み、607以外を選択できる',()=>{assert.equal(stops.length,184);for(const id of ['513','625','626','641','607'])assert.equal(M.validate(record(id),stops).stop.id,id);});
 test('MP切替は新しい記録を作り、前の写真・確認・範囲を複製しない',()=>{const first=record();first.confirmation='recorded';first.confirmedBy='検証';first.confirmedAt='2026-11-30';first.confirmationSource='人工テスト';const other=M.blank(stops.find(s=>s.id==='513'));assert.equal(other.photo,null);assert.equal(other.confirmation,'unconfirmed');assert.deepEqual(other.polygon.points,[]);assert.equal(first.stop.id,'641');});
 test('旧607形式は読み込み、サービス名を現在の台帳にそろえる',()=>{const old=record('607');old.stop.service='のるーと中間';assert.equal(M.parse(JSON.stringify(old),stops).stop.service,'のるーとなかま');});
 test('登録外番号・他自治体・重複カタログを拒否する',()=>{const v=record();v.stop.id='999';assert.throws(()=>M.validate(v,stops),/一覧/);v.stop.municipality='別の市';assert.throws(()=>M.validate(v),/中間市/);const raw={schemaVersion:1,stops:[{id:'1',name:'a',lat:33,lon:130},{id:'1',name:'b',lat:33,lon:130}]};assert.throws(()=>M.catalog(raw),/重複/);});
@@ -50,9 +50,9 @@ test('新画面で同じ写真の範囲を再編集してPCへ追記し、位置
   const result=importCapture(first,M.toCapture(changed));assert.equal(result.preview.summary.waitingAreasUpdated,1);assert.equal(result.workspace.records[0].additionalPhotos.length,0);assert.deepEqual(result.workspace.records[0].photo.waitingArea.polygon,changed.polygon.points);assert.equal(result.workspace.records[0].lat,first.records[0].lat);assert.equal(result.workspace.records[0].name,first.records[0].name);
   assert.equal(importCapture(result.workspace,M.toCapture(changed)).preview.summary.waitingAreasUpdated,0);
 });
-test('公開169地点を写真なしの選択用カタログに変換し、撮影日や現地確認を推測しない',()=>{
+test('公開184地点を写真なしの選択用カタログに変換し、撮影日や現地確認を推測しない',()=>{
   const raw=JSON.parse(fs.readFileSync(require.resolve('../public-data/udc2026.json'),'utf8')),before=JSON.stringify(raw),catalog=Catalog.fromPublicData(raw,{now:'2026-11-30T12:00:00.000Z'});
-  assert.equal(catalog.entries.length,169);assert.equal(new Set(catalog.entries.map(e=>e.mpId)).size,169);
+  assert.equal(catalog.entries.length,184);assert.equal(new Set(catalog.entries.map(e=>e.mpId)).size,184);
   const picked=Catalog.createCaptureFields(catalog.entries.find(e=>e.mpId==='641'));
   assert.equal(picked.name,'中間南小学校');assert.equal(picked.confirmation,'unconfirmed');assert.equal(picked.photo,null);assert.match(picked.coordinateBasis,/現地で未照合/);assert.equal(JSON.stringify(raw),before);
   assert.throws(()=>Catalog.fromPublicData({schemaVersion:1,stops:[{name:'番号なし',lat:33,lon:130}]}),/番号/);

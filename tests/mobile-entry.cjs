@@ -85,7 +85,7 @@ test('storage failure does not prevent using the app',()=>{
 });
 test('the hook preserves existing local text fixes and all inline scripts parse',()=>{
   const html=fs.readFileSync(path.join(repo,'index.html'),'utf8');
-  assert.match(html,/応募版の案内画面には実MP169地点・登録写真169地点338枚・公開動画リンク93地点を収録しています。/);
+  assert.match(html,/応募版の案内画面には公開収録済みの実MP・現地写真・動画リンクを収録しています。/);
   assert.match(html,/この台帳は利用者が登録した地点・写真・動画を扱い、応募版の公開案内とは保存先が別です。/);
   assert.equal(html.split('if(window.MobileEntry)window.MobileEntry.init(window.PlannerUI);').length,2);
   let count=0; for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {

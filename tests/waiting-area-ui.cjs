@@ -121,7 +121,8 @@ test('clearing or invalidating a selected MP removes the previously prepared man
 
 test('catalog summary counts all registered photos dynamically and keeps the incomplete-city scope visible',()=>{
   const data={stops:stops.map(stop=>({id:stop.id,locationReviewRequired:stop.id==='205',photos:[{url:'public-data/photos/'+stop.id+'.jpg'},{url:'public-data/photos/'+stop.id+'-02.jpg'}]}))};
-  assert.equal(stops.length,169);const summary=UI.catalogSummary(data,stops);assert.match(summary,/169地点・公開写真 338枚/);assert.match(summary,/全市.*網羅した一覧ではありません/);
+  data.stops.find(stop=>stop.id==='220').photos.push({url:'public-data/photos/220-03.jpg'});
+  assert.equal(stops.length,184);const summary=UI.catalogSummary(data,stops);assert.match(summary,/184地点・公開写真 369枚/);assert.match(summary,/全市.*網羅した一覧ではありません/);
   data.stops[0].photos.push({url:data.stops[0].photos[0].url},{url:'https://example.com/a.jpg'},{url:'public-data/photos/999.jpg'});
   assert.equal(UI.catalogSummary(data,stops),summary);
 });
