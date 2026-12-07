@@ -9,16 +9,25 @@ const options = overrides => ({ baseURL: BASE, registry: C, loadPhoto: async pho
 const response = (body, extra = {}) => ({ ok: true, status: 200, redirected: false, url: BASE + 'public-data/udc2026.json', headers: new Headers(), arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(body)).buffer, ...extra });
 const env = fetch => ({ fetch, setTimeout, clearTimeout });
 
-test('公開登録184地点・369写真・93動画を変えずに読み取り、MP220の3枚も保つ', async () => {
+test('公開登録213地点・427写真・93動画を変えずに読み取り、MP220の3枚も保つ', async () => {
   const before = JSON.stringify(source), validated = P.validateCatalog(source, { baseURL: BASE });
-  assert.deepEqual(P.catalogSummary(validated), { records: 184, photos: 369, videoStops: 93, videos: 93 });
+  assert.deepEqual(P.catalogSummary(validated), { records: 213, photos: 427, videoStops: 93, videos: 93 });
   assert.equal(validated.stops.find(s => s.id === '220').photos.length, 3);
   const seen = [], result = await P.prepareWorkspace(source, options({ onProgress: (done, total) => seen.push([done, total]) }));
-  assert.equal(result.workspace.records.length, 184);
-  assert.equal(result.workspace.records.reduce((n, r) => n + (r.photo ? 1 : 0) + r.additionalPhotos.length, 0), 369);
+  assert.equal(result.workspace.records.length, 213);
+  assert.equal(result.workspace.records.reduce((n, r) => n + (r.photo ? 1 : 0) + r.additionalPhotos.length, 0), 427);
   assert.equal(result.workspace.records.filter(r => r.video).length, 93);
-  assert.deepEqual(seen.at(-1), [369, 369]);
+  assert.deepEqual(seen.at(-1), [427, 427]);
   assert.equal(JSON.stringify(source), before);
+});
+
+test('追加29MPを写真付きHTML向け台帳へ変換し、429の報告を428へ混ぜず移設済み扱いにしない',async()=>{
+  const raw={...source,stops:source.stops.filter(stop=>Number(stop.id)>=401&&Number(stop.id)<=429)},result=await P.prepareWorkspace(raw,options());
+  assert.equal(result.workspace.records.length,29);assert.equal(result.workspace.records.reduce((count,row)=>count+(row.photo?1:0)+row.additionalPhotos.length,0),58);
+  for(const row of result.workspace.records){assert.equal(row.video,null);assert.equal(row.observedAt,'');assert.equal(row.locationReviewRequired,false);}
+  const note=raw.stops.find(stop=>stop.id==='429').positionNote,last=result.workspace.records.find(row=>row.mpId==='429'),previous=result.workspace.records.find(row=>row.mpId==='428');
+  assert.ok(note);assert.ok(last.notes.includes(note));assert.ok(!previous.notes.includes(note));
+  assert.equal(last.lat,raw.stops.find(stop=>stop.id==='429').lat);assert.equal(last.lon,raw.stops.find(stop=>stop.id==='429').lon);
 });
 
 test('別MP写真・外部写真・資格情報・query・hash・不正動画は途中で省略せず拒否する', () => {
@@ -92,5 +101,5 @@ test('生成器には読取専用の公開資料だけ渡し、写真同梱数�
   let received;
   const result = await P.build(fixture(), options({ builder: { build(work, settings) { received = work; assert.equal(settings.initialOnline, false); assert.match(settings.scopeLabel, /公開案内/); return { html: '<html>ready</html>', summary: { records: work.records.length } }; } } }));
   assert.equal(received.records.length, 1); assert.equal(result.sourceSummary.photos, 2); assert.equal(result.html, '<html>ready</html>');
-  assert(P.photoBudget(369) <= 120 * 1024); assert(P.photoBudget(1000) < 120 * 1024); assert.throws(() => P.photoBudget(100000), /多すぎ/);
+  assert(P.photoBudget(427) <= 120 * 1024); assert(P.photoBudget(1000) < 120 * 1024); assert.throws(() => P.photoBudget(100000), /多すぎ/);
 });

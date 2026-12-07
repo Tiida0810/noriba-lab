@@ -69,7 +69,7 @@
     if (!stops.length) throw Error('比較に使える実MPの座標がありません。');
     const work = JSON.parse(JSON.stringify(before));
     const points = stops.map(stop => {
-      const link = { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, coordinateBasis: ('応募版の公開台帳 ' + text(verified.updatedAt) + '／' + text(stop.coordinateBasis)).slice(0, 1000) };
+      const link = { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, coordinateBasis: ('応募版の公開台帳 ' + text(verified.updatedAt) + '／' + text(stop.coordinateBasis) + (text(stop.positionNote) ? '／' + text(stop.positionNote) : '')).slice(0, 1000) };
       link.key = JSON.stringify([link.municipality, link.service, link.mpId]);
       return { id: 'field-' + registryHash(link.key), name: ('MP ' + stop.id + ' ' + stop.name).slice(0, 120), lat: stop.lat, lon: stop.lon, z: null, active: true, source: 'field_registry_coordinate', originalCoordinate: { lat: stop.lat, lon: stop.lon }, projectionOffsetM: null, placementBasis: 'registered_coordinate_unprojected', fieldRegistryLink: link };
     });
@@ -79,7 +79,7 @@
     if (work.expansionWork) work.expansionWork.workflow = null;
     if (work.accessPolicy) { work.accessPolicy.coverage = 'partial'; work.accessPolicy.coverageFingerprint = null; }
     work.accessPolicyPending = false; work.accessDraft = null;
-    work.notice = '登録済み実MPのみの部分的な配置比較。元座標を保持し標高は欠測。徒歩経路、停車・横断の安全性、全213地点の現況評価を保証しない。';
+    work.notice = (stops.length === verified.totalPlanned ? '登録済み実MP' + stops.length + '地点の配置比較。' : '登録済み実MPのみの部分的な配置比較。') + '元座標を保持し標高は欠測。徒歩経路、停車・横断の安全性、現在の運行状況の確認とは別です。';
     return work;
   }
   async function comparisonContext() {
@@ -210,6 +210,7 @@
     const stop = item.stop;
     card.append(el('p', { class: 'lg-distance' }, '直線距離 ' + metres(item.distanceM)), note(source));
     if (stop.excludeFromNearby) card.append(el('p', { class: 'lg-caution' }, text(stop.note) || '位置の再確認待ち。距離順・地図表示の対象外です。'));
+    else if (text(stop.positionNote)) card.append(el('p', { class: 'lg-caution' }, stop.positionNote));
     card.append(note('応募版の写真 ' + stop.photos.length + '枚 ／ 公開動画 ' + stop.videos.length + '本'));
     const actions = el('div', { class: 'lg-actions' });
     const open = button('写真・動画と確認状況', () => showStop(stop.id, open)); actions.append(open);

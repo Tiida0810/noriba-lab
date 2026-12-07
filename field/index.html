@@ -11,9 +11,9 @@
 <script src="field-capture-model.js?v=28a59ebd5d20" defer></script>
 <script src="field-capture-store.js" defer></script>
 <script src="field-capture-photo.js" defer></script>
-<script src="field-stop-catalog.js?v=5c185cddbb8e" defer></script>
+<script src="field-stop-catalog.js?v=8.29.7" defer></script>
 <script src="field-stop-catalog-store.js?v=cb504f0e11fc" defer></script>
-<script src="field-capture-ui.js?v=b8758197be8a" defer></script>
+<script src="field-capture-ui.js?v=8.29.7" defer></script>
 <link rel="stylesheet" href="expansion-field.css?v=8.26.0">
 <script src="expansion-field.js?v=a7ad1de41640" defer></script>
 </head>
@@ -35,6 +35,7 @@
 <div class="section-head"><h2 id="capture-title">写真と気づきを残す</h2><button type="button" id="new-entry" class="quiet">新しいメモ</button></div>
 <p id="editor-state" class="state-label">新しいメモ・まだ保存していません</p>
 <div class="stop-choice"><button type="button" id="open-stop-picker" data-lock>登録済みの停留所から選ぶ</button><p id="stop-selected-summary" class="hint" aria-live="polite">中間市の登録済みMP一覧、またはPCの停留所一覧から選べます。</p></div>
+<p id="stop-position-note" class="notice" role="status" hidden></p>
 <div class="photo-actions">
 <label class="button primary" for="camera-input">写真を撮る<input id="camera-input" class="file-hidden" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
 <label class="button" for="gallery-input">保存した写真を選ぶ<input id="gallery-input" class="file-hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>

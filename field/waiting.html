@@ -10,11 +10,11 @@
 <script src="mp-field-registry.js?v=8.29.0" defer></script>
 <script src="field-capture-model.js?v=8.29.0" defer></script>
 <script src="field-capture-photo.js?v=8.29.0" defer></script>
-<script src="waiting-area-model.js?v=8.29.2" defer></script>
+<script src="waiting-area-model.js?v=8.29.7" defer></script>
 <script src="waiting-area-store.js?v=8.29.0" defer></script>
 <script src="waiting-photo-sources.js?v=8.29.2" defer></script>
 <script src="waiting-photo-loader.js?v=8.29.2" defer></script>
-<script src="waiting-area-ui.js?v=8.29.3" defer></script>
+<script src="waiting-area-ui.js?v=8.29.7" defer></script>
 </head>
 <body>
 <header class="wa-head"><a href="../?entry=mobile">のりば設計室・入口へ</a><h1>写真に、待つ範囲を残す</h1><p>地点を選び、写真に範囲の候補を描きます。</p><a href="../?view=map">地図へ戻る</a></header>
@@ -33,6 +33,7 @@
 <section id="wa-editor" class="wa-card" aria-labelledby="wa-current" hidden>
 <h2 id="wa-current" tabindex="-1"></h2>
 <p id="wa-position" class="wa-hint"></p>
+<p id="wa-position-note" class="wa-notice" role="note" hidden></p>
 <p id="wa-save-state" class="wa-save-state">未保存</p>
 <h3><span>2</span> 写真を選ぶ</h3>
 <section class="wa-existing-photos" aria-labelledby="wa-existing-heading"><h4 id="wa-existing-heading">登録済みの写真から選ぶ</h4><p id="wa-photos-status" role="status">このMPの登録済み写真を確認します。</p><div id="wa-photo-choices" class="wa-photo-choices"></div><p id="wa-photos-warning" class="wa-hint" hidden></p><button id="wa-refresh-photos" type="button">登録済み写真の一覧を更新</button><p class="wa-hint">公開収録済みMPの写真をここから選べます。この端末の台帳・本登録済み現地メモの写真も表示します。新しい写真は下のボタンから追加できます。元の写真・台帳は変更しません。</p></section>

@@ -22,13 +22,13 @@ function restoreHarness() {
   for (const name of ['fieldRegistryHash','fieldRegistryCandidate','restoreFieldRegistryCandidate','validateImported']) vm.runInNewContext(implementation(name),context);
   return {restore:d=>context.validateImported(d),projections:()=>projections};
 }
-test('184 public positions become separate equal A/B/C baselines; source work and registry remain unchanged',()=>{
+test('213 public positions become separate equal A/B/C baselines; source work and registry remain unchanged',()=>{
   const before=beforeWork(), prior=JSON.stringify(before), original=JSON.stringify(bundle), work=guide.comparisonWork(before,bundle);
   assert.equal(JSON.stringify(before),prior);assert.equal(JSON.stringify(bundle),original);
   assert.equal(work.parameters.uphillWeight,0);assert.equal(work.learningRecord,null);assert.equal(work.decisionNote,null);assert.equal(work.countPlanning,null);assert.deepEqual(work.recordKinds,[]);
   assert.deepEqual(work.expansionWork.map,{preserve:true});assert.equal(work.expansionWork.workflow,null);
   assert.equal(work.accessPolicy.coverage,'partial');assert.equal(work.accessPolicy.coverageFingerprint,null);
-  for(const plan of work.scenarios){assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,184);for(const [i,p] of plan.customStops.entries()){assert.equal(p.lat,bundle.stops[i].lat);assert.equal(p.lon,bundle.stops[i].lon);assert.equal(p.z,null);assert.equal(p.source,'field_registry_coordinate');assert.equal(p.fieldRegistryLink.mpId,bundle.stops[i].id);}}
+  for(const plan of work.scenarios){assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,213);for(const [i,p] of plan.customStops.entries()){assert.equal(p.lat,bundle.stops[i].lat);assert.equal(p.lon,bundle.stops[i].lon);assert.equal(p.z,null);assert.equal(p.source,'field_registry_coordinate');assert.equal(p.fieldRegistryLink.mpId,bundle.stops[i].id);}}
   assert.deepEqual(work.scenarios[0].customStops,work.scenarios[1].customStops);
   work.scenarios[1].customStops[0].active=false;assert.equal(work.scenarios[0].customStops[0].active,true);
 });
@@ -46,17 +46,28 @@ test('actual schema13 import branch preserves every coordinate across JSON save/
 });
 test('locations excluded from guidance and null coordinates never enter the comparison baseline',()=>{
   const data=copy(bundle);data.stops[0].excludeFromNearby=true;data.stops[1].lat=null;data.stops[1].lon=null;
-  const work=guide.comparisonWork(beforeWork(),data);assert.equal(work.scenarios[0].customStops.length,182);
+  const work=guide.comparisonWork(beforeWork(),data);assert.equal(work.scenarios[0].customStops.length,211);
   assert(!work.scenarios[0].customStops.some(s=>[data.stops[0].id,data.stops[1].id].includes(s.fieldRegistryLink.mpId)));
 });
 
-test('newly acquired MPs enter every 184-point comparison with original coordinates and no initial virtual stops',()=>{
-  const prior=beforeWork(),work=guide.comparisonWork(prior,bundle),ids=['208','209','210','220','221','222','223','224','225','226','227','228','238','239','240'];
+test('newly acquired MPs enter every 213-point comparison with original coordinates and no initial virtual stops',()=>{
+  const prior=beforeWork(),work=guide.comparisonWork(prior,bundle),ids=['208','209','210','220','221','222','223','224','225','226','227','228','238','239','240',...Array.from({length:29},(_,i)=>String(401+i))];
   for(const plan of work.scenarios){
-    assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,184);assert.equal(new Set(plan.customStops.map(p=>p.id)).size,184);
+    assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,213);assert.equal(new Set(plan.customStops.map(p=>p.id)).size,213);
     for(const id of ids){const stop=bundle.stops.find(s=>s.id===id),point=plan.customStops.find(p=>p.fieldRegistryLink.mpId===id);assert(point,id);assert.equal(point.lat,stop.lat);assert.equal(point.lon,stop.lon);assert.equal(point.z,null);assert.deepEqual(point.originalCoordinate,{lat:stop.lat,lon:stop.lon});}
   }
   assert.deepEqual(prior.scenarios[0].activeStopIds,['NZ001','NZ002']);
+});
+
+test('MP429 source-position caution survives all three comparisons and JSON restore without contaminating MP428',()=>{
+  const before=beforeWork(),work=guide.comparisonWork(before,bundle),note=bundle.stops.find(stop=>stop.id==='429').positionNote;
+  assert.ok(note);assert.match(work.notice,/213地点/);assert.doesNotMatch(work.notice,/部分的な配置比較/);
+  const restored=restoreHarness().restore(JSON.parse(JSON.stringify(work)));
+  for(const snapshot of [work,restored])for(const plan of snapshot.scenarios){
+    const last=plan.customStops.find(stop=>stop.fieldRegistryLink.mpId==='429'),previous=plan.customStops.find(stop=>stop.fieldRegistryLink.mpId==='428');
+    assert.ok(last.fieldRegistryLink.coordinateBasis.includes(note));assert.ok(!previous.fieldRegistryLink.coordinateBasis.includes(note));
+    assert.equal(last.active,true);assert.equal(last.z,null);assert.equal(last.lat,bundle.stops.find(stop=>stop.id==='429').lat);assert.equal(last.lon,bundle.stops.find(stop=>stop.id==='429').lon);
+  }
 });
 test('guarded work replacement blocks pending/fixed/stale state and preserves saved-state fingerprint',()=>{
   let pending=false,locked=false,loads=0,updates=0,current={municipalityKey:'nakama',value:'old'};
@@ -76,7 +87,7 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.29.6'"));assert(html.includes('公開版8.29.6'));
+  assert(checked>=10);assert(html.includes("version:'8.29.7'"));assert(html.includes('公開版8.29.7'));
 });
 
 
@@ -95,8 +106,8 @@ test('map credit follows the selected real or initial plan on the actual draw pa
   const h=mapCreditHarness();h.draw();
   assert.match(h.credit.innerHTML,/A案／初期213地点の計算仮配置（現行MP未入力）/);
   h.context.state.selected=1;h.draw();
-  assert.match(h.credit.innerHTML,/B案／実MPの登録位置を基にした配置案 184地点/);
-  assert.doesNotMatch(h.credit.innerHTML,/現行MP未入力|計算仮配置/);
+  assert.match(h.credit.innerHTML,/B案／実MPの登録位置を基にした配置案 213地点/);
+  assert.doesNotMatch(h.credit.innerHTML,/現行MP未入力|計算仮配置|全213地点の一部/);assert.match(h.credit.innerHTML,/受領資料による参考位置/);
   // A saved/restored work object, rather than a transient launch flag, determines the note.
   h.context.state.scenarios=JSON.parse(JSON.stringify([h.real,h.real,h.original]));h.context.state.selected=0;h.draw();
   assert.match(h.credit.innerHTML,/A案／実MPの登録位置/);
@@ -105,10 +116,15 @@ test('map credit follows the selected real or initial plan on the actual draw pa
   assert.match(h.credit.innerHTML,/© OpenStreetMap contributors.*国土数値情報N03/);
 });
 
+test('a real-position subset still identifies its incomplete 212-of-213 scope',()=>{
+  const h=mapCreditHarness();h.context.state.selected=1;h.context.state.scenarios[1].customStops[0].active=false;h.draw();
+  assert.match(h.credit.innerHTML,/212地点（全213地点の一部）/);assert.doesNotMatch(h.credit.innerHTML,/初期213地点の計算仮配置/);
+});
+
 test('mixed, edited and inactive points are not described as a complete real-MP baseline',()=>{
   const h=mapCreditHarness(),s=copy(h.real);h.context.state.selected=2;h.context.state.scenarios[2]=s;
   s.activeStopIds=['NZ001','NZ002'];s.customStops[0].active=false;s.customStops.push({id:'manual',active:true},{id:'disabled',active:false});h.draw();
-  assert.match(h.credit.innerHTML,/C案／初期仮配置 2地点・実MP由来 183地点・その他の追加候補 1地点（検討用）/);
+  assert.match(h.credit.innerHTML,/C案／初期仮配置 2地点・実MP由来 212地点・その他の追加候補 1地点（検討用）/);
   assert.doesNotMatch(h.credit.innerHTML,/現行MP未入力|全213地点の一部/);
   s.activeStopIds=[];s.customStops=[{id:'manual',active:true}];h.draw();
   assert.match(h.credit.innerHTML,/その他の追加候補 1地点（検討用）/);

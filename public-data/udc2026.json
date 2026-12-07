@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-07",
   "totalPlanned": 213,
-  "sourceNote": "中間市の実MP184地点を自主調査の受領台帳・原素材と照合。計算上の仮配置213点とは別です。既存169地点に2026年12月1日受領の15地点を追加し、写真は184地点369枚。公開済み動画リンクは93地点（11月29日の公開状況記録）で、新15地点の原本動画所持とは別です。写真の撮影日を受領日や動画日時から推定していません。",
+  "sourceNote": "中間市の実MP213地点を自主調査の受領台帳・原素材と照合。計算上の初期213仮配置とは別です。既存184地点に2026年12月5日受領の401〜429の29地点を追加し、写真は213地点427枚。公開済み動画リンクは93地点（11月29日の公開状況記録）で、原本動画の所持・制作完了とは別です。写真の撮影日を受領日や動画日時から推定していません。429には市提供地図と現地看板の位置相違の現地報告があり、市の確認済み訂正や移設とは扱いません。",
   "stops": [
     {
       "id": "101",
@@ -6365,6 +6365,929 @@
       "videos": [],
       "excludeFromNearby": false,
       "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "401",
+      "name": "中間西小学校",
+      "lat": 33.811709,
+      "lon": 130.723154,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP401 中間西小学校の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/401.jpg"
+        },
+        {
+          "caption": "MP401 中間西小学校の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/401-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "402",
+      "name": "深坂一丁目",
+      "lat": 33.809726,
+      "lon": 130.725511,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP402 深坂一丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/402.jpg"
+        },
+        {
+          "caption": "MP402 深坂一丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/402-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "403",
+      "name": "大辻（北向き）",
+      "lat": 33.807178,
+      "lon": 130.722748,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP403 大辻（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/403.jpg"
+        },
+        {
+          "caption": "MP403 大辻（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/403-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "404",
+      "name": "大辻（南向き）",
+      "lat": 33.80634,
+      "lon": 130.722496,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP404 大辻（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/404.jpg"
+        },
+        {
+          "caption": "MP404 大辻（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/404-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "405",
+      "name": "大辻公園",
+      "lat": 33.80839,
+      "lon": 130.72351,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP405 大辻公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/405.jpg"
+        },
+        {
+          "caption": "MP405 大辻公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/405-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "406",
+      "name": "大辻町（黒川そば）",
+      "lat": 33.803669,
+      "lon": 130.721314,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP406 大辻町（黒川そば）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/406.jpg"
+        },
+        {
+          "caption": "MP406 大辻町（黒川そば）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/406-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "407",
+      "name": "深坂公民館裏",
+      "lat": 33.812247,
+      "lon": 130.72702,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP407 深坂公民館裏の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/407.jpg"
+        },
+        {
+          "caption": "MP407 深坂公民館裏の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/407-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "408",
+      "name": "深坂口（東向き）",
+      "lat": 33.814701,
+      "lon": 130.72782,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP408 深坂口（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/408.jpg"
+        },
+        {
+          "caption": "MP408 深坂口（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/408-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "409",
+      "name": "深坂口（西向き）",
+      "lat": 33.814636,
+      "lon": 130.728115,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP409 深坂口（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/409.jpg"
+        },
+        {
+          "caption": "MP409 深坂口（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/409-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "410",
+      "name": "深坂掲示板前",
+      "lat": 33.812067,
+      "lon": 130.728163,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP410 深坂掲示板前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/410.jpg"
+        },
+        {
+          "caption": "MP410 深坂掲示板前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/410-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "411",
+      "name": "池田町公民館",
+      "lat": 33.813302,
+      "lon": 130.725016,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP411 池田町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/411.jpg"
+        },
+        {
+          "caption": "MP411 池田町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/411-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "412",
+      "name": "池田町（東向き）",
+      "lat": 33.814792,
+      "lon": 130.723651,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP412 池田町（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/412.jpg"
+        },
+        {
+          "caption": "MP412 池田町（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/412-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "413",
+      "name": "池田町（西向き）",
+      "lat": 33.814773,
+      "lon": 130.724206,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP413 池田町（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/413.jpg"
+        },
+        {
+          "caption": "MP413 池田町（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/413-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "414",
+      "name": "中間東中学校そば",
+      "lat": 33.815514,
+      "lon": 130.72417,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP414 中間東中学校そばの現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/414.jpg"
+        },
+        {
+          "caption": "MP414 中間東中学校そばの現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/414-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "415",
+      "name": "弥生一丁目",
+      "lat": 33.808961,
+      "lon": 130.718902,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP415 弥生一丁目の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/415.jpg"
+        },
+        {
+          "caption": "MP415 弥生一丁目の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/415-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "416",
+      "name": "弥生町公民館横",
+      "lat": 33.808279,
+      "lon": 130.720223,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP416 弥生町公民館横の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/416.jpg"
+        },
+        {
+          "caption": "MP416 弥生町公民館横の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/416-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "417",
+      "name": "弥生（東向き）",
+      "lat": 33.810626,
+      "lon": 130.722452,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP417 弥生（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/417.jpg"
+        },
+        {
+          "caption": "MP417 弥生（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/417-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "418",
+      "name": "弥生（西向き）",
+      "lat": 33.810647,
+      "lon": 130.722051,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP418 弥生（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/418.jpg"
+        },
+        {
+          "caption": "MP418 弥生（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/418-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "419",
+      "name": "小田ヶ浦東公園",
+      "lat": 33.813758,
+      "lon": 130.722171,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP419 小田ヶ浦東公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/419.jpg"
+        },
+        {
+          "caption": "MP419 小田ヶ浦東公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/419-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "420",
+      "name": "小田ヶ浦西公園",
+      "lat": 33.810864,
+      "lon": 130.718741,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP420 小田ヶ浦西公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/420.jpg"
+        },
+        {
+          "caption": "MP420 小田ヶ浦西公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/420-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "421",
+      "name": "南小田ヶ浦（東向き）",
+      "lat": 33.811586,
+      "lon": 130.72027,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP421 南小田ヶ浦（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/421.jpg"
+        },
+        {
+          "caption": "MP421 南小田ヶ浦（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/421-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "422",
+      "name": "南小田ヶ浦（西向き）",
+      "lat": 33.811575,
+      "lon": 130.720138,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP422 南小田ヶ浦（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/422.jpg"
+        },
+        {
+          "caption": "MP422 南小田ヶ浦（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/422-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "423",
+      "name": "西小田ヶ浦（北向き）",
+      "lat": 33.813066,
+      "lon": 130.71836,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP423 西小田ヶ浦（北向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/423.jpg"
+        },
+        {
+          "caption": "MP423 西小田ヶ浦（北向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/423-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "424",
+      "name": "西小田ヶ浦（南向き）",
+      "lat": 33.813115,
+      "lon": 130.718494,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP424 西小田ヶ浦（南向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/424.jpg"
+        },
+        {
+          "caption": "MP424 西小田ヶ浦（南向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/424-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "425",
+      "name": "小田ヶ浦（東向き）",
+      "lat": 33.814188,
+      "lon": 130.720848,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP425 小田ヶ浦（東向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/425.jpg"
+        },
+        {
+          "caption": "MP425 小田ヶ浦（東向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/425-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "426",
+      "name": "小田ヶ浦（西向き）",
+      "lat": 33.814169,
+      "lon": 130.721182,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP426 小田ヶ浦（西向き）の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/426.jpg"
+        },
+        {
+          "caption": "MP426 小田ヶ浦（西向き）の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/426-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "427",
+      "name": "七重町公民館",
+      "lat": 33.803735,
+      "lon": 130.722784,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP427 七重町公民館の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/427.jpg"
+        },
+        {
+          "caption": "MP427 七重町公民館の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/427-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "428",
+      "name": "七重町掲示板前",
+      "lat": 33.80456,
+      "lon": 130.724377,
+      "coordinateBasis": "受領した位置画面の地図中心座標（現地看板番号と照合。MOV埋込GPSは不採用）",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP428 七重町掲示板前の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/428.jpg"
+        },
+        {
+          "caption": "MP428 七重町掲示板前の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/428-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+    },
+    {
+      "id": "429",
+      "name": "七重第1公園",
+      "lat": 33.806297,
+      "lon": 130.724969,
+      "coordinateBasis": "受領位置画面の黒十字による地図中心座標（33.806297,130.724969）。青GPS点は画像に見られず、GPS測位確定値ではない。MOV埋込GPSは不採用。",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）／429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。",
+      "acquiredAt": "2026-12-05提出分",
+      "photoDate": "",
+      "photoAvailable": true,
+      "videoAvailable": true,
+      "photos": [
+        {
+          "caption": "MP429 七重第1公園の現地写真1（撮影時の状況）",
+          "photographedAt": "",
+          "representative": true,
+          "role": "context",
+          "url": "public-data/photos/429.jpg"
+        },
+        {
+          "caption": "MP429 七重第1公園の現地写真2（撮影時の状況）",
+          "photographedAt": "",
+          "representative": false,
+          "role": "sign",
+          "url": "public-data/photos/429-02.jpg"
+        }
+      ],
+      "videos": [],
+      "excludeFromNearby": false,
+      "note": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 提出位置画面の黒十字による参考座標で、GPS測位確定ではありません。市側の精密座標・差の距離・方角・理由は未確定です。市の確認済み訂正・移設とは扱いません。 受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "positionReviewRequired": true,
+      "locationDiscrepancy": {
+        "point_number": 429,
+        "status": "user_reported_map_location_discrepancy",
+        "reported_on": "2026-12-05",
+        "user_report": "この場所は中間市の提供している地図の場所と異なるためわかるようにしてください",
+        "display_note": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。",
+        "submitted_position": {
+          "latitude": 33.806297,
+          "longitude": 130.724969
+        },
+        "submitted_position_source": "1-写真1.jpgの地図中心座標",
+        "coordinate_note": "提出位置画面の黒十字の座標。画像に青いGPS点はなく、GPS現在地測位を確認した値ではありません。",
+        "landmark_note": "現地の目印は、公園の金網フェンスに固定された青い429「七重第1公園」の看板。背後に大きな落葉樹と赤・緑の遊具があります。",
+        "official_map_url": "https://www.city.nakama.lg.jp/uploaded/attachment/14210.pdf",
+        "official_page_url": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
+        "official_comparison_note": "市提供の乗降場所一覧を参照。相違はユーザーの現地報告として記録し、市による確認済み訂正や移設とは断定しません。元図の番号位置は保持。市側の精密座標・ずれの距離・方角は未確定です。",
+        "official_map_coordinates": null,
+        "offset_distance_m": null,
+        "offset_direction": null,
+        "original_map_marker_preserved": true,
+        "production_note": "第5組の429ショート、横長の429区間、台本、投稿文に位置相違の注意・提出位置・現地写真を含める。"
+      },
+      "positionNote": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。"
     }
   ],
   "facilities": [
@@ -6906,76 +7829,55 @@
     }
   ],
   "verification": {
-    "sourceAuditDate": "2026-12-02",
-    "sourceMediaFiles": 742,
+    "sourceAuditDate": "2026-12-07",
+    "sourceMediaFiles": 858,
     "sourceMissingFiles": 0,
     "sourceHashMismatches": 0,
-    "acquisitionRatio": 0.863849765258216,
+    "acquisitionRatio": 1.0,
     "entranceConfirmed": 0,
     "routeConfirmed": 0,
     "userTrials": 0,
     "staffTrials": 0,
     "photoCollection": {
-      "updatedAt": "2026-12-02",
-      "stops": 184,
-      "photos": 369,
-      "originalFilesMatched": 369,
+      "updatedAt": "2026-12-07",
+      "stops": 213,
+      "photos": 427,
+      "originalFilesMatched": 427,
       "existingPublicFilesPreserved": 6,
       "waitingAreaFieldConfirmationAdded": 0,
-      "previousReleaseFilesPreserved": 338,
-      "newlyAddedStops": 15,
-      "newlyAddedPhotos": 31
+      "previousReleaseFilesPreserved": 369,
+      "newlyAddedStops": 29,
+      "newlyAddedPhotos": 58
     },
-    "sourceAuditScopeNote": "旧681原素材は2026-11-30の監査記録、新15地点の標準60＋補足写真1を2026-12-02照合。既存公開画像338枚は今回ハッシュを再照合して保持。"
+    "sourceAuditScopeNote": "受領・保管原素材の履歴集計は既存742件＋新29地点116件＝858件。213地点×4件とは別で、既存の補足・追加原素材を含みます。旧742件すべての再監査を行った値ではなく、今回の照合は新116原本と既公開369画像。新116原本は原添付・PC・HDDの348コピーでサイズ/SHA256一致を独立確認。写真427枚には以前受領したMP220補足1枚を含みます。",
+    "sourceMediaCounts": {
+      "photos": 427,
+      "videos": 216,
+      "coordinateScreens": 215,
+      "total": 858
+    }
   },
-  "policy": "登録済み地点の中の候補。距離は入口未確認の代表点からの直線距離です。市全体の最寄り、徒歩経路、徒歩時間、安全・利用可能性を確定しません。",
+  "policy": "受領した213地点の中の候補。距離は入口未確認の代表点からの直線距離です。全地点の資料取得は、現行運行・施設入口・徒歩経路・待機範囲・安全性の確認完了を意味しません。徒歩時間・安全・利用可能性を確定しません。",
   "sources": {
     "officialMpService": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
-    "survey": "自主調査・受領原素材照合台帳（2026-11-29受領・11-30照合、2026-12-01受領15地点・12-02照合）",
+    "survey": "自主調査・受領原素材照合台帳（11月29日以前、12月1日15地点、12月5日29地点受領。12月7日に追加29地点を照合）",
     "videoChannel": "https://www.youtube.com/@nakama-odekake-guide"
   },
   "currentPositionReview": {
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-07",
     "officialMpCount": 213,
-    "observedCoordinateCount": 184,
+    "observedCoordinateCount": 213,
     "additionalOfficialCoordinates": 0,
-    "missingCoordinateMpIds": [
-      "401",
-      "402",
-      "403",
-      "404",
-      "405",
-      "406",
-      "407",
-      "408",
-      "409",
-      "410",
-      "411",
-      "412",
-      "413",
-      "414",
-      "415",
-      "416",
-      "417",
-      "418",
-      "419",
-      "420",
-      "421",
-      "422",
-      "423",
-      "424",
-      "425",
-      "426",
-      "427",
-      "428",
-      "429"
-    ],
+    "missingCoordinateMpIds": [],
     "sourceUrls": [
       "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
       "https://www.city.nakama.lg.jp/uploaded/attachment/14210.pdf",
       "https://www.city.nakama.lg.jp/soshiki/19/21398.html"
     ],
-    "note": "213地点の公式番号・名称の既存台帳と受領184地点が一致。未収録29地点は401〜429。今回追加した15地点も受領位置画面由来で、公式確定座標・測量値へ置き換えたものではありません。",
-    "officialListCheckedAt": "2026-11-30"
+    "note": "既存公式番号・名称台帳213地点と受領213地点が一致。未収録番号は0件。追加29地点も提出位置画面由来であり、公式確定座標・測量値へ置き換えたものではありません。429は市提供地図との位置相違の現地報告を保持。市側の精密座標・差の距離・方角・理由は未確定で、確認済み移設・訂正とは扱いません。",
+    "officialListCheckedAt": "2026-11-30",
+    "positionDiscrepancyMpIds": [
+      "429"
+    ]
   }
 }

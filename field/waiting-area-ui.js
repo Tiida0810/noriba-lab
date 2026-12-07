@@ -12,7 +12,8 @@
       const path = new RegExp('^public-data/photos/' + row.id + '(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$', 'i');
       for (const photo of Array.isArray(row.photos) ? row.photos : []) if (photo && typeof photo.url === 'string' && path.test(photo.url)) photos.add(photo.url);
     }
-    return '登録済み ' + stops.length + '地点・公開写真 ' + photos.size + '枚。地点を選ぶと登録写真を表示します。全市の乗り場を網羅した一覧ではありません。';
+    const complete = Number.isInteger(publicData.totalPlanned) && publicData.totalPlanned > 0 && ids.size === publicData.totalPlanned;
+    return '登録済み ' + stops.length + '地点・公開写真 ' + photos.size + '枚。地点を選ぶと登録写真を表示します。' + (complete ? '調査対象の全' + publicData.totalPlanned + '地点を収録しています。現在の運行・施設入口・待つ場所の確認とは別です。' : '全市の乗り場を網羅した一覧ではありません。');
   }
 
   function updatePublicLink(link, status, stop) {
@@ -188,6 +189,8 @@
       $('wa-current').textContent = 'MP ' + record.stop.id + ' ' + record.stop.name;
       const location = record.stop.referenceLocation;
       $('wa-position').textContent = '地点の参考位置：' + location.lat.toFixed(6) + ', ' + location.lon.toFixed(6) + '。写真上の範囲は測量座標ではありません。';
+      $('wa-position-note').textContent = record.stop.positionNote || '';
+      $('wa-position-note').hidden = !record.stop.positionNote;
       $('wa-save-state').textContent = state.busy ? '処理中…' : state.dirty ? '変更あり・未保存' : state.storageWarning ? '端末の保存済み記録は未確認' : state.revision ? 'この端末に保存済み（更新 ' + state.revision + '）' : 'このMPの新しい記録・未保存';
       for (const key of FIELDS) if (document.activeElement !== $('wa-' + key)) $('wa-' + key).value = record[key];
       $('wa-evidence').hidden = record.confirmation !== 'recorded';

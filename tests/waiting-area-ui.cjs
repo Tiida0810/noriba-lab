@@ -119,12 +119,21 @@ test('clearing or invalidating a selected MP removes the previously prepared man
   UI.updatePublicLink(link,status,{id:'641&other=1'});assert.equal(link.hidden,true);assert.equal(link.href,undefined);
 });
 
-test('catalog summary counts all registered photos dynamically and keeps the incomplete-city scope visible',()=>{
-  const data={stops:stops.map(stop=>({id:stop.id,locationReviewRequired:stop.id==='205',photos:[{url:'public-data/photos/'+stop.id+'.jpg'},{url:'public-data/photos/'+stop.id+'-02.jpg'}]}))};
+test('catalog summary counts all 213 registered stops without claiming current operating or waiting positions are verified',()=>{
+  const data={totalPlanned:213,stops:stops.map(stop=>({id:stop.id,locationReviewRequired:stop.id==='205',photos:[{url:'public-data/photos/'+stop.id+'.jpg'},{url:'public-data/photos/'+stop.id+'-02.jpg'}]}))};
   data.stops.find(stop=>stop.id==='220').photos.push({url:'public-data/photos/220-03.jpg'});
-  assert.equal(stops.length,184);const summary=UI.catalogSummary(data,stops);assert.match(summary,/184地点・公開写真 369枚/);assert.match(summary,/全市.*網羅した一覧ではありません/);
+  assert.equal(stops.length,213);const summary=UI.catalogSummary(data,stops);assert.match(summary,/213地点・公開写真 427枚/);assert.doesNotMatch(summary,/全市.*網羅した一覧ではありません/);assert.match(summary,/現在|運行|待つ場所/);
   data.stops[0].photos.push({url:data.stops[0].photos[0].url},{url:'https://example.com/a.jpg'},{url:'public-data/photos/999.jpg'});
   assert.equal(UI.catalogSummary(data,stops),summary);
+});
+
+test('429の注意は保存・再読込で残り、428へ選び直すと混入しない',async()=>{
+  const {storage,editor}=session();const value=record('429');value.description='操作確認用の範囲';
+  await editor.importFrom(async()=>JSON.stringify(value));await editor.save();
+  const fresh=session({store:storage}).editor;await fresh.select('429');
+  assert.equal(fresh.snapshot().record.stop.positionNote,stops.find(stop=>stop.id==='429').positionNote);assert.equal(fresh.snapshot().record.stop.positionReviewRequired,true);
+  await fresh.select('428');assert.equal(fresh.snapshot().record.stop.positionNote,undefined);assert.equal(fresh.snapshot().record.stop.positionReviewRequired,undefined);assert.equal(fresh.snapshot().record.photo,null);
+  assert.equal(storage.rows.get('429').record.description,'操作確認用の範囲');
 });
 
 test('MP109 can use either selected photo without inheriting old geometry, evidence or another MP',async()=>{

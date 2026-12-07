@@ -11,11 +11,12 @@
   function timestamp(value){if(typeof value!=='string'||!value)throw Error('停留所一覧の書出し日時を確認してください。');return core().validateWorkspace({schemaVersion:2,records:[],updatedAt:value}).updatedAt;}
   function now(options){return timestamp(options&&options.now!==undefined?options.now:new Date().toISOString());}
   function normalizeEntry(raw){
-    object(raw,'停留所');keys(raw,ENTRY_FIELDS,'停留所');
+    object(raw,'停留所');keys(raw,ENTRY_FIELDS.concat('positionNote'),'停留所');
     for(const key of ['municipality','service','mpId','name'])if(typeof raw[key]!=='string')throw Error('自治体・サービス・番号・名前は文字で指定してください。番号001と1は区別します。');
     for(const key of ['lat','lon','elevationM'])if(raw[key]!==undefined&&raw[key]!==null&&(typeof raw[key]!=='number'||!Number.isFinite(raw[key])))throw Error('参考位置と標高は有限の数値か未入力で指定してください。');
     if(raw.address!==undefined&&raw.address!==null&&typeof raw.address!=='string')throw Error('住所は文字で指定してください。');
-    const normalized=core().normalizeRecord(raw),entry={};for(const key of ENTRY_FIELDS)entry[key]=normalized[key];return entry;
+    if(raw.positionNote!==undefined&&(typeof raw.positionNote!=='string'||raw.positionNote.length>2000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(raw.positionNote)))throw Error('位置に関する注意は2000文字以内の文字で指定してください。');
+    const normalized=core().normalizeRecord(raw),entry={};for(const key of ENTRY_FIELDS)entry[key]=normalized[key];if(raw.positionNote!==undefined)entry.positionNote=raw.positionNote;return entry;
   }
   function keyOf(raw){return core().keyOf(normalizeEntry(raw));}
   function empty(options={}){return {format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:[]};}
@@ -39,14 +40,14 @@
   }
   function localDay(at){const date=new Date(at),pad=n=>String(n).padStart(2,'0');return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());}
   function createCaptureFields(raw,options={}){
-    const entry=normalizeEntry(raw),at=now(options),record=core().normalizeRecord({...entry,observedAt:localDay(at),coordinateBasis:REFERENCE_NOTICE,confirmation:'unconfirmed',notes:'',photo:null,additionalPhotos:[],video:null}),fields={};
+    const entry=normalizeEntry(raw),at=now(options),record=core().normalizeRecord({...entry,observedAt:localDay(at),coordinateBasis:REFERENCE_NOTICE,confirmation:'unconfirmed',notes:entry.positionNote||'',photo:null,additionalPhotos:[],video:null}),fields={};
     for(const key of CAPTURE_FIELDS)fields[key]=record[key];return fields;
   }
   function fromPublicData(raw,options={}){
     object(raw,'公開案内の停留所一覧');
     if(raw.schemaVersion!==1||!Array.isArray(raw.stops)||!raw.stops.length||raw.stops.length>LIMITS.entries)throw Error('公開案内の停留所一覧を読み込めません。');
-    return validate({format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:raw.stops.map(stop=>{object(stop,'公開案内の停留所');if(!(typeof stop.id==='string'&&stop.id.trim()||typeof stop.id==='number'&&Number.isFinite(stop.id)))throw Error('公開案内のMP番号を確認してください。');return {municipality:'中間市',service:'のるーとなかま',mpId:String(stop.id),name:stop.name,lat:stop.excludeFromNearby===true?null:stop.lat,lon:stop.excludeFromNearby===true?null:stop.lon,elevationM:null,address:''};})});
+    return validate({format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:raw.stops.map(stop=>{object(stop,'公開案内の停留所');if(!(typeof stop.id==='string'&&stop.id.trim()||typeof stop.id==='number'&&Number.isFinite(stop.id)))throw Error('公開案内のMP番号を確認してください。');const entry={municipality:'中間市',service:'のるーとなかま',mpId:String(stop.id),name:stop.name,lat:stop.excludeFromNearby===true?null:stop.lat,lon:stop.excludeFromNearby===true?null:stop.lon,elevationM:null,address:''};if(stop.positionNote!==undefined)entry.positionNote=stop.positionNote;return entry;})});
   }
-  const api=Object.freeze({version:'1.1.0',FORMAT,LIMITS,REFERENCE_NOTICE,empty,validate,parse,stringify,fromRegistry,fromPublicData,keyOf,createCaptureFields});
+  const api=Object.freeze({version:'1.2.0',FORMAT,LIMITS,REFERENCE_NOTICE,empty,validate,parse,stringify,fromRegistry,fromPublicData,keyOf,createCaptureFields});
   global.FieldStopCatalog=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
