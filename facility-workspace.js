@@ -106,6 +106,7 @@
   function updateSummary() {
     const f = facility(), s = stop();
     ui.summaryLabel.textContent = f ? f.name : s ? 'MP ' + displayId(s) + ' ' + s.name : isLocal() && !data.facilities.length ? '乗り場から探す' : '施設から探す';
+    if(global.innerWidth<=900&&(f||s))ui.summaryLabel.textContent+=' ／ '+(f?'候補を見る':'写真を見る');
     ui.summary.classList.toggle('nf-has-selection', !!(f || s));
     ui.clear.hidden = !(f || s);
   }
@@ -116,6 +117,7 @@
     const selectedRow = ui.rowButtons.get(id); if (selectedRow) selectedRow.focus({preventScroll: true});
     if (isPoint(f)) focusLocation(f, measuredCandidates(f).map(item => item.stop).filter(Boolean));
     else setStatus('「' + f.name + '」は位置確認待ちです。施設の地図表示と距離計算は行いません。候補MPの写真は確認できます。');
+    if(global.innerWidth<=900&&isPoint(f)){ui.panel.open=false;ui.summary.focus({preventScroll:true});}
   }
   function selectStop(id, preserveFacility) {
     const s = data && data.stops.find(item => item.id === id); if (!s) return;
@@ -139,6 +141,7 @@
       photoDialog.replaceChildren();
       const close = button('閉じる',()=>{photoDialog.close();if(trigger)trigger.focus();},{class:'nf-button nf-dialog-close'});
       photoDialog.append(close,element('h2',{},'MP ' + displayId(s) + ' ' + s.name),note(data.regionLabel + ' ／ ' + (s.service || 'サービス未登録')));
+      if(global.NoribaWorkspace?.openWaitingForStop)photoDialog.append(button('この乗り場の待つ範囲を作る',()=>{photoDialog.close();return openWaiting(s);},{'data-nf-waiting':displayId(s)}));
       if(s.positionNote)photoDialog.append(note(s.positionNote,true));
       photoDialog.append(note('台帳に登録された写真です。撮影時点の状況であり、現在の乗降可否・安全性を示すものではありません。'));
       let count=0;
@@ -154,6 +157,9 @@
       if (!ready) throw Error('写真の公開データを読み込めませんでした。');
       global.LandmarkGuide.showStop(id, trigger);
     } catch (error) { setStatus(error.message || '写真を表示できませんでした。', true); }
+  }
+  function openWaiting(s){
+    return global.NoribaWorkspace.openWaitingForStop({mpId:displayId(s),municipality:s.municipality||data.regionLabel,service:s.service||''}).catch(error=>setStatus(error.message,true));
   }
   function stopCard(item, candidate) {
     const s = item.stop, card = element('article', {class: 'nf-stop-card', 'data-nf-card': item.id});
@@ -179,6 +185,7 @@
     if (rows(s.photos).length || !isLocal()) actions.append(photos);
     else card.append(note('対応する登録写真はありません。現地資料の登録・更新から追加できます。'));
     if (isPoint(s) && !s.excludeFromNearby) actions.append(button('地図で見る', () => selectStop(s.id, !!facility()), {'data-nf-locate-stop': s.id}));
+    if(global.NoribaWorkspace?.openWaitingForStop)actions.append(button('待つ範囲を作る',()=>openWaiting(s),{'data-nf-waiting':displayId(s)}));
     card.append(actions); return card;
   }
   function renderSelection() {
@@ -371,7 +378,7 @@
     ui = {host, panel, summary, summaryLabel, heading:headingLabel, modeFacilities, modeStops, searchLabel, search, count, list, clear, selection, status, retry};
     search.addEventListener('input', () => { query = search.value; renderList(); });
     global.addEventListener('resize', () => draw());
-    panel.addEventListener('toggle',()=>{if(panel.open&&requestedRegionKey!=='nakama')refreshLocalCatalog();});
+    panel.addEventListener('toggle',()=>{if(panel.open&&requestedRegionKey!=='nakama')refreshLocalCatalog();if(panel.open&&global.innerWidth<=900&&(facility()||stop()))global.requestAnimationFrame(()=>{body.scrollTop=Math.max(0,selection.offsetTop-body.offsetTop);});});
     global.document.addEventListener('noriba-pilot-region-changed', () => { lastDraw = null; if (overlay) overlay.hidden = true;if(photoDialog&&photoDialog.open)photoDialog.close();if(requestedRegionKey!=='nakama'){requestedRegionKey=api.getRegionSummary().key;data=null;localRevision='';selectedFacilityId='';selectedStopId='';if(active)reload();} });
     return reload();
   }

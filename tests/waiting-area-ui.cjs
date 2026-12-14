@@ -252,3 +252,19 @@ test('catalog refresh defers while a waiting area is unsaved and preserves the s
   await h.get('wa-save').fire('click');const refreshed=await h.api.refreshCatalog({preserveDraft:true});
   assert.equal(refreshed.ok,true);assert.equal(h.get('wa-stop').value,'625');assert.equal(h.get('wa-landmark').value,'消さない未保存メモ');assert.deepEqual(h.polygon(),shape);
 });
+
+test('parent handoff keeps the same stop draft and rejects another municipality or service',async()=>{
+  const h=await presentationHarness();h.get('wa-landmark').value='スマホで編集中';await h.get('wa-landmark').fire('input');
+  const same=await h.api.selectStop({municipality:'中間市',mpId:'625'});
+  assert.equal(same.ok,true);assert.equal(same.preserved,true);assert.equal(h.get('wa-landmark').value,'スマホで編集中');
+  assert.equal((await h.api.selectStop({municipality:'別自治体',mpId:'109'})).ok,false);
+  assert.equal((await h.api.selectStop({municipality:'中間市',service:'別サービス',mpId:'109'})).ok,false);
+  assert.equal(h.get('wa-stop').value,'625');assert.equal(h.get('wa-landmark').value,'スマホで編集中');
+});
+
+test('parent handoff respects cancellation of a different stop while the photo record is unsaved',async()=>{
+  const h=await presentationHarness();h.get('wa-landmark').value='消さない';await h.get('wa-landmark').fire('input');h.setConfirm(false);
+  const cancelled=await h.api.selectStop({municipality:'中間市',mpId:'109'});
+  assert.equal(cancelled.ok,false);assert.equal(h.get('wa-stop').value,'625');assert.equal(h.get('wa-landmark').value,'消さない');
+  h.setConfirm(true);assert.equal((await h.api.selectStop({municipality:'中間市',mpId:'109'})).ok,true);assert.equal(h.get('wa-stop').value,'109');
+});

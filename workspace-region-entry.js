@@ -66,14 +66,14 @@
   function init(options){
     if(panel)return;api=options.api;shell=options.shell;
     panel=make('section',{id:'nw-region-entry','aria-labelledby':'nr-title'});
-    panel.append(button('← 入口に戻る',()=>shell.showEntrance(),{class:'nr-back'}),make('p',{class:'nr-kicker'},'04 / 新しい地域を追加・再開する'),make('h1',{id:'nr-title',tabindex:'-1'},'この地域で、何をしますか？'),make('p',{class:'nr-intro'},'使い方を選んでから、地域の資料を取り込みます。中間市の作業は別に保持します。'));
+    panel.append(button('← 入口に戻る',()=>shell.showEntrance(),{class:'nr-back'}),make('p',{class:'nr-kicker'},'04 / 新しい地域を追加する'),make('h1',{id:'nr-title',tabindex:'-1'},'この地域で、何をしますか？'),make('p',{class:'nr-intro'},'使い方を選んでから、地域の資料を取り込みます。中間市の作業は別に保持します。'));
     const fieldset=make('fieldset',{class:'nr-purposes'});fieldset.append(make('legend',{},'取込後の使い方'));
     for(const[id,title,description]of [['regional','②で交通を調べる','停留所・運行資料・人口を見て、地域の状況を確認する。'],['local','乗り場の配置・案内をつくる','③と同じ作業構成で、配置検討・現地資料・案内作成を進める。']]){
       const label=make('label',{class:'nr-purpose'}),input=make('input',{type:'radio',name:'nr-purpose',value:id});input.checked=id==='regional';
       const copy=make('span');copy.append(make('strong',{},title),make('small',{},description));label.append(input,copy);fieldset.append(label);
     }
     panel.append(fieldset);
-    const actions=make('div',{class:'nr-actions'});actions.append(button('新しいデータを取り込む →',()=>start('new'),{id:'nr-new',class:'nw-primary'}),button('保存した地域ZIPから再開',()=>start('zip'),{id:'nr-open-zip'}));panel.append(actions);
+    const actions=make('div',{class:'nr-actions'});actions.append(button('新しいデータを取り込む →',()=>start('new'),{id:'nr-new',class:'nw-primary'}),button('保存した地域の作業を開く（ZIP）',()=>start('zip'),{id:'nr-open-zip'}));panel.append(actions);
     panel.append(make('p',{class:'nr-help'},'新規取込：人口CSV・道路JSON/GeoJSONが必要です。停留所座標・施設・標高・利用記録は追加できます。写真は現地台帳から別途登録します。'));
     const resume=make('section',{class:'nr-resume'});resume.append(make('h2',{},'この画面に追加済みの地域から再開'));
     regionSelect=make('select',{id:'nr-regions','aria-label':'追加済みの地域'});resume.append(regionSelect,button('選んだ使い方で開く →',()=>start('resume'),{id:'nr-resume'}),make('p',{id:'nr-empty'},'追加済みの地域はありません。保存した地域がある場合は、上のZIP再開を使ってください。'),make('p',{class:'nr-help'},'ブラウザーを閉じた後や別端末では、保存した地域ZIPから再開します。写真・待つ範囲には、それぞれの保存機能を使ってください。'));

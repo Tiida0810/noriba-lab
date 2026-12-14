@@ -196,6 +196,9 @@
     if (!data) return;
     const stop = data.stops.find(s => s.id === id); if (!stop) return;
     selectedStop = id; ui.detailTitle.textContent = '実MP ' + stop.id + '　' + stop.name; ui.detail.replaceChildren();
+    if(global.NoribaWorkspace?.ready&&global.NoribaWorkspace.getState().profile==='nakama'){
+      const waiting=button('この乗り場の待つ範囲を作る',()=>{closeDialog();global.NoribaWorkspace.openWaitingForStop({mpId:stop.id,municipality:'中間市'}).catch(error=>status(error.message,true));});waiting.setAttribute('data-nf-waiting',stop.id);ui.detail.append(waiting);
+    }
     media(stop, ui.detail);
     if (point(stop) && !stop.excludeFromNearby) ui.detail.append(button('参考位置を配置検討の地図で見る', () => { closeDialog(); focusMap(stop); }));
     ui.returnFocus = trigger || global.document.activeElement; ui.dialog.hidden = false;

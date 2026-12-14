@@ -9,7 +9,7 @@ const api = require(path.join(repo, 'mobile-entry.js'));
 const base = 'https://tiida0810.github.io/noriba-lab/';
 
 function harness(options = {}) {
-  const nodes = [], storage = options.storage || new Map(), events = {}, calls = [];
+  const nodes = [], storage = options.storage || new Map(), events = {}, calls = [], timers = [];
   let document;
   class Element {
     constructor(tag) { this.tagName=tag; this.attrs={}; this.children=[]; this.events={}; this.open=false; this.isConnected=true; nodes.push(this); }
@@ -26,11 +26,46 @@ function harness(options = {}) {
   heading.id='lg-heading'; workspaceHeading.id='workspace-screen-title';
   document={body,activeElement:body,createElement:tag=>new Element(tag),querySelector:selector=>selector==='.masthead .header-note'?host:selector==='dialog[open]'?nodes.find(n=>n.tagName==='dialog'&&n.open)||null:null,getElementById:id=>nodes.find(n=>n.id===id)||null};
   const planner={workspace:{navigate(screen,opts){calls.push({screen,opts}); return options.blocked?{ok:false,reason:'未反映の入力があります'}:{ok:true};}},loadWork(){throw Error('Never replace user work');},setRegion(){throw Error('Never replace region');}};
-  const window={document,innerWidth:options.width??390,location:{href:options.href||base},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if(options.storageThrows)throw Error('Storage unavailable');storage.set(k,v);}},addEventListener:(k,fn)=>{events[k]=fn;}};
+  const window={document,innerWidth:options.width??390,location:{href:options.href||base},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if(options.storageThrows)throw Error('Storage unavailable');storage.set(k,v);}},addEventListener:(k,fn)=>{events[k]=fn;},setTimeout:fn=>{timers.push(fn);return timers.length;},NoribaWorkspace:options.shell};
   vm.runInNewContext(source,{window,URL,Number,Object,Array,module:{exports:{}},console});
   const instance=window.MobileEntry.init(planner);
-  return {window,document,nodes,storage,calls,instance,events,dialog:nodes.find(n=>n.id==='mobile-entry'),button:action=>nodes.find(n=>n.attrs['data-mobile-action']===action)};
+  return {window,document,nodes,storage,calls,instance,events,timers,tick:()=>timers.shift()?.(),dialog:nodes.find(n=>n.id==='mobile-entry'),button:action=>nodes.find(n=>n.attrs['data-mobile-action']===action)};
 }
+
+test('the shared entrance owns only ordinary and explicit workspace URLs',()=>{
+  for(const suffix of ['', '?entry=mobile', '?workspace=nakama', '?workspace=learning', '?workspace=local'])assert.equal(api.workspaceRequested(base+suffix),true,suffix);
+  for(const suffix of ['?publicStop=607','?region=nakama','?view=map','#field','?entry=other','?entry=mobile&workspace=nakama','?workspace=nakama#map','?workspace=nakama&workspace=learning','?entry=mobile&entry=mobile'])assert.equal(api.workspaceRequested(base+suffix),false,suffix);
+  assert.equal(api.workspaceRequested('not a url'),false);
+});
+
+test('mobile ordinary and explicit entries do not flash the legacy dialog while the shared shell starts',()=>{
+  for(const suffix of ['', '?entry=mobile', '?workspace=nakama']){
+    const shell={init(){},ready:false,showEntrance(){return {ok:true};}},h=harness({href:base+suffix,shell});
+    assert.equal(h.dialog.open,false,suffix);assert.equal(h.timers.length,1);
+    shell.ready=true;h.tick();assert.equal(h.dialog.open,false);assert.equal(h.timers.length,0);assert.equal(h.calls.length,0);assert.equal(h.storage.size,0);
+  }
+});
+
+test('a missing or stalled shared module leaves a usable legacy entrance without replacing work',()=>{
+  const missing=harness({href:base+'?workspace=nakama'});assert.equal(missing.dialog.open,true);assert.equal(missing.calls.length,0);
+  const stalled=harness({shell:{init(){},ready:false}});
+  for(let i=0;i<19;i++)stalled.tick();assert.equal(stalled.dialog.open,false);
+  stalled.tick();assert.equal(stalled.dialog.open,true);assert.equal(stalled.timers.length,0);assert.equal(stalled.calls.length,0);assert.equal(stalled.storage.size,0);
+});
+
+test('manual opening follows the ready shared shell and a closed fallback is not opened later',()=>{
+  let opened=0;const h=harness({shell:{init(){},ready:true,showEntrance(){opened++;return {ok:true};}}});
+  assert.equal(h.instance.open(),true);assert.equal(opened,1);assert.equal(h.dialog.open,false);h.tick();assert.equal(opened,1);
+  const cancelled=harness({shell:{init(){},ready:false}});cancelled.instance.close();cancelled.tick();assert.equal(cancelled.dialog.open,false);assert.equal(cancelled.timers.length,0);
+});
+
+test('the shared module does not intercept old map and stop links or open a mobile fallback on desktop',()=>{
+  for(const href of [base+'?publicStop=607',base+'?view=map',base+'#field']){
+    const h=harness({href,shell:{init(){},ready:false}});assert.equal(h.dialog.open,false);assert.equal(h.timers.length,0);
+    assert.equal(h.calls.length,href.includes('view=map')?1:0);
+  }
+  const h=harness({width:1440,shell:{init(){},ready:false}});assert.equal(h.dialog.open,false);assert.equal(h.timers.length,0);
+});
 
 test('mobile first entry opens; desktop and dismissed sessions keep the current screen',()=>{
   assert.equal(api.shouldOpen({width:390,href:base,seen:false}),true);

@@ -1,0 +1,12 @@
+/* The parent workspace already provides the task title and back navigation. */
+body[data-nw-embedded="true"]>.wa-head,
+body[data-nw-embedded="true"]>.app-head { display:none; }
+body[data-nw-embedded="true"] { background:#f5f7f9; }
+@media(max-width:900px){
+  body[data-nw-embedded="true"] main {padding:10px 12px max(16px,env(safe-area-inset-bottom));}
+  body[data-nw-embedded="true"] .wa-card {padding:14px 12px;margin:12px 0;}
+  body[data-nw-embedded="true"] input,
+  body[data-nw-embedded="true"] select,
+  body[data-nw-embedded="true"] textarea {font-size:16px;max-width:100%;}
+  body[data-nw-embedded="true"] .privacy {margin:8px 12px;font-size:12px;}
+}

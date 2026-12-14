@@ -118,7 +118,7 @@
     return Object.freeze({ snapshot: () => copy(state), select, mutate, replacePhoto, save, importFrom, exportRecord, list: () => lock(() => store.list(), 'list') });
   }
 
-  let booted = false, refreshActiveCatalog = async () => ({ok:false,reason:'not-ready'});
+  let booted = false, refreshActiveCatalog = async () => ({ok:false,reason:'not-ready'}), selectRequestedStop = async () => ({ok:false,reason:'not-ready'});
   async function init() {
     if (booted || !global.document) return;
     booted = true;
@@ -269,7 +269,18 @@
       if (!id) { renderCatalog(); return; }
       const changed = await session.select(id); renderCatalog(); $('wa-saved').value = '';
       if (changed) { const state = session.snapshot(); say(state.storageWarning || (state.revision ? stopLabel(state.record.stop) + ' の保存済み記録を開きました。' : stopLabel(state.record.stop) + ' を選びました。登録済み写真か新しい写真を選んでください。'), !!state.storageWarning); $('wa-current').scrollIntoView({ block: 'start', behavior: 'auto' }); $('wa-current').focus({ preventScroll: true }); await refreshPhotos(); }
+      return changed;
     }
+    selectRequestedStop = async target => {
+      if(!ready||!session)return {ok:false,reason:'not-ready'};
+      if(!target||!target.mpId||!target.municipality)return {ok:false,reason:'地域と地点番号を確認してください。'};
+      const matches=stops.filter(s=>String(s.id)===String(target.mpId)&&s.municipality===target.municipality&&(!target.service||s.service===target.service));
+      if(matches.length!==1)return {ok:false,reason:'この地域の地点を一意に確認できません。サービス名と地点番号を選び直してください。'};
+      const key=keyOf(matches[0]),state=session.snapshot();
+      if(state.busy||photoLoading)return {ok:false,reason:'not-ready'};
+      if(state.record&&keyOf(state.record.stop)===key){$('wa-current').scrollIntoView({block:'start'});return {ok:true,preserved:true};}
+      try{return await choose(key)?{ok:true}:{ok:false,reason:'編集中の記録を保ちました。'};}catch(error){return {ok:false,reason:error.message};}
+    };
     function addPoint(point) {
       const state = session.snapshot(), record = state.record;
       if (state.busy || !record || !record.photo || record.polygon.closed) return;
@@ -355,7 +366,7 @@
     $('wa-retry').addEventListener('click', () => run(loadCatalog));
     await loadCatalog();
   }
-  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, catalogSummary, init, refreshCatalog: options => refreshActiveCatalog(options) });
+  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, catalogSummary, init, refreshCatalog: options => refreshActiveCatalog(options), selectStop:target=>selectRequestedStop(target) });
   global.WaitingAreaUI = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (global.document) { if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', init, { once: true }); else init(); }

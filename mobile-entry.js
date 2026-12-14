@@ -5,6 +5,15 @@
   const CAPTURE_LINKS = Object.freeze({ waiting: 'field/waiting.html?from=mobile-entry', memo: 'field/index.html?from=mobile-entry' });
   let instance = null;
 
+  function workspaceRequested(href) {
+    let url;
+    try { url = new URL(href); } catch (_) { return false; }
+    if (url.hash) return false;
+    const entries = Array.from(url.searchParams.entries());
+    return entries.length === 0 || entries.length === 1 &&
+      (entries[0][0] === 'workspace' || entries[0][0] === 'entry' && entries[0][1] === 'mobile');
+  }
+
   function shouldOpen({ width, href, seen }) {
     if (!Number.isFinite(width) || width > 900 || width <= 0) return false;
     let url;
@@ -54,11 +63,12 @@
     const cards = el('div', { class: 'me-cards' });
     const message = el('p', { id: 'me-status', class: 'me-status', role: 'status', 'aria-live': 'polite' });
     const back = el('button', { type: 'button', class: 'me-back' }, '閉じて現在の画面へ');
-    let returnFocus = null, seen = false;
+    let returnFocus = null, seen = false, autoPending = false;
     try { seen = global.sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (_) {}
 
     function remember() { seen = true; try { global.sessionStorage.setItem(STORAGE_KEY, '1'); } catch (_) {} }
     function close({ rememberChoice = true, restoreFocus = true } = {}) {
+      autoPending = false;
       if (rememberChoice) remember();
       if (dialog.open) dialog.close();
       if (restoreFocus) {
@@ -67,6 +77,10 @@
       }
     }
     function open() {
+      autoPending = false;
+      if (workspaceRequested(global.location.href) && global.NoribaWorkspace?.ready && typeof global.NoribaWorkspace.showEntrance === 'function') {
+        return global.NoribaWorkspace.showEntrance()?.ok === true;
+      }
       if (global.innerWidth > 900 || dialog.open || typeof dialog.showModal !== 'function') return false;
       // Do not cover another confirmation or an open photo dialog.
       if (document.querySelector('dialog[open]')) return false;
@@ -122,10 +136,27 @@
       if (target && result.ok) target.focus({ preventScroll: true });
       else if (target) target.textContent = result.reason;
     }
-    if (shouldOpen({ width: global.innerWidth, href: global.location.href, seen })) open();
+    const workspaceLink = workspaceRequested(global.location.href);
+    const explicitWorkspace = workspaceLink && new URL(global.location.href).searchParams.has('workspace');
+    const autoRequested = shouldOpen({ width: global.innerWidth, href: global.location.href, seen }) || explicitWorkspace && global.innerWidth > 0 && global.innerWidth <= 900;
+    if (autoRequested) {
+      if (workspaceLink && typeof global.NoribaWorkspace?.init === 'function' && typeof global.setTimeout === 'function') {
+        // The shared workspace owns the normal entrance on every screen size.
+        // Keep the legacy page usable if that optional module cannot initialize.
+        autoPending = true;
+        let attempts = 0;
+        const waitForWorkspace = () => {
+          if (!autoPending) return;
+          if (global.NoribaWorkspace?.ready) { autoPending = false; return; }
+          if (++attempts >= 20) { open(); return; }
+          global.setTimeout(waitForWorkspace, 250);
+        };
+        global.setTimeout(waitForWorkspace, 250);
+      } else open();
+    }
     return instance;
   }
-  const api = Object.freeze({ init, shouldOpen, mapRequested, navigate, captureLinks: CAPTURE_LINKS, returnQuery: RETURN_QUERY });
+  const api = Object.freeze({ init, shouldOpen, workspaceRequested, mapRequested, navigate, captureLinks: CAPTURE_LINKS, returnQuery: RETURN_QUERY });
   global.MobileEntry = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
