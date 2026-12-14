@@ -6,7 +6,16 @@
   function text(value,label,max=1000){if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))throw Error(label+'の形式を確認してください。');return value;}
   function day(value,label){text(value,label,10);if(value!==''&&(!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value+'T00:00:00Z'))||new Date(value+'T00:00:00Z').toISOString().slice(0,10)!==value))throw Error(label+'を確認してください。');return value;}
   function position(raw){object(raw,'参考位置');if(!Number.isFinite(raw.lat)||!Number.isFinite(raw.lon)||Math.abs(raw.lat)>90||Math.abs(raw.lon)>180)throw Error('参考位置を確認してください。');return {lat:raw.lat,lon:raw.lon,asOf:text(raw.asOf||'','位置資料の日付',80),basis:text(raw.basis||'','位置の根拠')};}
-  function normalizeStop(raw){object(raw,'乗り場');const id=text(raw.id,'MP番号',80);if(!ID.test(id))throw Error('MP番号を確認してください。');if(raw.municipality!=='中間市'||!['のるーとなかま','のるーと中間'].includes(raw.service))throw Error('中間市の登録済みMPを選んでください。');const name=text(raw.name,'乗り場名',240);if(!name.trim())throw Error('乗り場名を確認してください。');const stop={municipality:'中間市',service:'のるーとなかま',id,name,referenceLocation:position(raw.referenceLocation)};
+  function isNakama(raw){return raw?.municipality==='中間市'&&['のるーとなかま','のるーと中間'].includes(raw.service);}
+  function keyOfStop(raw){if(isNakama(raw))return raw.id;return 'regional:'+JSON.stringify([raw.municipality,raw.service,raw.id]);}
+  function normalizeStop(raw){object(raw,'乗り場');const regional=raw.regionKey!==undefined,id=text(raw.id,'MP番号',regional?160:80);if(!id.trim()||id!==id.trim()||/[\u0000-\u001f\u007f]/.test(id)||!regional&&!ID.test(id))throw Error('MP番号を確認してください。');if(!regional&&!isNakama(raw))throw Error('中間市の登録済みMPを選んでください。');const name=text(raw.name,'乗り場名',240);if(!name.trim())throw Error('乗り場名を確認してください。');const stop={municipality:regional?text(raw.municipality,'自治体名',120):'中間市',service:regional?text(raw.service,'サービス名',120):'のるーとなかま',id,name,referenceLocation:position(raw.referenceLocation)};
+    if(regional){stop.regionKey=text(raw.regionKey,'地域キー',120);if(!stop.regionKey.trim()||!stop.municipality.trim()||!stop.service.trim())throw Error('地域・自治体・サービスを確認してください。');}
+    if(isNakama(stop))stop.service='のるーとなかま';
+    if(raw.planLink!==undefined){
+      if(!regional||!global.MPFieldRegistry)throw Error('地域の対応付けを確認できません。');
+      const linked=global.MPFieldRegistry.normalizeRecord({municipality:stop.municipality,service:stop.service,mpId:stop.id,name:stop.name,planLink:raw.planLink}).planLink;
+      if(!linked||linked.municipalityKey!==stop.regionKey||linked.prototype)throw Error('地域の対応付けが一致しません。');stop.planLink=linked;
+    }
     if(raw.positionNote!==undefined)stop.positionNote=text(raw.positionNote,'位置に関する注意',2000);
     if(raw.positionReviewRequired!==undefined){if(typeof raw.positionReviewRequired!=='boolean')throw Error('位置の確認状況を確認してください。');stop.positionReviewRequired=raw.positionReviewRequired;}
     return stop;
@@ -22,13 +31,13 @@
     for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){if(j===i+1||i===0&&j===points.length-1)continue;if(intersects(points[i],points[(i+1)%points.length],points[j],points[(j+1)%points.length]))return false;}return true;
   }
   const PHOTO_METADATA=['name','mime','capturePosition','processingNote'];
-  function photo(raw){
+  function photo(raw,stop){
     object(raw,'写真');const match=typeof raw.dataUrl==='string'&&raw.dataUrl.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
     if(!match||raw.dataUrl.length>MAX_BYTES||match[2].length%4||!Number.isInteger(raw.width)||!Number.isInteger(raw.height)||raw.width<1||raw.height<1||raw.width>4096||raw.height>4096)throw Error('写真の形式・サイズを確認してください。');
     let bytes;try{bytes=global.atob(match[2]);}catch(_){throw Error('写真のデータを読み込めません。');}
     if(!(match[1]==='jpeg'?bytes.startsWith('\xff\xd8\xff'):match[1]==='png'?bytes.startsWith('\x89PNG\r\n\x1a\n'):bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP'))throw Error('写真の形式が一致しません。');
     const out={dataUrl:raw.dataUrl,width:raw.width,height:raw.height};
-    if(raw.sourceService!==undefined){if(!['のるーとなかま','のるーと中間'].includes(raw.sourceService))throw Error('元の写真のサービス名を確認してください。');out.sourceService=raw.sourceService;}
+    if(raw.sourceService!==undefined){if(!(stop?.regionKey&&!isNakama(stop)?raw.sourceService===stop.service:['のるーとなかま','のるーと中間'].includes(raw.sourceService)))throw Error('元の写真のサービス名を確認してください。');out.sourceService=raw.sourceService;}
     if(PHOTO_METADATA.some(key=>raw[key]!==undefined)){
       const C=global.MPFieldRegistry;if(!C)throw Error('写真台帳の検証部品を読み込めません。');
       const media={url:raw.dataUrl};for(const key of PHOTO_METADATA)if(raw[key]!==undefined)media[key]=raw[key];
@@ -40,8 +49,9 @@
   }
   function validate(raw,stops){
     object(raw,'待つ範囲の記録');if(raw.schemaVersion!==1||raw.kind!=='noriba-waiting-photo')throw Error('待つ範囲の記録JSONを選んでください。');let stop=normalizeStop(raw.stop);
-    if(stops){const found=stops.find(item=>item.id===stop.id);if(!found)throw Error('このMPは登録済み地点の一覧にありません。');stop=normalizeStop(found);}
-    const out=blank(stop);out.photo=photo(raw.photo);const p=object(raw.polygon,'待つ範囲');if(p.space!=='normalized-photo'||p.closed!==true||!validPolygon(p.points))throw Error('写真上に3〜12点の交差しない範囲を描き、範囲を閉じてください。');out.polygon={space:'normalized-photo',closed:true,points:p.points.map(q=>({x:q.x,y:q.y}))};
+    if(stops){const found=stops.find(item=>keyOfStop(item)===keyOfStop(stop));if(!found)throw Error('このMPは登録済み地点の一覧にありません。');// The previous UI supplies its public catalog here. Keep newer linkage when reopening the same Nakama identity.
+      stop=normalizeStop({...found,...(stop.regionKey!==undefined?{regionKey:stop.regionKey}:{}),...(stop.planLink!==undefined?{planLink:stop.planLink}:{})});}
+    const out=blank(stop);out.photo=photo(raw.photo,stop);const p=object(raw.polygon,'待つ範囲');if(p.space!=='normalized-photo'||p.closed!==true||!validPolygon(p.points))throw Error('写真上に3〜12点の交差しない範囲を描き、範囲を閉じてください。');out.polygon={space:'normalized-photo',closed:true,points:p.points.map(q=>({x:q.x,y:q.y}))};
     for(const key of ['landmark','description','confirmedBy','confirmationSource'])out[key]=text(raw[key],key,['landmark','confirmedBy'].includes(key)?160:600);
     out.photoDate=day(raw.photoDate,'撮影日');out.confirmedAt=day(raw.confirmedAt,'確認日');
     if(!['unconfirmed','recorded'].includes(raw.confirmation))throw Error('確認状況を選んでください。');out.confirmation=raw.confirmation;
@@ -55,8 +65,8 @@
     const media={url:record.photo.dataUrl,mime:record.photo.dataUrl.slice(5,record.photo.dataUrl.indexOf(';')),name:'MP'+record.stop.id+'-waiting.jpg',waitingArea:area};
     for(const key of PHOTO_METADATA)if(record.photo[key]!==undefined)media[key]=copy(record.photo[key]);
     const notes=[record.stop.positionNote,record.description].filter(Boolean).join('\n');
-    let bundle=M.saveDraft(M.empty(),{municipality:record.stop.municipality,service:record.photo.sourceService||record.stop.service,mpId:record.stop.id,name:record.stop.name,lat:loc.lat,lon:loc.lon,coordinateBasis:loc.basis,confirmation:'unconfirmed',notes,observedAt:'',photo:media,additionalPhotos:[],video:null});
+    let bundle=M.saveDraft(M.empty(),{municipality:record.stop.municipality,service:record.photo.sourceService||record.stop.service,mpId:record.stop.id,name:record.stop.name,lat:loc.lat,lon:loc.lon,coordinateBasis:loc.basis,confirmation:'unconfirmed',notes,observedAt:'',photo:media,additionalPhotos:[],video:null,...(record.stop.planLink?{planLink:copy(record.stop.planLink)}:{})});
     bundle=M.register(bundle,bundle.entries[0].id,{reviewed:true});return bundle;
   }
-  const api=Object.freeze({version:'1.0.0',MAX_BYTES,catalog,normalizeStop,normalizePhoto:photo,blank,validate,parse,validPolygon,resetConfirmation,toCapture});global.WaitingAreaModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
+  const api=Object.freeze({version:'1.0.0',MAX_BYTES,catalog,normalizeStop,keyOfStop,isNakama,normalizePhoto:photo,blank,validate,parse,validPolygon,resetConfirmation,toCapture});global.WaitingAreaModel=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

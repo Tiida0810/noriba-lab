@@ -9437,7 +9437,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
 
 (function(global){
   'use strict';
-  const FORMAT='noriba-field-capture',FIELDS=['municipality','service','mpId','name','lat','lon','elevationM','address','observedAt','coordinateBasis','confirmation','notes','photo','additionalPhotos','video'];
+  const FORMAT='noriba-field-capture',FIELDS=['municipality','service','mpId','name','lat','lon','elevationM','address','observedAt','coordinateBasis','confirmation','notes','photo','additionalPhotos','video','planLink'];
   const LIMITS=Object.freeze({entries:500,photosPerEntry:6,bundleBytes:64*1024*1024});
   const copy=x=>JSON.parse(JSON.stringify(x));
   function core(){if(!global.MPFieldRegistry)throw Error('写真台帳の検証部品を読み込めません。');return global.MPFieldRegistry;}
@@ -9453,7 +9453,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     for(const k of ['municipality','service','mpId','name']){blank[k]=raw[k]==null||typeof raw[k]==='string'&&!raw[k].trim();if(blank[k])input[k]='下書き';}
     if(raw.confirmation!==undefined&&!['unconfirmed','field'].includes(raw.confirmation))throw Error('確認状況は未確認・現地で確認から選んでください。');
     const normalized=core().normalizeRecord(input),out={};
-    for(const k of FIELDS)out[k]=normalized[k];
+    for(const k of FIELDS)if(k!=='planLink'||raw.planLink!==undefined)out[k]=normalized[k];
     for(const k of Object.keys(blank))if(blank[k])out[k]='';
     if(complete&&Object.values(blank).some(Boolean))throw Error('本登録には自治体・サービス・MP番号・乗り場名を入力してください。');
     if(photos(out).length>LIMITS.photosPerEntry)throw Error('現地メモの写真は1件6枚までです。');

@@ -101,3 +101,16 @@ test('一覧なしの別端末で429保存記録を開き、一覧を後読込�
   assert.equal(result.mpId,'428');assert.equal(result.notes,'一般の手入力メモは削除しない');assert.equal(result.photo.url,pixel);assert.equal(result.locationReviewRequired,undefined);
   assert.equal(saved.entries[0].fields.notes,fields.notes);
 });
+
+test('compatible rollback edits newer linked memos without losing photos or linkage and clears linkage after identity changes',async()=>{
+  const planLink={municipalityKey:'local_a',datasetSignature:'dataset-a',scenarioId:'A',scenarioLabel:'地域案',sourceMPId:'513',prototype:false,syncedAt:'2026-12-14T00:00:00.000Z'};
+  let saved=M.saveDraft(M.empty(),{municipality:'甲市',service:'路線A',mpId:'513',name:'地域の記録',notes:'保持するメモ',photo:{url:pixel,name:'写真.png'},planLink});
+  saved=M.saveDraft(saved,{municipality:'中間市',service:'のるーとなかま',mpId:'641',name:'従来記録',notes:'他の記録は保持'});
+  const edit=async h=>{await h.get('nav-drafts').fire('click');await h.get('draft-list').children.find(node=>node.children.some(child=>String(child.textContent||'').includes('地域の記録'))).children.find(node=>node.textContent==='編集する').fire('click');};
+  const h=await harness(null,null,saved);await edit(h);h.get('notes').value='編集後のメモ';await h.get('save-draft').fire('click');
+  assert.deepEqual(h.notes().entries[0].fields.planLink,planLink);assert.equal(h.notes().entries[0].fields.photo.url,pixel);assert.deepEqual(h.notes().entries[1],saved.entries[1]);
+  for(const [field,value]of [['municipality','乙市'],['service','路線B'],['mp-id','514'],['mp-id','']]){
+    const changed=await harness(null,null,saved);await edit(changed);changed.get(field).value=value;await changed.get('save-draft').fire('click');
+    assert.equal(changed.notes().entries[0].fields.planLink,undefined);assert.equal(changed.notes().entries[0].fields.photo.url,pixel);assert.deepEqual(changed.notes().entries[1],saved.entries[1]);
+  }
+});
