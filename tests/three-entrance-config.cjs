@@ -10,12 +10,14 @@ const html = fs.readFileSync(path.join(app,'index.html'),'utf8');
 const routeLiteral=html.match(/const ROUTES=(\{learn:\[[^\n]+?\});/);
 assert(routeLiteral,'existing workspace route declaration');
 const routes=vm.runInNewContext('('+routeLiteral[1]+')');
-const expected={learning:{prefix:'L',count:6,audience:'learn'},regional:{prefix:'T',count:8,audience:'municipal'},nakama:{prefix:'N',count:8,audience:'municipal'}};
+const expected={learning:{prefix:'L',count:6,audience:'learn'},regional:{prefix:'T',count:8,audience:'municipal'},nakama:{prefix:'N',count:8,audience:'municipal'},local:{prefix:'D',count:8,audience:'municipal'}};
 
-test('three entrances expose exactly the agreed 6 / 8 / 8 category sequence',()=>{
+test('existing profiles retain their categories and imported-region work has a separate eight-category profile',()=>{
   assert.deepEqual(config.profiles.map(profile=>profile.id),Object.keys(expected));
   for(const profile of config.profiles){const spec=expected[profile.id];assert.equal(profile.audience,spec.audience);assert.deepEqual(profile.categories.map(category=>category.id),Array.from({length:spec.count},(_,index)=>spec.prefix+(index+1)));}
-  assert.equal(config.profiles.reduce((n,profile)=>n+profile.categories.length,0),22);
+  assert.deepEqual(config.entranceProfiles.map(p=>p.id),['learning','regional','nakama']);
+  assert.equal(config.getProfile('local').entrance,false);
+  assert.equal(config.profiles.reduce((n,profile)=>n+profile.categories.length,0),30);
 });
 
 test('every task has a unique stable identity and belongs to its own category',()=>{

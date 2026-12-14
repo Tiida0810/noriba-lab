@@ -11,7 +11,7 @@
     'N6-numbered':{title:'番号付き案内図を作る',description:'案内図と停留所番号を対応させ、写真を開ける地図を確認します。',groups:['schematic','map','filters','media','html']},
     'N8-ledger':{title:'現地台帳を保存・取り込む',description:'写真・動画・メモを含む現地資料を保存、またはプレビューして取り込みます。',groups:['files','capture','extensionExport']}
   });
-  let current=null,panel=null,chrome=null,allToggle=null,waiting=null,observer=null,queued=false,showAll=false,extraExport=false;
+  let current=null,panel=null,chrome=null,allToggle=null,waiting=null,observer=null,queued=false,showAll=false,extraExport=false,lastScope='';
   const marked=new Set();
   const doc=global.document;
   const one=selector=>panel&&panel.querySelector(selector);
@@ -56,7 +56,11 @@
     queued=false;
     if(!panel||!panel.isConnected)return;
     clear();
-    if(!current){panel.removeAttribute('data-wft-task');panel.removeAttribute('data-wft-all');if(chrome&&!chrome.hidden)chrome.hidden=true;return;}
+    const profile=global.NoribaWorkspace?.getState?.().profile,regional=profile==='local',source=id('pfe-source');
+    if(source){const publicOption=source.querySelector('option[value="public"]');if(publicOption)publicOption.disabled=regional;if(regional&&source.value!=='local'){source.value='local';source.dispatchEvent(new Event('change',{bubbles:true}));}}
+    if(!current){lastScope='';panel.removeAttribute('data-wft-task');panel.removeAttribute('data-wft-all');if(chrome&&!chrome.hidden)chrome.hidden=true;return;}
+    const region=global.PlannerUI?.getRegionSummary?.(),scope=profile+'|'+(region?.key||'')+'|'+current;
+    if(scope!==lastScope&&['local','nakama'].includes(profile)&&region&&global.MPFieldRegistryUI?.setMunicipalityFilter){lastScope=scope;global.MPFieldRegistryUI.setMunicipalityFilter(region.label);const outputScope=id('fr-map-export-scope');if(outputScope&&outputScope.value!=='visible'){outputScope.value='visible';outputScope.dispatchEvent(new Event('change',{bubbles:true}));}}
     const spec=SPECS[current];panel.setAttribute('data-wft-task',current);panel.setAttribute('data-wft-all',String(showAll));
     if(chrome.hidden)chrome.hidden=false;
     const title=chrome.querySelector('.wft-title'),description=chrome.querySelector('.wft-description');
@@ -94,12 +98,16 @@
     const description=doc.createElement('p');description.className='wft-description';
     waiting=doc.createElement('div');waiting.className='wft-waiting';
     const link=doc.createElement('a');link.href='field/waiting.html';link.target='_blank';link.rel='noopener';link.className='button';link.textContent='写真に待つ範囲を描く';
-    const label=doc.createElement('span');label.textContent='専用画面を別タブで開きます';waiting.append(link,label);
+    link.addEventListener('click',event=>{
+      const shell=global.NoribaWorkspace,mode=shell&&shell.getState&&shell.getState();
+      if(mode&&['local','nakama'].includes(mode.profile)&&shell.openTask){event.preventDefault();shell.openTask(mode.profile==='local'?'D3-waiting':'N3-waiting');}
+    });
+    const label=doc.createElement('span');label.textContent='選択中の地域の待つ範囲画面を開きます';waiting.append(link,label);
     const options=doc.createElement('details');options.className='wft-options';
     const summary=doc.createElement('summary');summary.textContent='ほかの台帳操作';
     const toggleLabel=doc.createElement('label');allToggle=doc.createElement('input');allToggle.type='checkbox';
     toggleLabel.append(allToggle,doc.createTextNode('この台帳のすべての操作を表示する'));
-    const note=doc.createElement('p');note.textContent='登録・写真の取込・案内図・保存の全操作を確認できます。台帳と写真は3つの入口で共通です。';
+    const note=doc.createElement('p');note.textContent='登録・写真の取込・案内図・保存の全操作を確認できます。現地台帳は共通で、地域・サービス・番号を区別して管理します。';
     options.append(summary,toggleLabel,note);chrome.append(heading,description,waiting,options);panel.prepend(chrome);
     allToggle.addEventListener('change',()=>{showAll=allToggle.checked;paint();});
     if(typeof global.MutationObserver==='function'){
@@ -118,7 +126,7 @@
     const target=event.target&&event.target.closest&&event.target.closest('#fr-media-to-export');
     if(!target||!current)return;
     const shell=global.NoribaWorkspace,mode=shell&&shell.getState&&shell.getState();
-    if(mode&&mode.profile==='nakama'&&shell.openTask){const result=shell.openTask('N6-html');if(result&&result.ok)return;}
+    if(mode&&['nakama','local'].includes(mode.profile)&&shell.openTask){const result=shell.openTask(mode.profile==='local'?'D6-html':'N6-html');if(result&&result.ok)return;}
     extraExport=true;paint();
   },true);
   const api=Object.freeze({setTask,getState,refresh:paint,specs:SPECS});

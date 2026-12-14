@@ -25,12 +25,13 @@
   async function prepare(candidate, options = {}) {
     const model = options.model || global.WaitingAreaModel;
     if (!model || typeof model.normalizePhoto !== 'function' || !Number.isSafeInteger(model.MAX_BYTES) || model.MAX_BYTES < 100) throw Error('登録写真を確認する部品を読み込めません。画面を開き直してください。');
-    if (!candidate || typeof candidate !== 'object' || typeof candidate.stopId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(candidate.stopId) || typeof candidate.url !== 'string' || !candidate.url || candidate.url !== candidate.url.trim()) throw Error('MPと登録写真を選び直してください。');
+    if (!candidate || typeof candidate !== 'object' || typeof candidate.stopId !== 'string' || !(options.stop?.regionKey ? candidate.stopId === options.stop.id && candidate.stopId.length <= 160 : /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(candidate.stopId)) || typeof candidate.url !== 'string' || !candidate.url || candidate.url !== candidate.url.trim()) throw Error('MPと登録写真を選び直してください。');
     if (candidate.media && candidate.media.url && candidate.media.url !== candidate.url) throw Error('登録写真の選択情報が一致しません。写真を選び直してください。');
     // Snapshot before the first await. A caller changing its candidate list cannot
     // change which bytes, MP or metadata this operation will return.
     const selected = clone(candidate), date = photoDate(selected.photoDate);
     const isData = selected.url.startsWith('data:');
+    if (options.stop?.regionKey && !isData) throw Error('この地域では現地台帳に保存した写真データを選んでください。中間市の公開写真には接続しません。');
     const url = isData ? selected.url : publicURL(selected.url, selected.stopId, options.baseURL || (global.location && global.location.href));
     if (isData) model.normalizePhoto({ dataUrl: url, width: 1, height: 1 });
     const Controller = options.AbortController || global.AbortController;
@@ -127,7 +128,7 @@
       const source = selected.media || {}, rawPhoto = { dataUrl, ...dimensions };
       for (const key of ['name', 'capturePosition', 'processingNote', 'sourceService']) if (source[key] !== undefined) rawPhoto[key] = clone(source[key]);
       if (rawPhoto.name === undefined && typeof selected.name === 'string') rawPhoto.name = selected.name;
-      const photo = model.normalizePhoto(rawPhoto), media = { url: photo.dataUrl, mime: photo.dataUrl.slice(5, photo.dataUrl.indexOf(';')) };
+      const photo = model.normalizePhoto(rawPhoto, options.stop), media = { url: photo.dataUrl, mime: photo.dataUrl.slice(5, photo.dataUrl.indexOf(';')) };
       for (const key of ['name', 'capturePosition', 'processingNote', 'sourceService']) if (photo[key] !== undefined) media[key] = clone(photo[key]);
       return { media, width: photo.width, height: photo.height, photoDate: date };
     }

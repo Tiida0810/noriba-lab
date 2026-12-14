@@ -13,12 +13,12 @@ class Node {
   replaceChildren(...nodes){this.children=nodes;} querySelectorAll(){return[];} querySelector(){return null;} focus(){}
   async fire(type){for(const fn of this.handlers[type]||[])await fn({preventDefault(){},target:this});}
 }
-async function harness(catalog=null,fetcher=null,initialNotes=M.empty()){
+async function harness(catalog=null,fetcher=null,initialNotes=M.empty(),extra={}){
   const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
   let state={schemaVersion:1,revision:0,catalog:catalog&&clone(catalog)},writes=0,fetches=0,notes=clone(initialNotes);
   get('nav-drafts').dataset.view='drafts';
   const document={readyState:'loading',getElementById:get,querySelectorAll(selector){return selector==='[data-view]'?[get('nav-drafts')]:[];},createElement(){return new Node();},addEventListener(){}};
-  const context=vm.createContext({document,console,TextEncoder,URL,Date,Intl,AbortController,setTimeout,clearTimeout,FieldCaptureModel:M,MPFieldRegistry:C,FieldStopCatalog:S,FieldCapturePhoto:{prepare:async()=>({media:{url:pixel,name:'保持する既存写真.png',mime:'image/png'}})},FieldCaptureStore:{create:()=>({load:async()=>clone(notes),save:async(value,options)=>{assert.equal(options.expectedRevision,notes.revision);notes=M.validateBundle(clone(value));return clone(notes);}})},FieldStopCatalogStore:{create:()=>({load:async()=>clone(state),save:async(value,options)=>{assert.equal(options.expectedRevision,state.revision);writes++;state={schemaVersion:1,revision:state.revision+1,catalog:S.validate(value)};return clone(state);}})},fetch:async(...args)=>{fetches++;return fetcher?fetcher(...args):{ok:true,status:200,text:async()=>JSON.stringify(raw)};},addEventListener(){},scrollTo(){},confirm:()=>true});
+  const context=vm.createContext({document,console,TextEncoder,URL,Date,Intl,AbortController,setTimeout,clearTimeout,FieldCaptureModel:M,MPFieldRegistry:C,FieldStopCatalog:S,FieldCapturePhoto:{prepare:async()=>({media:{url:pixel,name:'保持する既存写真.png',mime:'image/png'}})},FieldCaptureStore:{create:()=>({load:async()=>clone(notes),save:async(value,options)=>{assert.equal(options.expectedRevision,notes.revision);notes=M.validateBundle(clone(value));return clone(notes);}})},FieldStopCatalogStore:{create:()=>({load:async()=>clone(state),save:async(value,options)=>{assert.equal(options.expectedRevision,state.revision);writes++;state={schemaVersion:1,revision:state.revision+1,catalog:S.validate(value)};return clone(state);}})},fetch:async(...args)=>{fetches++;return fetcher?fetcher(...args):{ok:true,status:200,text:async()=>JSON.stringify(raw)};},addEventListener(){},scrollTo(){},confirm:()=>true,...extra});
   vm.runInContext(source,context);await context.FieldCaptureUI.init();return {get,context,state:()=>state,writes:()=>writes,fetches:()=>fetches,notes:()=>clone(notes)};
 }
 test('初回は自動通信せず、公開一覧のプレビュー後に確定したときだけ213件を保存',async()=>{
@@ -100,4 +100,46 @@ test('一覧なしの別端末で429保存記録を開き、一覧を後読込�
   await h.get('save-draft').fire('click');const result=h.notes().entries[0].fields;
   assert.equal(result.mpId,'428');assert.equal(result.notes,'一般の手入力メモは削除しない');assert.equal(result.photo.url,pixel);assert.equal(result.locationReviewRequired,undefined);
   assert.equal(saved.entries[0].fields.notes,fields.notes);
+});
+
+test('新地域のメモは中間市の保存済み一覧を変えず、サービス名を編集しても明示選択した元番号を保持する',async()=>{
+  const R=require('../field/waiting-region-context.js');
+  const region={key:'local_a',label:'甲市',datasetSignature:'data-a',stops:[{id:'513',name:'甲市役所',lat:34,lon:131}]};
+  const plan={municipalityKey:'local_a',datasetSignature:'data-a',selectedScenario:0,scenarios:[{id:'A',label:'初期案',activeStopIds:['513']}]};
+  const local=R.catalog(region,[],plan),existing=M.saveDraft(M.empty(),{municipality:'中間市',service:'のるーとなかま',mpId:'513',name:'中間の既存記録',notes:'元のメモ'});
+  const h=await harness(S.fromPublicData(raw),null,existing,{WaitingRegionContext:{read:()=>local,captureFields:R.captureFields}});
+  assert.equal(h.get('municipality').value,'甲市');assert.equal(h.get('service').value,'甲市の乗り場');
+  assert.equal(h.fetches(),0);assert.equal(h.writes(),0);assert.equal(h.state().catalog.entries.length,213);
+  assert.equal(h.get('load-public-stop-catalog').hidden,true);assert.equal(h.get('stop-results').children.length,1);
+  await h.get('stop-results').children[0].children[1].fire('click');
+  h.get('service').value='甲市の実路線';await h.get('service').fire('input');
+  h.get('gallery-input').files=[{name:'photo.png'}];await h.get('gallery-input').fire('change');
+  await h.get('save-draft').fire('click');
+  const saved=h.notes().entries.find(e=>e.fields.municipality==='甲市').fields;
+  assert.equal(saved.service,'甲市の実路線');assert.equal(saved.planLink.municipalityKey,'local_a');assert.equal(saved.planLink.sourceMPId,'513');assert.equal(saved.photo.url,pixel);
+  const reopened=await harness(null,null,h.notes(),{WaitingRegionContext:{read:()=>local,captureFields:R.captureFields}});
+  await reopened.get('nav-drafts').fire('click');
+  const card=reopened.get('draft-list').children.find(n=>n.children.some(child=>String(child.textContent).includes('甲市の実路線')));
+  await card.children.find(n=>n.textContent==='編集する').fire('click');await reopened.get('save-draft').fire('click');
+  assert.equal(reopened.notes().entries.find(e=>e.fields.municipality==='甲市').fields.planLink.sourceMPId,'513');
+  reopened.get('mp-id').value='514';await reopened.get('mp-id').fire('input');await reopened.get('save-draft').fire('click');
+  assert.equal(reopened.notes().entries.find(e=>e.fields.municipality==='甲市').fields.planLink,undefined);
+  assert.equal(reopened.notes().entries.find(e=>e.fields.municipality==='中間市').fields.notes,'元のメモ');
+});
+test('新地域の親画面が確認できない場合は中間市の一覧へ切り替えずエラーを示す',async()=>{
+  const h=await harness(null,null,M.empty(),{WaitingRegionContext:{read(){throw Error('地域が一致しません');}}});
+  assert.match(h.get('status').textContent,/地域が一致/);assert.equal(h.fetches(),0);assert.equal(h.writes(),0);
+  assert.equal(h.get('load-public-stop-catalog').handlers.click,undefined);
+});
+
+test('新地域メモの自動一覧更新は未保存時に保留し、手動更新でも写真・メモを消さない',async()=>{
+  const R=require('../field/waiting-region-context.js'),region={key:'local_a',label:'甲市',stops:[{id:'513',name:'甲市役所',lat:34,lon:131}]};
+  let local=R.catalog(region,[]);
+  const h=await harness(null,null,M.empty(),{WaitingRegionContext:{read:()=>local,captureFields:R.captureFields}});
+  await h.get('stop-results').children[0].children[1].fire('click');
+  h.get('gallery-input').files=[{name:'photo.png'}];await h.get('gallery-input').fire('change');h.get('notes').value='入力中のメモ';await h.get('notes').fire('input');
+  local=R.catalog({...region,stops:region.stops.concat({id:'514',name:'新しい地点',lat:34.1,lon:131.1})},[]);
+  const deferred=await h.context.FieldCaptureUI.refreshCatalog({preserveDraft:true});assert.equal(deferred.reason,'unsaved');assert.equal(h.get('stop-results').children.length,1);
+  await h.get('refresh-regional-catalog').fire('click');
+  assert.equal(h.get('stop-results').children.length,2);assert.equal(h.get('notes').value,'入力中のメモ');assert.equal(h.get('mp-id').value,'513');assert.equal(h.get('photos').children.length,1);assert.equal(h.writes(),0);assert.equal(h.notes().entries.length,0);
 });

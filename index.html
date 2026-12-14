@@ -1995,18 +1995,21 @@ body .workspace:has(#workspace-map-side:not([hidden])){grid-template-columns:min
 </style><link rel="stylesheet" href="./public-waiting-layer.css?v=1">
 <script src="./public-waiting-layer.js?v=1"></script>
 <link rel="stylesheet" href="./landmark-guide.css?v=8.29.4">
-<script src="./landmark-guide.js?v=8.30.0"></script>
+<script src="./landmark-guide.js?v=8.31.0"></script>
 <script src="./public-field-export.js?v=8.29.6"></script>
 <link rel="stylesheet" href="./mobile-entry.css?v=8.29.0">
 <script src="./mobile-entry.js?v=8.29.0"></script>
-<script src="./workspace-sessions.js?v=8.30.0"></script>
-<script src="./workspace-config.js?v=8.30.0"></script>
-<link rel="stylesheet" href="./facility-workspace.css?v=8.30.0">
-<script src="./facility-workspace.js?v=8.30.0"></script>
-<link rel="stylesheet" href="./workspace-field-tasks.css?v=8.30.0">
-<script src="./workspace-field-tasks.js?v=8.30.0"></script>
-<link rel="stylesheet" href="./workspace-shell.css?v=8.30.0">
-<script src="./workspace-shell.js?v=8.30.0"></script>
+<script src="./workspace-sessions.js?v=8.31.0"></script>
+<script src="./workspace-restore-projects.js?v=8.31.0"></script>
+<script src="./workspace-config.js?v=8.31.0"></script>
+<link rel="stylesheet" href="./facility-workspace.css?v=8.31.0">
+<script src="./facility-workspace.js?v=8.31.0"></script>
+<link rel="stylesheet" href="./workspace-field-tasks.css?v=8.31.0">
+<script src="./workspace-field-tasks.js?v=8.31.0"></script>
+<link rel="stylesheet" href="./workspace-shell.css?v=8.31.0">
+<link rel="stylesheet" href="./workspace-region-entry.css?v=8.31.0">
+<script src="./workspace-region-entry.js?v=8.31.0"></script>
+<script src="./workspace-shell.js?v=8.31.0"></script>
 </head>
 <body data-learning-level="intro">
 <div id="loading-panel" class="loading-panel" role="status" aria-live="polite"><div><span class="loading-spinner" aria-hidden="true"></span><h2 id="loading-title">地図の準備をしています</h2><p id="loading-message">道や人数の資料を読んでいます。準備が終わるまで少し待ってください。選んだ地域だけを展開します。</p><details id="loading-error-detail" hidden><summary>先生とみる：開けなかった理由</summary><p id="loading-error-text"></p></details><a id="loading-retry" href="" hidden>再読み込みする</a><p class="help">この端末の中で処理します。資料を外部へ送信しません。</p></div></div>
@@ -3545,7 +3548,7 @@ window.loadMPFieldSample=async()=>{throw Error('公開版に実写真の見本�
       await global.PlanningMunicipalityImport.verifyIdentity(m);
       if(options.signal&&options.signal.aborted){const e=new Error('取込を中止しました。');e.name='AbortError';throw e;}
       if(byKey.has(m.key)){const e=byKey.get(m.key);if(!imported.has(m.key)||e.datasetSignature!==m.datasetSignature)throw Error('既存の地域資料は上書きできません。');return {key:m.key,added:false};}
-      const encoded=await global.PlanningMunicipalityImport.encode(m),stub={key:m.key,label:m.label,officialCode:m.officialCode,sourceSignature:m.sourceSignature,datasetSignature:m.datasetSignature,bbox:m.bbox,roadAcquisitionBbox:m.roadAcquisitionBbox,calculationAvailable:true,unavailableReasons:[],municipalCentresAvailable:m.municipalCentresAvailable,populationProjectionYears:[],imported:true};
+      const encoded=await global.PlanningMunicipalityImport.encode(m),stub={key:m.key,label:m.label,officialCode:m.officialCode,sourceSignature:m.sourceSignature,datasetSignature:m.datasetSignature,bbox:m.bbox,roadAcquisitionBbox:m.roadAcquisitionBbox,calculationAvailable:true,unavailableReasons:[],municipalCentresAvailable:m.municipalCentresAvailable,populationProjectionYears:[],imported:true,importStopCount:(m.stops||[]).length,importFacilityCount:(m.facilities||[]).length};
       if(options.signal&&options.signal.aborted){const e=new Error('取込を中止しました。');e.name='AbortError';throw e;}
       const entry={key:m.key,label:m.label,datasetSignature:m.datasetSignature,expandedBytes:new TextEncoder().encode(JSON.stringify(m)).length,compressedBytes:encoded.length,lon:(m.roadAcquisitionBbox[0]+m.roadAcquisitionBbox[2])/2,lat:(m.roadAcquisitionBbox[1]+m.roadAcquisitionBbox[3])/2,stub,imported:true};
       imported.set(m.key,encoded);byKey.set(m.key,entry);catalog.push(entry);data.municipalities.push(makeStub(entry));return {key:m.key,added:true};
@@ -9437,7 +9440,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
 
 (function(global){
   'use strict';
-  const FORMAT='noriba-field-capture',FIELDS=['municipality','service','mpId','name','lat','lon','elevationM','address','observedAt','coordinateBasis','confirmation','notes','photo','additionalPhotos','video'];
+  const FORMAT='noriba-field-capture',FIELDS=['municipality','service','mpId','name','lat','lon','elevationM','address','observedAt','coordinateBasis','confirmation','notes','photo','additionalPhotos','video','planLink'];
   const LIMITS=Object.freeze({entries:500,photosPerEntry:6,bundleBytes:64*1024*1024});
   const copy=x=>JSON.parse(JSON.stringify(x));
   function core(){if(!global.MPFieldRegistry)throw Error('写真台帳の検証部品を読み込めません。');return global.MPFieldRegistry;}
@@ -9453,7 +9456,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     for(const k of ['municipality','service','mpId','name']){blank[k]=raw[k]==null||typeof raw[k]==='string'&&!raw[k].trim();if(blank[k])input[k]='下書き';}
     if(raw.confirmation!==undefined&&!['unconfirmed','field'].includes(raw.confirmation))throw Error('確認状況は未確認・現地で確認から選んでください。');
     const normalized=core().normalizeRecord(input),out={};
-    for(const k of FIELDS)out[k]=normalized[k];
+    for(const k of FIELDS)if(k!=='planLink'||raw.planLink!==undefined)out[k]=normalized[k];
     for(const k of Object.keys(blank))if(blank[k])out[k]='';
     if(complete&&Object.values(blank).some(Boolean))throw Error('本登録には自治体・サービス・MP番号・乗り場名を入力してください。');
     if(photos(out).length>LIMITS.photosPerEntry)throw Error('現地メモの写真は1件6枚までです。');
@@ -10309,7 +10312,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
   function persist(){const mine=revision,payload=current();status.storage='端末内の控えを保存中';renderStatus();saveQueue=saveQueue.catch(()=>{}).then(async()=>{const store=await openDB();await new Promise((resolve,reject)=>{const tx=store.transaction('workspaces','readwrite');tx.objectStore('workspaces').put(payload,'main-v2');tx.oncomplete=resolve;tx.onerror=()=>reject(Error('端末内の保存容量を超えた可能性があります。ファイル保存してください。'));tx.onabort=()=>reject(Error('端末内の控えを保存できません。ファイル保存してください。'));});if(mine===revision){status.storage='端末内の控えを保存済み';renderStatus();}}).catch(e=>{status.storage=e.message;renderStatus();});return saveQueue;}
   function commit(next,label){undo=current();workspace=C.validateWorkspace(next);revision++;status.fileSaved=false;render();persist();notify(label||'現地資料を更新しました。');return getState();}
   function getState(){return copy(current());}
-  function getStatus(){return {...status,revision,selectedKey:selected,editingKey,pendingInput:draftRevision!==editorBaseline||attachmentReads>0};}
+  function getStatus(){return {...status,revision,selectedKey:selected,editingKey,municipalityFilter:filter,pendingInput:draftRevision!==editorBaseline||attachmentReads>0};}
   function loadWorkspace(raw){const next=C.validateWorkspace(raw);selected='';editingKey=null;const result=commit(next,'現地資料を読み込みました。');fitMap();clearEditor();return result;}
   function upsert(raw,options){const next=C.upsert(current(),raw,options);selected=C.keyOf(raw);const result=commit(next,'乗り場の現地資料を登録しました。');return result;}
   function remove(key){const next=C.remove(current(),key);if(selected===key)selected='';editingKey=null;const result=commit(next,'登録を削除しました。「一つ前に戻す」で取り消せます。');clearEditor();return result;}
@@ -10326,6 +10329,12 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
   async function readCaptureFile(file){if(!file)return;assertCaptureReady();const epoch=++importEpoch,baseRevision=revision,draft=captureDraftToken();captureStaged=null;staged=null;renderCaptureImport();$('fr-import-preview').hidden=true;if(file.size>captureModel().LIMITS.bundleBytes)throw Error('スマホの現地メモは64MiBまでです。');const text=await file.text();if(epoch!==importEpoch)return;if(baseRevision!==revision||draft!==captureDraftToken())throw Error('読込中に台帳か入力内容が変わりました。現地メモを選び直してください。');stageCaptureBundle(captureModel().parse(text));}
   function loadSample(){if(!global.MP_FIELD_SAMPLE&&typeof global.loadMPFieldSample==='function')return Promise.resolve(global.loadMPFieldSample()).then(()=>{if(!global.MP_FIELD_SAMPLE)throw Error('中間市の見本資料を読み込めませんでした。登録は変更していません。');return loadSample();});if(!global.MP_FIELD_SAMPLE)throw Error('見本資料を読み込めませんでした。');const sample=C.validateWorkspace(global.MP_FIELD_SAMPLE),existing=new Set(current().records.map(r=>r.key));const added=sample.records.filter(r=>!existing.has(r.key));const next={...current(),records:current().records.concat(added)};commit(next,'中間市の見本を'+added.length+'地点追加しました。同じ番号の既存登録は変更していません。');filter='中間市';query='';if($('fr-search'))$('fr-search').value='';render();fitMap();return getState();}
   function visible(){return current().records.filter(r=>(!$('fr-show-archived')||!$('fr-show-archived').checked?r.active!==false:true)&&(!filter||r.municipality===filter)&&(!query||[r.municipality,r.service,r.mpId,r.name,r.address].join(' ').toLowerCase().includes(query.toLowerCase())));}
+  function setMunicipalityFilter(value){
+    const next=String(value||'').trim();if(next===filter)return {filter,count:visible().length};
+    assertMapExportReady();filter=next;query='';if($('fr-search'))$('fr-search').value='';
+    if(selected&&!current().records.some(r=>r.key===selected&&(!filter||r.municipality===filter))){selected='';clearEditor();}
+    render();fitMap();return {filter,count:visible().length};
+  }
   function project(lon,lat){const s=Math.sin(Math.max(-85.05112878,Math.min(85.05112878,lat))*Math.PI/180);return [(lon+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)];}
   function unproject(x,y){return {lon:x*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI};}
   function coords(r){return Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&Math.abs(r.lat)<=85.05112878;}
@@ -10340,7 +10349,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     if($('fr-map-pick-state'))$('fr-map-pick-state').textContent=picking?'地図の空いている場所を押すと入力欄の座標が変わります。登録ボタンで確定してください。':'地図の点か一覧の「確認・編集」で資料を開きます。';
   }
   function renderStatus(){const n=$('fr-storage');if(n)n.textContent=status.storage+' ／ '+(status.fileSaved?'現地資料ファイルの保存を開始済み':'現地資料ファイルは未保存')+'。配置案の保存とは別に、現地資料も保存してください。';}
-  function renderDetail(){const node=$('fr-detail');if(!node)return;const r=current().records.find(x=>x.key===selected);if(!r){node.innerHTML='<p>登録した乗り場を選ぶと、写真・動画と記録を表示します。</p>';return;}
+  function renderDetail(){const node=$('fr-detail');if(!node)return;const r=current().records.find(x=>x.key===selected&&(!filter||x.municipality===filter));if(!r){node.innerHTML='<p>登録した乗り場を選ぶと、写真・動画と記録を表示します。</p>';return;}
     let html='<h3>'+esc(r.mpId+' '+r.name)+'</h3><p>'+esc(r.municipality+' ／ '+r.service)+'</p><p>緯度 '+esc(r.lat==null?'未登録':r.lat)+' ／ 経度 '+esc(r.lon==null?'未登録':r.lon)+' ／ 標高 '+esc(r.elevationM==null?'未登録':r.elevationM+' m')+'</p><p>撮影・確認日：'+esc(r.observedAt||'未登録')+' ／ '+esc(({unconfirmed:'未確認',document:'資料と照合',field:'現地で確認'})[r.confirmation])+'</p><p>位置の根拠：'+esc(r.coordinateBasis||'未登録')+'</p>';
     if(r.archived)html+='<p class="mcp-warning">この資料は非表示で保管中です。公開HTMLには含めません。</p>';if(r.locationReviewRequired)html+='<p class="mcp-warning">配置案で位置が変わりました。写真・動画・住所は移動後の位置で再確認していません。</p>';if(r.planLink)html+='<p>対応する配置案：'+esc(r.planLink.scenarioLabel)+' ／ '+esc(r.planLink.prototype?'計算上の仮配置（現行MPではない）':'検討案・現在の運行は未確認')+'</p>';html+='<details><summary>位置と同期の履歴</summary>'+global.ReadableData.render(r.locationHistory||[])+'</details>';const pictures=photoList(r);if(pictures.length)html+='<div class="fr-photo-gallery">'+pictures.map((image,i)=>'<figure>'+C.waitingPhotoHTML(image,r.mpId+' '+r.name+'の写真'+(i+1))+'<figcaption>'+(i===0?'代表写真：':'写真'+(i+1)+'：')+esc(image.name||'登録写真')+(image.processingNote?'<br>'+esc(image.processingNote):'')+'</figcaption><button type="button" class="text-button" data-fr-photo-primary="'+i+'" '+(i===0?'disabled':'')+'>代表写真にする</button><button type="button" class="text-button" data-fr-photo-remove="'+i+'">この写真を外す</button></figure>').join('')+'</div>';else html+='<p>写真は未登録です。</p>';
     if(r.video){if(/^https:\/\/(www\.)?youtube\.com\/watch\?v=/.test(r.video.url)){html+='<p><a class="button" href="'+esc(r.video.url)+'" target="_blank" rel="noopener noreferrer">この乗り場の動画をYouTubeで見る</a></p>';}else if(r.video.url.startsWith('data:')){html+='<video controls preload="none" src="'+esc(r.video.url)+'" aria-label="'+esc(r.mpId+' '+r.name+'の登録動画')+'"></video><p>端末によって再生できない形式があります。MOVは特に対応が異なります。<a href="'+esc(r.video.url)+'" download="'+esc(r.video.name||'原動画.mov')+'">登録した動画ファイルを保存</a></p>';}else html+='<p><a class="button" href="'+esc(r.video.url)+'" target="_blank" rel="noopener noreferrer">登録動画を開く</a></p>';}
@@ -10348,7 +10357,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     html+='<p class="fr-notes">'+esc(r.notes||'確認メモは未登録です。')+'</p><details><summary>更新履歴（最大10件）</summary>'+global.ReadableData.render(r.history||[])+'</details>';node.innerHTML=html;
   }
   function render(){if(!mounted)return;const n=C.stats(current());if($('fr-counts'))$('fr-counts').textContent='登録 '+n.total+'地点 ／ 座標なし '+n.missingCoordinates+' ／ 写真なし '+n.missingPhoto+' ／ 動画なし '+n.missingVideo+' ／ 未確認 '+n.unconfirmed;
-    const sel=$('fr-filter');if(sel){const names=Array.from(new Set(current().records.map(r=>r.municipality))).sort();if(filter&&!names.includes(filter))filter='';sel.innerHTML='<option value="">登録した全自治体</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');sel.value=filter;}
+    const sel=$('fr-filter');if(sel){const names=Array.from(new Set(current().records.map(r=>r.municipality))).sort(),missing=filter&&!names.includes(filter);sel.innerHTML='<option value="">登録した全自治体</option>'+(missing?'<option value="'+esc(filter)+'">'+esc(filter)+'（未登録）</option>':'')+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');sel.value=filter;}
     const rows=visible(),tbody=$('fr-rows');if(tbody)tbody.innerHTML=rows.slice(0,200).map(r=>'<tr><td>'+esc(r.municipality)+'</td><th scope="row">'+esc(r.mpId)+'<br>'+esc(r.name)+'</th><td>'+esc(r.lat==null?'座標なし':r.lat.toFixed(6)+', '+r.lon.toFixed(6))+'</td><td>'+(photoList(r).length?'写真'+photoList(r).length+'枚':'写真なし')+'／'+(r.video?'動画あり':'動画なし')+'<br>'+esc(({unconfirmed:'未確認',document:'資料と照合',field:'現地で確認'})[r.confirmation])+'</td><td><button type="button" class="button secondary small" data-fr-select="'+esc(r.key)+'">確認・編集</button></td></tr>').join('')||'<tr><td colspan="5">登録はまだありません。新規登録・CSV・写真・動画を含む停留所ファイルの読み込みから始められます。</td></tr>';
     if($('fr-list-note'))$('fr-list-note').textContent=rows.length>200?'一覧は先頭200件を表示しています。自治体・番号・名称で絞り込んでください。地図と保存には全件を含みます。':'';
     if($('fr-undo'))$('fr-undo').disabled=!undo;renderMap();renderDetail();renderStatus();if(global.MPPhotoFolderUI)global.MPPhotoFolderUI.refresh();if(global.StopFolderIntakeUI)global.StopFolderIntakeUI.refresh();if(global.ProvidedFieldImportUI)global.ProvidedFieldImportUI.refresh();if(global.FieldMediaDialog)global.FieldMediaDialog.refresh();if(global.MPSchematicMapUI)global.MPSchematicMapUI.refresh();refreshMapExportControls();
@@ -10410,7 +10419,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     $('fr-map-html').addEventListener('click',message(()=>exportMapHTML({scope:$('fr-map-export-scope').value,viewMode:$('fr-map-export-view').value,includeBackground:$('fr-map-export-background').checked})));$('fr-map-html-cancel').addEventListener('click',cancelMapHTMLExport);$('fr-map-export-scope').addEventListener('change',refreshMapExportControls);$('fr-sample').addEventListener('click',message(loadSample));$('fr-current').addEventListener('click',message(importCurrentStops));$('fr-guide').addEventListener('click',message(exportGuide));$('fr-undo').addEventListener('click',()=>{if(!undo)return;const back=undo;undo=null;workspace=back;revision++;selected='';editingKey=null;status.fileSaved=false;clearEditor();render();persist();notify('一つ前の登録状態へ戻しました。');});
     $('fr-editor').addEventListener('input',()=>{draftRevision++;});$('fr-editor').addEventListener('change',()=>{draftRevision++;});$('fr-editor').addEventListener('submit',async event=>{event.preventDefault();try{if(attachmentReads)throw Error('ファイルを読み込んでいます。完了後に登録してください。');upsert(formRecord(),editingKey?{previousKey:editingKey}:{});select(selected);}catch(e){notify(e.message,true);}});$('fr-delete').addEventListener('click',message(()=>{if(editingKey)remove(editingKey);}));
     for(const kind of ['photo','video']){$('fr-'+kind+'-file').addEventListener('change',message(()=>attach(kind,$('fr-'+kind+'-file').files[0])));$('fr-'+kind+'-url').addEventListener('input',()=>{fileEpoch[kind]++;});$('fr-'+kind+'-clear').addEventListener('click',()=>{fileEpoch[kind]++;draftRevision++;if(kind==='photo')clearExtraPhotos=true;attachments[kind]=null;$('fr-'+kind+'-url').value='';$('fr-'+kind+'-file').value='';$('fr-'+kind+'-name').textContent='登録なし（登録ボタンで確定）';});}
-    $('fr-filter').addEventListener('change',()=>{filter=$('fr-filter').value;render();fitMap();});$('fr-search').addEventListener('input',()=>{query=$('fr-search').value;render();});$('fr-fit').addEventListener('click',fitMap);
+    $('fr-filter').addEventListener('change',()=>{try{setMunicipalityFilter($('fr-filter').value);}catch(e){$('fr-filter').value=filter;notify(e.message,true);}});$('fr-search').addEventListener('input',()=>{query=$('fr-search').value;render();});$('fr-fit').addEventListener('click',fitMap);
     for(const [id,dx,dy,dz]of [['zoom-in',0,0,1],['zoom-out',0,0,-1],['pan-n',0,-150,0],['pan-s',0,150,0],['pan-w',-250,0,0],['pan-e',250,0,0]])$('fr-'+id).addEventListener('click',()=>{view.x+=dx/(256*2**view.z);view.y=Math.max(0,Math.min(1,view.y+dy/(256*2**view.z)));view.z=Math.max(2,Math.min(18,view.z+dz));renderMap();});
     $('fr-background').addEventListener('change',()=>{view.background=$('fr-background').checked;renderMap();});$('fr-pick').addEventListener('change',()=>{picking=$('fr-pick').checked;renderMap();});
     panel.addEventListener('change',event=>{const n=event.target;if(n&&n.dataset&&n.dataset.frSyncBind!==undefined){const reason=$('fr-sync-reason')&&$('fr-sync-reason').value||'';try{stageScenarioSync({...syncBindings,[n.dataset.frSyncBind]:n.value||null});if($('fr-sync-reason'))$('fr-sync-reason').value=reason;}catch(e){notify(e.message,true);}}});
@@ -10425,7 +10434,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     if(global.StopFolderIntakeUI)global.StopFolderIntakeUI.mount({getWorkspace:current,getRevision:()=>revision,getDraftToken:captureDraftToken,assertReady:assertCaptureReady,commit:next=>{const result=commit(next,'停留所と写真をまとめて登録しました。');clearEditor();fitMap();return result;}});
     clearEditor();render();fitMap();const atStart=revision;openDB().then(store=>new Promise((resolve,reject)=>{const tx=store.transaction('workspaces','readonly'),items=tx.objectStore('workspaces'),req=items.get('main-v2');req.onsuccess=()=>{if(req.result!==undefined){resolve({raw:req.result,legacy:false});return;}const old=items.get('main');old.onsuccess=()=>resolve({raw:old.result,legacy:true});old.onerror=()=>reject(Error('以前の端末内の控えを読めませんでした。'));};req.onerror=()=>reject(Error('端末内の控えを読めませんでした。'));})).then(saved=>{const raw=saved&&saved.raw;if(raw&&revision===atStart){workspace=C.validateWorkspace(raw);revision++;status.storage='端末内の控えを復元済み';render();fitMap();if(saved.legacy)persist();}else if(!raw){status.storage='端末内の控えを利用できます';renderStatus();}}).catch(e=>{status.storage=e.message;renderStatus();});return api;
   }
-  const api=Object.freeze({assertReady:assertMapExportReady,version:'1.6.0',stageCaptureBundle,confirmCaptureImport,cancelCaptureImport,getCaptureImportState:()=>({phase:captureStaged?'preview':'idle',plan:captureStaged&&copy(captureStaged.plan)}),stageScenarioSync,applyScenarioSync,getScenarioSyncPreview:()=>syncStaged&&copy(syncStaged),buildMapHTML,exportMapHTML,cancelMapHTMLExport,getMapExportState:()=>copy(mapExportState),stagePhotoFiles:(files,options)=>global.MPPhotoFolderUI.stagePhotoFiles(files,options),confirmPhotoFiles:options=>global.MPPhotoFolderUI.confirmPhotoFiles(options),cancelPhotoFiles:()=>global.MPPhotoFolderUI.cancelPhotoFiles(),getPhotoImportState:()=>global.MPPhotoFolderUI.getPhotoImportState(),init,getState,loadWorkspace,upsert,remove,importCSV,exportJSON,exportStopCatalog,loadSample,getMapModel,getStatus,refresh:render,select,fitMap,importCurrentStops,exportGuide});global.MPFieldRegistryUI=api;
+  const api=Object.freeze({assertReady:assertMapExportReady,version:'1.6.0',stageCaptureBundle,confirmCaptureImport,cancelCaptureImport,getCaptureImportState:()=>({phase:captureStaged?'preview':'idle',plan:captureStaged&&copy(captureStaged.plan)}),stageScenarioSync,applyScenarioSync,getScenarioSyncPreview:()=>syncStaged&&copy(syncStaged),buildMapHTML,exportMapHTML,cancelMapHTMLExport,getMapExportState:()=>copy(mapExportState),stagePhotoFiles:(files,options)=>global.MPPhotoFolderUI.stagePhotoFiles(files,options),confirmPhotoFiles:options=>global.MPPhotoFolderUI.confirmPhotoFiles(options),cancelPhotoFiles:()=>global.MPPhotoFolderUI.cancelPhotoFiles(),getPhotoImportState:()=>global.MPPhotoFolderUI.getPhotoImportState(),init,getState,loadWorkspace,upsert,remove,importCSV,exportJSON,exportStopCatalog,loadSample,getMapModel,getStatus,setMunicipalityFilter,refresh:render,select,fitMap,importCurrentStops,exportGuide});global.MPFieldRegistryUI=api;
 })(typeof window!=='undefined'?window:globalThis);
 
 (function(global){
@@ -11958,7 +11967,7 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     for(const p of facilitySearch?[]:scenario().customStops){if(!validCoord(p)||!expansionPointShown(p,'custom',expansionFilter))continue;const shown=state.dragPreview&&state.dragPreview.id===p.id?state.dragPreview:p;const[x,y]=xy(shown);ctx.fillStyle=p.active===false?'#d7dbd1':'#e7a147';ctx.strokeStyle=p.active===false?'#89958b':'#7e5d27';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y-6*pilotSymbolScale);ctx.lineTo(x+6*pilotSymbolScale,y);ctx.lineTo(x,y+6*pilotSymbolScale);ctx.lineTo(x-6*pilotSymbolScale,y);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(x-2.5*pilotSymbolScale,y);ctx.lineTo(x+2.5*pilotSymbolScale,y);ctx.moveTo(x,y-2.5*pilotSymbolScale);ctx.lineTo(x,y+2.5*pilotSymbolScale);ctx.stroke();state.hits.push({x,y,radius:15*pilotSymbolScale,kind:'custom',point:p});}
     ctx.restore();if(!facilitySearch){const expansionClusterIds=window.PlanningExpansionMap&&window.PlanningExpansionMap.drawClusters?window.PlanningExpansionMap.drawClusters(ctx,{map,xy,hits:state.hits}):new Set();drawPilotMapLabels(ctx,expansionClusterIds||new Set());expansionDrawWorkflow(ctx);if(window.PlanningExpansionMap&&window.PlanningExpansionMap.drawDistrictLabels)window.PlanningExpansionMap.drawDistrictLabels(ctx);}
     const desiredMetres=100/Math.max(map.scale,1)*111320,power=10**Math.floor(Math.log10(Math.max(desiredMetres,.001))),ratio=desiredMetres/power,scaleM=(ratio>=5?5:ratio>=2?2:1)*power;const bar=scaleM/111320*map.scale;ctx.strokeStyle='#6c8172';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(map.width-25-bar,map.height-25);ctx.lineTo(map.width-25,map.height-25);ctx.stroke();ctx.fillStyle='#64776a';ctx.font=Math.round(11*pilotMapFontScale())+'px sans-serif';ctx.textAlign='right';ctx.fillText(scaleM>=1000?scaleM/1000+' km':scaleM+' m',map.width-25,map.height-33);renderPopulationLegend();if(window.PlanningExpansionMap&&window.PlanningExpansionMap.afterDraw)window.PlanningExpansionMap.afterDraw({map,xy,region:m,canvas,status:{revision:state.revision,resultsGeneration:state.resultsGeneration,latest:isLatest(),selected:state.selected,municipalityKey:state.municipalityKey}});if(window.PublicWaitingLayer)window.PublicWaitingLayer.draw({map,xy,region:m});if(window.LandmarkGuide)window.LandmarkGuide.draw({map,xy,region:m});if(window.NoribaFacilities&&window.NoribaFacilities.draw)window.NoribaFacilities.draw({map,xy,region:m});
-    if(facilitySearch){const credit=canvas.parentElement.querySelector('.map-credit');if(credit)credit.textContent='実MPの登録位置（配置比較の仮配置は非表示） / © OpenStreetMap contributors・地理院 / 行政界：国土数値情報N03';}
+    if(facilitySearch){const credit=canvas.parentElement.querySelector('.map-credit');if(credit)credit.textContent=m.key==='nakama'?'実MPの登録位置（配置比較の仮配置は非表示） / © OpenStreetMap contributors・地理院 / 行政界：国土数値情報N03':'取込停留所の位置（現地確認・運行確認とは別） / 地図：地理院タイル・© OpenStreetMap contributors';}
   }
   function findHit(x,y){return findPopulationMapHit(x,y);}
 
@@ -12795,6 +12804,15 @@ global.LandmarkAddresses=Object.freeze({version:DATA.version,get,apply,display,s
     return {population:[file('架空人口.csv','id,lon,lat,population,age65\np1,139.75,35.68,80,20\np2,139.752,35.68,120,30\np3,139.754,35.682,,\n')],roads:[file('架空道路.geojson',JSON.stringify(roads))],facilities:[file('架空施設.csv','id,name,lon,lat,category\nf1,架空の診療所,139.754,35.682,医療\n')]};
   }
   const importAdapter={stage:stageMunicipalityImport,stageProject:stageMunicipalityProject,confirm:confirmMunicipalityImport,cancel:cancelMunicipalityImport,getState:importSnapshot,subscribe(fn){if(typeof fn!=='function')throw Error('取込表示の関数を確認してください。');importListeners.add(fn);fn(importSnapshot());return ()=>importListeners.delete(fn);},exportProject:exportMunicipalityProject,exportReport:exportMunicipalityReport,stageSample:()=>stageMunicipalityImport(sampleMunicipalityFiles(),{label:'練習用の架空地域（実在の人口ではありません）',populationLabel:'説明用に作った架空の人口',populationSource:'user_reference',populationYear:2025,populationResolutionM:250,samplingIntervalM:1,sourceMemo:'合成データ。実在の自治体・施設・人口・道路状態を示しません。'})};
+  importAdapter.listRegions=()=>municipalities.filter(m=>regionStore.isImported(m.key)).map(m=>({key:m.key,label:m.label,stops:Array.isArray(m.stops)?m.stops.length:m.importStopCount||0,facilities:Array.isArray(m.facilities)?m.facilities.length:m.importFacilityCount||0}));
+  importAdapter.prepareRestoreProjects=files=>window.WorkspaceRestoreProjects.prepare(files,{
+    parse:file=>window.PlanningMunicipalityImport.importProject(file),
+    register:m=>regionStore.registerImported(m),remove:key=>regionStore.removeImported(key),
+    hasResources:key=>!!window.PlanningImportedResources&&window.PlanningImportedResources.has(key),
+    registerResources:m=>{if(window.PlanningImportedResources)window.PlanningImportedResources.register(m);},
+    unregisterResources:key=>{if(window.PlanningImportedResources)window.PlanningImportedResources.unregister(key);},
+    refresh:refreshMunicipalityMenus
+  });
   function bindMunicipalityImport(){if(window.PlanningImportUI&&$('municipality-import-panel'))importWidget=window.PlanningImportUI.mount($('municipality-import-panel'),importAdapter);}
 
 

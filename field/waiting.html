@@ -8,13 +8,14 @@
 <title>待つ範囲を作る｜のりば設計室</title>
 <link rel="stylesheet" href="waiting-area-ui.css?v=8.29.2">
 <script src="mp-field-registry.js?v=8.29.0" defer></script>
-<script src="field-capture-model.js?v=8.29.0" defer></script>
+<script src="field-capture-model.js?v=regional-20261214" defer></script>
 <script src="field-capture-photo.js?v=8.29.0" defer></script>
-<script src="waiting-area-model.js?v=8.29.7" defer></script>
-<script src="waiting-area-store.js?v=8.29.0" defer></script>
-<script src="waiting-photo-sources.js?v=8.29.2" defer></script>
-<script src="waiting-photo-loader.js?v=8.29.2" defer></script>
-<script src="waiting-area-ui.js?v=8.29.7" defer></script>
+<script src="waiting-area-model.js?v=regional-20261214" defer></script>
+<script src="waiting-area-store.js?v=regional-20261214" defer></script>
+<script src="waiting-photo-sources.js?v=regional-20261214" defer></script>
+<script src="waiting-photo-loader.js?v=regional-20261214" defer></script>
+<script src="waiting-region-context.js?v=region1" defer></script>
+<script src="waiting-area-ui.js?v=regional-20261214" defer></script>
 </head>
 <body>
 <header class="wa-head"><a href="../?entry=mobile">のりば設計室・入口へ</a><h1>写真に、待つ範囲を残す</h1><p>地点を選び、写真に範囲の候補を描きます。</p><a href="../?view=map">地図へ戻る</a></header>
@@ -23,6 +24,7 @@
 <p id="wa-message" class="wa-message" role="status" aria-live="polite">登録済み地点を読み込んでいます…</p>
 <section class="wa-card" aria-labelledby="wa-select-heading">
 <h2 id="wa-select-heading"><span>1</span> 地点を選ぶ</h2>
+<button id="wa-refresh-catalog" type="button" disabled>地点一覧を更新</button><p id="wa-catalog-update-status" class="wa-hint" role="status"></p>
 <p id="wa-catalog-status">登録済み地点の一覧を確認中</p>
 <label>MP番号・名前で探す<input id="wa-search" type="search" placeholder="例：513、イオン" autocomplete="off" disabled></label>
 <label>登録済みの乗り場<select id="wa-stop" disabled><option value="">地点を選んでください</option></select></label>
@@ -57,7 +59,7 @@
 <button id="wa-reload" type="button">このMPの保存済み記録を読み直す</button>
 <p class="wa-hint">保存後に別の地点を選べます。ブラウザーの記録を消す前や、端末を替える前にはJSONの控えも保存してください。</p>
 <details><summary>記録ファイルを保存・読込み</summary><button id="wa-export" type="button">範囲を再編集する専用JSONを保存</button><button id="wa-export-pc" type="button">PCの現地台帳へ渡すJSONを保存</button><p class="wa-hint">専用JSONはこの画面で再編集する控えです。PC用JSONは本体の「現地資料の登録」から追加してください。ダウンロード後は端末のファイルで保存を確かめてください。</p></details>
-<details><summary>一般公開について</summary><p>この画面での端末保存は一般公開ではありません。公開時は、写真の写り込みと掲載条件、確認記録を見直します。</p><ol><li>「範囲を再編集する専用JSONを保存」でファイルを用意します。</li><li>管理者用の公開作成画面にサインインし、JSONを読み込んで対象MPと写真・範囲を確認します。</li><li>管理者が公開登録のボタンを押した記録だけが公開されます。</li></ol><p id="wa-public-status" class="wa-hint">地点を選び、専用JSONを保存してから管理者用画面で読み込みます。管理者のサインインが必要です。リンクを開くだけでは公開されません。</p><a id="wa-public-link" target="_blank" rel="noopener" hidden>管理者用の公開作成画面を開く（別タブ）</a></details>
+<details><summary>一般公開について</summary><p>この画面での端末保存は一般公開ではありません。公開時は、写真の写り込みと掲載条件、確認記録を見直します。</p><ol id="wa-public-instructions"><li>「範囲を再編集する専用JSONを保存」でファイルを用意します。</li><li>管理者用の公開作成画面にサインインし、JSONを読み込んで対象MPと写真・範囲を確認します。</li><li>管理者が公開登録のボタンを押した記録だけが公開されます。</li></ol><p id="wa-public-status" class="wa-hint">地点を選び、専用JSONを保存してから管理者用画面で読み込みます。管理者のサインインが必要です。リンクを開くだけでは公開されません。</p><a id="wa-public-link" target="_blank" rel="noopener" hidden>管理者用の公開作成画面を開く（別タブ）</a></details>
 </section>
 <section class="wa-card" aria-labelledby="wa-import-heading"><h2 id="wa-import-heading">専用JSONから再開する</h2><label class="wa-file-button">記録JSONを選ぶ<input id="wa-import" type="file" accept=".json,application/json" disabled></label><p class="wa-hint">読込みだけでは端末の保存済み記録を変更しません。内容を確認してから端末保存してください。</p></section>
 </main>

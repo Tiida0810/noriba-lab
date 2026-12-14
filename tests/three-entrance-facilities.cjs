@@ -22,14 +22,17 @@ async function harness(options={}) {
     async fire(name){for(const fn of this.handlers[name]||[])await fn({target:this});await settle();}
     focus(){document.activeElement=this;}
     scrollIntoView(){}
+    showModal(){this.open=true;}
+    close(){this.open=false;}
     set textContent(value){this._text=String(value);this.children=[];}
     get textContent(){return this._text+this.children.map(item=>typeof item==='object'?item.textContent:String(item)).join('');}
   }
   const host=new Element('div');
   document={createElement:tag=>new Element(tag),getElementById:id=>nodes.find(node=>node.id===id)||null,addEventListener(){}};
+  document.body=new Element('body');
   const realGuide={...guide,init:async()=>true,refresh:async()=>true,setMapSelection:value=>calls.push({kind:'selection',value:clone(value)}),showStop:(id)=>calls.push({kind:'photo',id})};
-  const planner={getRegionSummary:()=>({key:settings.region}),setRegion:async key=>{calls.push({kind:'region',key});if(settings.refuseRegion)return false;settings.region=key;return true;},expansion:{action:async(action,value)=>{calls.push({kind:action,value:clone(value)});return {ok:true};}},publicWaitingMap:{refresh(){calls.push({kind:'refresh'});}}};
-  const window={document,LandmarkGuide:realGuide,addEventListener(){},setTimeout,clearTimeout,fetch:async()=>({ok:!settings.failFetch,status:settings.failFetch?503:200,headers:{get:()=>null},text:async()=>JSON.stringify(catalog)})};
+  const planner={getRegionSummary:()=>({key:settings.region}),setRegion:async key=>{calls.push({kind:'region',key});if(settings.refuseRegion)return false;settings.region=key;return true;},expansion:{getRegion:()=>settings.localRegion,action:async(action,value)=>{calls.push({kind:action,value:clone(value)});return {ok:true};}},fieldRegistry:{getState:()=>({records:settings.records||[]}),getStatus:()=>({revision:settings.registryRevision||0})},publicWaitingMap:{refresh(){calls.push({kind:'refresh'});}}};
+  const window={document,MPFieldRegistry:require('../field/mp-field-registry.js'),LandmarkGuide:realGuide,addEventListener(){},setTimeout,clearTimeout,fetch:async()=>({ok:!settings.failFetch,status:settings.failFetch?503:200,headers:{get:()=>null},text:async()=>JSON.stringify(catalog)})};
   const context=vm.createContext({window,module:{exports:{}},TextEncoder,AbortController,console});vm.runInContext(source,context);
   const api=window.NoribaFacilities;await api.init(planner,{host});
   const find=(attribute,value)=>{const visit=node=>node.attrs[attribute]===value?node:node.children.filter(x=>x&&typeof x==='object').map(visit).find(Boolean);return visit(host);};
@@ -100,4 +103,56 @@ test('a refused municipality change does not focus the map into a different curr
 test('catalog load failure exposes retry and successful retry recovers the complete catalog',async()=>{
   const h=await harness({failFetch:true});assert.equal(h.api.getState().loaded,false);assert.equal(h.get('nf-retry').hidden,false);assert.equal(h.get('nf-search').disabled,true);
   h.settings.failFetch=false;await h.get('nf-retry').fire('click');assert.equal(h.api.getState().loaded,true);assert.equal(h.api.getState().photoCount,427);assert.equal(h.get('nf-retry').hidden,true);
+});
+
+test('local photo matching never borrows another municipality or an unidentified service with the same MP number',()=>{
+  const region={key:'local_test',label:'試験市',datasetSignature:'dataset-a',facilities:[],stops:[{id:'238',name:'市役所前',lat:35,lon:139}]};
+  const records=[
+    {municipality:'中間市',service:'のるーとなかま',mpId:'238',name:'中間小学校',photo:{url:'https://example.test/nakama.jpg'}},
+    {municipality:'試験市',service:'市内線',mpId:'238',name:'市役所前',lat:35,lon:139,photo:{url:'https://example.test/local.jpg'}},
+    {municipality:'試験市',service:'市内線',mpId:'238',name:'旧案',planLink:{municipalityKey:'other_project',sourceMPId:'238'},photo:{url:'https://example.test/other.jpg'}}
+  ];
+  const result=model.localCatalog(region,records);
+  assert.equal(result.stops.length,2);assert.equal(result.stops[0].photos.length,0);
+  assert.equal(result.stops[1].displayId,'238');assert.equal(result.stops[1].service,'市内線');assert.deepEqual(result.stops[1].photos,[records[1].photo]);
+  assert.equal(result.stops.some(s=>s.photos.some(p=>/nakama|other/.test(p.url))),false);
+});
+
+test('explicit service and region-bound plan links resolve photos without mutating the source data',()=>{
+  const region={key:'local_test',label:'試験市',datasetSignature:'dataset-a',facilities:[{id:'school',name:'試験小学校',category:'小学校',lat:35,lon:139}],stops:[{id:'A',service:'市内線',name:'学校前',lat:35,lon:139},{id:'B',name:'新候補',lat:35.001,lon:139}]};
+  const records=[{municipality:'試験市',service:'市内線',mpId:'A',photo:{url:'https://example.test/a.jpg'}},{municipality:'試験市',service:'検討案',mpId:'custom-B',photo:{url:'https://example.test/b.jpg'},planLink:{municipalityKey:'local_test',datasetSignature:'dataset-a',sourceMPId:'B'}}];
+  const before=JSON.stringify({region,records}),result=model.localCatalog(region,records);
+  assert.equal(result.stops.length,2);assert.deepEqual(result.stops.map(s=>s.photos[0].url),['https://example.test/a.jpg','https://example.test/b.jpg']);assert.equal(JSON.stringify({region,records}),before);
+});
+
+test('archived and computed prototype records never become local guide stops or photo matches',()=>{
+  const region={key:'local_test',label:'試験市',service:'市内線',stops:[{id:'A',name:'学校前',lat:35,lon:139}]};
+  const base={municipality:'試験市',service:'市内線',mpId:'A',name:'写真のある記録',photo:{url:'https://example.test/hidden.jpg'}};
+  const result=model.localCatalog(region,[{...base,active:false},{...base,archived:true},{...base,prototype:true},{...base,planLink:{municipalityKey:'local_test',sourceMPId:'A',prototype:true}}]);
+  assert.equal(result.stops.length,1);assert.equal(result.stops[0].photos.length,0);assert.equal(result.separateLedgerCount,0);
+});
+
+test('local facility selection focuses the selected region and cannot switch back to Nakama',async()=>{
+  const h=await harness({region:'local_test',localRegion:{key:'local_test',label:'試験市',facilities:[{id:'school',name:'試験小学校',category:'小学校',lat:35,lon:139}],stops:[{id:'238',name:'学校前',lat:35.001,lon:139}]}});
+  h.api.setActive(true,{regionKey:'local_test'});
+  assert.equal(h.api.getState().regionKey,'local_test');assert.equal(h.api.getState().photoCount,0);
+  await h.find('data-nf-facility','school').fire('click');
+  assert(h.calls.some(c=>c.kind==='fitBounds'));assert.equal(h.calls.some(c=>c.kind==='region'||c.kind==='photo'),false);
+  assert.match(h.get('nf-selection').textContent,/対応する登録写真はありません/);
+  assert.equal(h.get('nf-selection').textContent.includes('中間小学校'),false);
+});
+
+test('an imported region without facilities opens stop search and explains an empty catalog',async()=>{
+  const h=await harness({region:'local_empty',localRegion:{key:'local_empty',label:'空の試験地域',facilities:[],stops:[]}});
+  h.api.setActive(true,{regionKey:'local_empty'});
+  assert.equal(h.api.getState().mode,'stops');assert.equal(h.api.getState().stopCount,0);assert.match(h.get('nf-search').placeholder,/MP番号/);
+  assert.match(h.host.textContent,/配置案の作成/);assert.equal(h.calls.some(c=>c.kind==='region'),false);
+});
+
+test('local photo dialog shows only its service-matched ledger photo and closes when leaving the task',async()=>{
+  const h=await harness({region:'local_test',localRegion:{key:'local_test',label:'試験市',facilities:[],stops:[{id:'238',name:'学校前',service:'市内線',lat:35,lon:139}]},records:[{municipality:'試験市',service:'市内線',mpId:'238',name:'学校前',photo:{url:'https://example.test/correct.jpg'}},{municipality:'中間市',service:'のるーとなかま',mpId:'238',name:'中間小学校',photo:{url:'https://example.test/wrong.jpg'}}]});
+  h.api.setActive(true,{regionKey:'local_test'});await h.find('data-nf-stop','238').fire('click');await h.find('data-nf-photo','238').fire('click');
+  const dialog=h.nodes.find(n=>n.tagName==='dialog');assert(dialog.open);assert.match(dialog.textContent,/試験市.*市内線/);assert.equal(dialog.children.filter(n=>n.tagName==='figure').length,1);
+  assert.equal(dialog.children.find(n=>n.tagName==='figure').children[0].attrs.src,'https://example.test/correct.jpg');assert.equal(h.calls.some(c=>c.kind==='photo'),false);
+  h.api.setActive(false);assert.equal(dialog.open,false);
 });

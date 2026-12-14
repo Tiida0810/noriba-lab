@@ -17,14 +17,14 @@
   }
 
   function updatePublicLink(link, status, stop) {
-    const available = PUBLIC_REGISTRATION_READY && stop && typeof stop.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(stop.id);
+    const available = PUBLIC_REGISTRATION_READY && stop && !stop.regionKey && stop.municipality === '中間市' && ['のるーとなかま','のるーと中間'].includes(stop.service) && typeof stop.id === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(stop.id);
     link.hidden = !available;
     if (available) {
       link.href = PUBLIC_EDITOR + '?stop=' + encodeURIComponent(stop.id);
       status.textContent = 'MP ' + stop.id + ' の管理者用画面を別タブで開きます。サインイン後、保存した専用JSONを読み込み、内容を確認して公開登録してください。リンクを開くだけでは公開されません。';
     } else {
       link.removeAttribute('href');
-      status.textContent = '地点を選び、専用JSONを保存してから管理者用画面で読み込みます。管理者のサインインが必要です。';
+      status.textContent = stop?.regionKey ? 'この地域の記録は端末保存・専用JSON・現地台帳用JSONに保存できます。中間市専用の公開作成画面には送りません。' : '地点を選び、専用JSONを保存してから管理者用画面で読み込みます。管理者のサインインが必要です。';
     }
   }
 
@@ -44,6 +44,7 @@
   }
 
   function createSession({ model, store, stops, ask = () => false, onChange = () => {}, verifyPhoto = async () => {} }) {
+    const keyOf = stop => model.keyOfStop ? model.keyOfStop(stop) : stop.id;
     let state = { record: null, revision: 0, dirty: false, busy: false, storageWarning: '' };
     function emit(reason) { onChange(reason); }
     function idle() { if (state.busy) throw Error('処理が終わってから操作してください。'); }
@@ -59,7 +60,7 @@
       catch (error) { return { row: null, warning: error.message + ' 保存済み記録を確認できないため、新規の記録として編集中です。JSONの控えを保存できます。' }; }
     }
     async function select(id) {
-      idle(); const stop = stops.find(item => item.id === id);
+      idle(); const stop = stops.find(item => keyOf(item) === id);
       if (!stop) throw Error('登録済みの地点を選んでください。');
       if (!discard()) return false;
       return lock(async () => {
@@ -82,7 +83,7 @@
         const next = model.resetConfirmation ? model.resetConfirmation(state.record) : copy(state.record);
         const photo = { dataUrl: prepared.media.url, width: prepared.width, height: prepared.height };
         for (const key of ['name', 'mime', 'capturePosition', 'processingNote', 'sourceService']) if (prepared.media[key] !== undefined) photo[key] = copy(prepared.media[key]);
-        next.photo = model.normalizePhoto ? model.normalizePhoto(photo) : photo;
+        next.photo = model.normalizePhoto ? model.normalizePhoto(photo, state.record.stop) : photo;
         next.polygon = { points: [], closed: false, space: 'normalized-photo' };
         if (state.record.photo) { next.landmark = ''; next.description = ''; }
         next.photoDate = prepared.photoDate || ''; next.confirmation = 'unconfirmed'; next.confirmedBy = ''; next.confirmedAt = ''; next.confirmationSource = '';
@@ -99,7 +100,7 @@
         const saved = await store.save(record, state.revision);
         if (!saved || !Number.isSafeInteger(saved.revision) || saved.revision < 1) throw Error('保存の完了を確認できませんでした。編集内容は画面に残しています。');
         const normalized = model.validate(saved.record, stops);
-        if (normalized.stop.id !== record.stop.id) throw Error('保存結果のMPが一致しません。編集内容は画面に残しています。');
+        if (keyOf(normalized.stop) !== keyOf(record.stop)) throw Error('保存結果のMPが一致しません。編集内容は画面に残しています。');
         state = { ...state, record: normalized, revision: saved.revision, dirty: false, storageWarning: '' };
         return copy(saved);
       }, 'save');
@@ -109,7 +110,7 @@
       return lock(async () => {
         const text = await read(), record = model.parse ? model.parse(text, stops) : model.validate(JSON.parse(text), stops);
         await verifyPhoto(record.photo);
-        const loaded = await stored(record.stop.id);
+        const loaded = await stored(keyOf(record.stop));
         state = { ...state, record, revision: loaded.row ? loaded.row.revision : 0, dirty: true, storageWarning: loaded.warning };
         return true;
       }, 'import');
@@ -117,11 +118,14 @@
     return Object.freeze({ snapshot: () => copy(state), select, mutate, replacePhoto, save, importFrom, exportRecord, list: () => lock(() => store.list(), 'list') });
   }
 
-  let booted = false;
+  let booted = false, refreshActiveCatalog = async () => ({ok:false,reason:'not-ready'});
   async function init() {
     if (booted || !global.document) return;
     booted = true;
     const document = global.document, $ = id => document.getElementById(id), model = global.WaitingAreaModel;
+    const keyOf = stop => model.keyOfStop(stop);
+    const stopLabel = stop => 'MP ' + stop.id + ' ' + stop.name + (stop.regionKey ? ' ／ ' + stop.service : '');
+    let regionContext = null;
     let stops = [], session = null, selectedPoint = -1, overlayVisible = true, ready = false;
     let photoSources = null, photoToken = 0, photoLoading = false;
     const store = global.WaitingAreaStore.create();
@@ -141,15 +145,15 @@
     }
     function filteredStops() {
       const query = $('wa-search').value.trim().toLocaleLowerCase('ja-JP');
-      return stops.filter(stop => !query || (stop.id + ' ' + stop.name).toLocaleLowerCase('ja-JP').includes(query));
+      return stops.filter(stop => !query || (stop.id + ' ' + stop.name + ' ' + stop.service).toLocaleLowerCase('ja-JP').includes(query));
     }
     function renderCatalog() {
       const selected = session && session.snapshot().record, rows = filteredStops(), select = $('wa-stop');
       select.replaceChildren(element('option', { value: '' }, '地点を選んでください'));
-      if (selected && !rows.some(stop => stop.id === selected.stop.id)) select.append(element('option', { value: selected.stop.id }, '編集中：MP ' + selected.stop.id + ' ' + selected.stop.name));
-      for (const stop of rows) select.append(element('option', { value: stop.id }, 'MP ' + stop.id + ' ' + stop.name));
-      select.value = selected ? selected.stop.id : '';
-      $('wa-search-status').textContent = rows.length + '地点が該当。' + (selected && !rows.some(stop => stop.id === selected.stop.id) ? '編集中の地点は下に残しています。' : '');
+      if (selected && !rows.some(stop => keyOf(stop) === keyOf(selected.stop))) select.append(element('option', { value: keyOf(selected.stop) }, '編集中：' + stopLabel(selected.stop)));
+      for (const stop of rows) select.append(element('option', { value: keyOf(stop) }, stopLabel(stop)));
+      select.value = selected ? keyOf(selected.stop) : '';
+      $('wa-search-status').textContent = rows.length + '地点が該当。' + (selected && !rows.some(stop => keyOf(stop) === keyOf(selected.stop)) ? '編集中の地点は下に残しています。' : '');
     }
     function renderPolygon(record) {
       const svg = $('wa-overlay'); svg.replaceChildren();
@@ -186,7 +190,7 @@
       $('wa-editor').hidden = !record;
       updatePublicLink($('wa-public-link'), $('wa-public-status'), record && record.stop);
       if (!record) return;
-      $('wa-current').textContent = 'MP ' + record.stop.id + ' ' + record.stop.name;
+      $('wa-current').textContent = stopLabel(record.stop);
       const location = record.stop.referenceLocation;
       $('wa-position').textContent = '地点の参考位置：' + location.lat.toFixed(6) + ', ' + location.lon.toFixed(6) + '。写真上の範囲は測量座標ではありません。';
       $('wa-position-note').textContent = record.stop.positionNote || '';
@@ -218,9 +222,9 @@
     }
     async function refreshSaved() {
       try {
-        const rows = await session.list(), known = rows.filter(row => stops.some(stop => stop.id === row.id));
+        const rows = await session.list(), known = rows.filter(row => stops.some(stop => keyOf(stop) === (row.key || row.id)));
         $('wa-saved').replaceChildren(element('option', { value: '' }, '保存済み記録を選ぶ'));
-        for (const row of known.sort((a, b) => a.id.localeCompare(b.id, 'ja', { numeric: true }))) $('wa-saved').append(element('option', { value: row.id }, 'MP ' + row.id + ' ' + row.name));
+        for (const row of known.sort((a, b) => a.id.localeCompare(b.id, 'ja', { numeric: true }))) $('wa-saved').append(element('option', { value: row.key || row.id }, 'MP ' + row.id + ' ' + row.name + (regionContext ? ' ／ ' + row.service : '')));
         $('wa-stored-status').textContent = 'この端末に ' + rows.length + '地点を保存しています。' + (known.length < rows.length ? '現在の地点一覧にない記録は選択肢に含めていません。' : '');
       } catch (error) { $('wa-stored-status').textContent = error.message; }
     }
@@ -233,7 +237,7 @@
       $('wa-photos-status').textContent = 'MP ' + stop.id + ' の登録済み写真を確認しています…'; render();
       try {
         const result = await photoSources.list(stop);
-        if (token !== photoToken || session.snapshot().record.stop.id !== stop.id) return;
+        if (token !== photoToken || keyOf(session.snapshot().record.stop) !== keyOf(stop)) return;
         const photos = result.photos, warnings = result.warnings || [];
         $('wa-photos-status').textContent = photos.length ? 'MP ' + stop.id + ' の写真 ' + photos.length + '枚。使う写真を選んでください。' : warnings.length ? '確認できた保存先には、このMPの写真がありません。下の確認事項をご覧ください。' : 'このMPの公開写真・端末保存写真はありません。下から写真を選ぶか撮影できます。';
         if (warnings.length) { $('wa-photos-warning').textContent = warnings.join('\n'); $('wa-photos-warning').hidden = false; }
@@ -249,14 +253,14 @@
           img.addEventListener('error', () => { img.alt = '写真のプレビューを表示できません。'; });
           button.addEventListener('click', () => run(async () => {
             const current = session.snapshot();
-            if (photoLoading || token !== photoToken || !current.record || current.record.stop.id !== candidate.stopId) throw Error('現在のMPの写真一覧を更新してから選んでください。');
-            const changed = await session.replacePhoto(candidate, item => global.WaitingPhotoLoader.prepare(item));
+            if (photoLoading || token !== photoToken || !current.record || keyOf(current.record.stop) !== keyOf(stop)) throw Error('現在のMPの写真一覧を更新してから選んでください。');
+            const changed = await session.replacePhoto(candidate, item => global.WaitingPhotoLoader.prepare(item, { stop: current.record.stop }));
             if (changed) { say('MP ' + candidate.stopId + ' の登録済み写真を読み込みました。元の写真・台帳は変更していません。下の写真に範囲の候補を描いてください。' + (candidate.warning ? ' ' + candidate.warning : '')); $('wa-stage').scrollIntoView({ block: 'center', behavior: 'auto' }); }
           }));
           card.append(img, caption, button); $('wa-photo-choices').append(card);
         });
       } catch (error) {
-        if (token !== photoToken || session.snapshot().record.stop.id !== stop.id) return;
+        if (token !== photoToken || keyOf(session.snapshot().record.stop) !== keyOf(stop)) return;
         $('wa-photos-status').textContent = '登録済み写真を確認できませんでした。一覧を更新するか、端末のファイルから写真を選んでください。';
         $('wa-photos-warning').textContent = error.message; $('wa-photos-warning').hidden = false;
       } finally { if (token === photoToken) { photoLoading = false; render(); } }
@@ -264,7 +268,7 @@
     async function choose(id) {
       if (!id) { renderCatalog(); return; }
       const changed = await session.select(id); renderCatalog(); $('wa-saved').value = '';
-      if (changed) { const state = session.snapshot(); say(state.storageWarning || (state.revision ? 'MP ' + id + ' の保存済み記録を開きました。' : 'MP ' + id + ' を選びました。登録済み写真か新しい写真を選んでください。'), !!state.storageWarning); $('wa-current').scrollIntoView({ block: 'start', behavior: 'auto' }); $('wa-current').focus({ preventScroll: true }); await refreshPhotos(); }
+      if (changed) { const state = session.snapshot(); say(state.storageWarning || (state.revision ? stopLabel(state.record.stop) + ' の保存済み記録を開きました。' : stopLabel(state.record.stop) + ' を選びました。登録済み写真か新しい写真を選んでください。'), !!state.storageWarning); $('wa-current').scrollIntoView({ block: 'start', behavior: 'auto' }); $('wa-current').focus({ preventScroll: true }); await refreshPhotos(); }
     }
     function addPoint(point) {
       const state = session.snapshot(), record = state.record;
@@ -296,7 +300,7 @@
     for (const button of document.querySelectorAll('[data-wa-move]')) button.addEventListener('click', () => run(() => { const [dx, dy] = button.dataset.waMove.split(',').map(Number); geometry(record => { const p = record.polygon.points[selectedPoint]; if (!p) throw Error('調整する点を選んでください。'); record.polygon.points[selectedPoint] = { x: Math.max(0, Math.min(1, p.x + dx * .005)), y: Math.max(0, Math.min(1, p.y + dy * .005)) }; if (record.polygon.closed && !model.validPolygon(record.polygon.points)) throw Error('線が交差するため、その方向には動かせません。'); }); }));
     for (const key of FIELDS) $('wa-' + key).addEventListener('input', event => run(() => session.mutate(record => { record[key] = event.target.value; })));
     $('wa-save').addEventListener('click', () => run(async () => { const saved = await session.save(); say('MP ' + saved.record.stop.id + ' をこの端末に保存しました。一般公開はしていません。'); await refreshSaved(); }));
-    $('wa-reload').addEventListener('click', () => run(() => choose(session.snapshot().record.stop.id)));
+    $('wa-reload').addEventListener('click', () => run(() => choose(keyOf(session.snapshot().record.stop))));
     $('wa-export').addEventListener('click', () => run(() => { const record = session.exportRecord(); download(record, 'MP' + record.stop.id + '-待つ範囲.json'); say('専用JSONのダウンロードを開始しました。端末のファイルで保存を確認してください。端末保存の状態は変えていません。'); }));
     $('wa-export-pc').addEventListener('click', () => run(() => { const record = session.exportRecord(); download(model.toCapture(record), 'MP' + record.stop.id + '-現地台帳へ追加.json'); say('PC用JSONのダウンロードを開始しました。本体の「現地資料の登録」から追加してください。'); }));
     $('wa-import').addEventListener('change', event => { const file = event.target.files[0]; event.target.value = ''; if (!file) return; run(async () => { if (file.size > model.MAX_BYTES) throw Error('専用JSONは12MiB以内です。'); const changed = await session.importFrom(() => file.text()); if (changed) { renderCatalog(); say('MP ' + session.snapshot().record.stop.id + ' の記録を読み込みました。まだ端末には保存していません。内容を確認してください。'); $('wa-current').scrollIntoView({ block: 'start', behavior: 'auto' }); await refreshPhotos(); } }); });
@@ -306,22 +310,52 @@
     async function loadCatalog() {
       $('wa-retry').hidden = true; $('wa-retry').disabled = true;
       try {
-        const response = await global.fetch('../public-data/udc2026.json', { cache: 'no-store' });
-        if (!response.ok) throw Error('地点一覧を読み込めませんでした。接続を確認して再試行してください。');
-        const publicData = await response.json();
-        stops = model.catalog(publicData);
-        photoSources = global.WaitingPhotoSources.create({ publicData });
+        if(global.location?.search && new URLSearchParams(global.location.search).has('region') && !global.WaitingRegionContext)throw Error('地域の接続部品を読み込めません。本体から開き直してください。');
+        regionContext = global.WaitingRegionContext ? global.WaitingRegionContext.read() : null;
+        let publicData = null, contextWarning = '';
+        if (regionContext) {
+          try{regionContext=regionContext.withRecords(await global.WaitingPhotoSources.registeredRecords());}
+          catch(error){contextWarning='現地メモの保存先は確認できませんでした：'+error.message;}
+          stops = regionContext.stops.map(model.normalizeStop);
+          photoSources = global.WaitingPhotoSources.create({ allowRegional: true, getRecords: regionContext.getRecords });
+          $('wa-search').placeholder = '番号・乗り場名・サービス名';
+          for(const link of document.querySelectorAll('footer a'))if(link.getAttribute('href')?.startsWith('index.html'))link.href = 'index.html?from=workspace&region=' + encodeURIComponent(regionContext.regionKey);
+          const instructions = $('wa-public-instructions'); if(instructions)instructions.hidden = true;
+        } else {
+          const response = await global.fetch('../public-data/udc2026.json', { cache: 'no-store' });
+          if (!response.ok) throw Error('地点一覧を読み込めませんでした。接続を確認して再試行してください。');
+          publicData = await response.json();
+          stops = model.catalog(publicData);
+          photoSources = global.WaitingPhotoSources.create({ publicData });
+        }
         session = createSession({ model, store, stops, ask: message => global.confirm(message), verifyPhoto, onChange: reason => { if (['select', 'photo', 'import'].includes(reason)) { selectedPoint = -1; overlayVisible = true; } if (['select', 'photo', 'import', 'save'].includes(reason)) closeAdjustment(); render(); } });
         ready = true; renderCatalog(); render();
-        $('wa-catalog-status').textContent = catalogSummary(publicData, stops);
-        say('記録を作る地点を選んでください。番号は初期選択していません。');
-        await refreshSaved();
-      } catch (error) { say(error.message || '地点一覧を読み込めませんでした。', true); $('wa-retry').hidden = false; $('wa-retry').disabled = false; }
+        $('wa-catalog-status').textContent = regionContext ? regionContext.label + ' ／ 登録済み ' + stops.length + '地点。サービス別に選び、この端末の登録写真で範囲を作れます。' + (regionContext.excludedPositionCount ? ' 座標未登録の台帳 '+regionContext.excludedPositionCount+'地点は対象外です。' : '') : catalogSummary(publicData, stops);
+        say('記録を作る地点を選んでください。番号は初期選択していません。' + contextWarning, !!contextWarning);
+        await refreshSaved();return true;
+      } catch (error) { say(error.message || '地点一覧を読み込めませんでした。', true); $('wa-retry').hidden = false; $('wa-retry').disabled = false;return false; }
     }
+    refreshActiveCatalog = async (options = {}) => {
+      const state=session?.snapshot();
+      if(!session||!ready||state?.busy||photoLoading)return {ok:false,reason:'busy',preserved:true};
+      if(state.dirty&&options.preserveDraft){
+        $('wa-catalog-update-status').textContent='編集中の範囲を保ったため、地点一覧の更新は保留しています。保存後に「地点一覧を更新」を押してください。';
+        return {ok:false,reason:'unsaved',preserved:true};
+      }
+      if(state.dirty&&!global.confirm('編集中の範囲はまだ保存していません。未保存の変更を破棄して地点一覧を更新しますか？'))return {ok:false,reason:'cancelled',preserved:true};
+      const selected=state.record?keyOf(state.record.stop):null;
+      ready=false;render();
+      const loaded=await loadCatalog();
+      if(loaded&&selected&&stops.some(stop=>keyOf(stop)===selected))await choose(selected);
+      if(!loaded){ready=!!session;render();}
+      $('wa-catalog-update-status').textContent=loaded?'現在の地域・現地台帳から地点一覧を更新しました。':'一覧を更新できませんでした。表示中の記録を確認してください。';
+      return {ok:loaded,updated:loaded,reason:loaded?'updated':'load-failed'};
+    };
+    $('wa-refresh-catalog').addEventListener('click', () => run(()=>refreshActiveCatalog()));
     $('wa-retry').addEventListener('click', () => run(loadCatalog));
     await loadCatalog();
   }
-  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, catalogSummary, init });
+  const api = Object.freeze({ createSession, bindPhotoStage, updatePublicLink, catalogSummary, init, refreshCatalog: options => refreshActiveCatalog(options) });
   global.WaitingAreaUI = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (global.document) { if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', init, { once: true }); else init(); }

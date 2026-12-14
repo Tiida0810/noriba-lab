@@ -187,7 +187,7 @@ async function presentationHarness(){
   async function importText(text){get('wa-import').files=[{size:Buffer.byteLength(text),text:async()=>text}];await get('wa-import').fire('change');}
   const markers=()=>get('wa-overlay').children.filter(n=>['circle','text'].includes(n.tagName));
   const polygon=()=>get('wa-overlay').children.filter(n=>n.tagName==='polygon').map(n=>n.attributes.points);
-  await choose('625');return {get,storage,moves,document,choose,open,importText,markers,polygon,setConfirm:value=>{confirmation=value;},setPrepare:value=>{prepare=value;}};
+  await choose('625');return {api:ctx.WaitingAreaUI,get,storage,moves,document,choose,open,importText,markers,polygon,setConfirm:value=>{confirmation=value;},setPrepare:value=>{prepare=value;}};
 }
 
 test('closed-photo markers appear only while adjustment is open; async toggles preserve data and focus',async()=>{
@@ -242,4 +242,13 @@ test('moving a selected point still clears old confirmation; closing controls pr
   await h.get('wa-points').children[0].fire('click');await h.moves[2].fire('click');
   const moved=h.polygon();assert.notDeepEqual(moved,original);assert.equal(h.get('wa-confirmation').value,'unconfirmed');assert.equal(h.get('wa-confirmedBy').value,'');assert.equal(h.get('wa-adjust').open,true);assert.equal(h.markers().length,8);
   await h.open(false);assert.equal(h.markers().length,0);assert.deepEqual(h.polygon(),moved);assert.match(h.get('wa-save-state').textContent,/未保存/);
+});
+
+test('catalog refresh defers while a waiting area is unsaved and preserves the saved selection on explicit refresh',async()=>{
+  const h=await presentationHarness();h.get('wa-landmark').value='消さない未保存メモ';await h.get('wa-landmark').fire('input');
+  const shape=h.polygon(),result=await h.api.refreshCatalog({preserveDraft:true});
+  assert.equal(result.ok,false);assert.equal(result.reason,'unsaved');assert.equal(h.get('wa-landmark').value,'消さない未保存メモ');assert.deepEqual(h.polygon(),shape);assert.match(h.get('wa-catalog-update-status').textContent,/保留/);
+  h.setConfirm(false);await h.get('wa-refresh-catalog').fire('click');assert.equal(h.get('wa-landmark').value,'消さない未保存メモ');
+  await h.get('wa-save').fire('click');const refreshed=await h.api.refreshCatalog({preserveDraft:true});
+  assert.equal(refreshed.ok,true);assert.equal(h.get('wa-stop').value,'625');assert.equal(h.get('wa-landmark').value,'消さない未保存メモ');assert.deepEqual(h.polygon(),shape);
 });

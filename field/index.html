@@ -8,12 +8,13 @@
 <title>現地のりばメモ｜のりば設計室</title>
 <link rel="stylesheet" href="field-capture-ui.css?v=edbfd29ef4e8">
 <script src="mp-field-registry.js?v=b4c4abf6f8cd" defer></script>
-<script src="field-capture-model.js?v=28a59ebd5d20" defer></script>
+<script src="field-capture-model.js?v=regional-20261214" defer></script>
 <script src="field-capture-store.js" defer></script>
 <script src="field-capture-photo.js" defer></script>
 <script src="field-stop-catalog.js?v=8.29.7" defer></script>
 <script src="field-stop-catalog-store.js?v=cb504f0e11fc" defer></script>
-<script src="field-capture-ui.js?v=8.29.7" defer></script>
+<script src="waiting-region-context.js?v=region1" defer></script>
+<script src="field-capture-ui.js?v=regional-20261214" defer></script>
 <link rel="stylesheet" href="expansion-field.css?v=8.26.0">
 <script src="expansion-field.js?v=a7ad1de41640" defer></script>
 </head>
@@ -69,15 +70,16 @@
 
 <section id="view-stops" hidden aria-labelledby="stops-title">
 <div class="section-head"><h2 id="stops-title">停留所を選ぶ</h2><button type="button" id="close-stop-picker" class="quiet">撮影・入力へ戻る</button></div>
-<p>公開案内に収録した中間市のMP、またはPCで登録した停留所を名前や番号から選べます。写真・気づき・確認日は入力中の内容を保ちます。</p>
+<p id="stop-catalog-intro">公開案内に収録した中間市のMP、またはPCで登録した停留所を名前や番号から選べます。写真・気づき・確認日は入力中の内容を保ちます。</p>
 <button type="button" id="load-public-stop-catalog" class="primary" data-lock>中間市の登録済み一覧を読み込む</button>
-<p class="hint">初回もファイルを用意せずに選べます。取込内容を確認して「この一覧を使う」で保存します。位置は受領資料の参考情報で、乗降場所・入口・安全性の現地確認とは別です。</p>
+<p id="stop-catalog-public-hint" class="hint">初回もファイルを用意せずに選べます。取込内容を確認して「この一覧を使う」で保存します。位置は受領資料の参考情報で、乗降場所・入口・安全性の現地確認とは別です。</p>
 <details id="stop-catalog-help" open><summary>PCの停留所一覧を読み込む</summary>
 <p class="hint">PCの「現地資料の登録／現地の写真と動画」で「スマホ用の停留所一覧を保存」を押し、そのファイルをスマホへ渡します。写真や過去の観察メモは含みません。</p>
 <label class="button" for="stop-catalog-file">停留所一覧のファイルを選ぶ<input id="stop-catalog-file" class="file-hidden" type="file" accept=".json,application/json"></label>
 <button type="button" id="reload-stop-catalog" class="quiet" data-lock>保存済みの一覧を読み直す</button>
 <div id="stop-catalog-preview" class="notice" hidden><p id="stop-catalog-preview-summary"></p><p class="hint">停留所の一覧だけを入れ替えます。仮登録・本登録の写真やメモは変わりません。</p><div class="actions"><button type="button" id="confirm-stop-catalog" class="primary" data-lock>この一覧を使う</button><button type="button" id="cancel-stop-catalog">やめる</button></div></div>
 </details>
+<button type="button" id="refresh-regional-catalog" class="quiet" hidden>地域の地点一覧を更新</button><p id="regional-catalog-update-status" class="hint" role="status"></p>
 <p id="stop-catalog-status" class="status" role="status" aria-live="polite">停留所一覧を読み込んでいません。</p>
 <div class="identity-fields stop-filters"><label class="field">自治体で絞る<select id="stop-city"><option value="">すべての自治体</option></select></label><label class="field">サービスで絞る<select id="stop-service"><option value="">すべてのサービス</option></select></label></div>
 <label class="field">停留所の名前・番号で探す<input id="stop-search" type="search" autocomplete="off" placeholder="例：511、公園、宇美駅"></label>

@@ -3,7 +3,7 @@
   const copy=value=>JSON.parse(JSON.stringify(value));
   const text=value=>typeof value==='string'?value.trim():'';
   const service=value=>['のるーとなかま','のるーと中間'].includes(text(value));
-  function sameStop(row,stop){return row&&text(row.municipality)==='中間市'&&service(row.service)&&String(row.mpId??row.id??'').trim()===stop.id;}
+  function sameStop(row,stop){return row&&text(row.municipality)===stop.municipality&&(stop.municipality==='中間市'&&service(stop.service)?service(row.service):text(row.service)===stop.service)&&String(row.mpId??row.id??'').trim()===stop.id;}
   function validDay(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;}
   function photoDay(photo,warn){
     const values=[];
@@ -56,15 +56,23 @@
       };
     });
   }
+  async function registeredRecords(options={}){
+    const factory=options.indexedDB===undefined?global.indexedDB:options.indexedDB;
+    const raw=await readExisting(factory,'field-capture-1','collections',['main']);
+    if(raw===undefined)return [];
+    const model=global.FieldCaptureModel;if(!model)throw Error('現地メモの検証部品を読み込めません。');
+    return model.validateBundle(raw).entries.filter(entry=>entry.status==='registered'&&!skipReason(entry)).map(entry=>copy(entry.fields));
+  }
   function create(options={}){
     const publicData=options.publicData,factory=options.indexedDB===undefined?global.indexedDB:options.indexedDB;
     async function list(input){
       const photos=[],warnings=[],seen=new Map();
       const warn=message=>{if(!warnings.includes(message))warnings.push(message);};
       const stop={municipality:text(input?.municipality),service:text(input?.service),id:String(input?.id??'').trim()};
-      if(stop.municipality!=='中間市'||!service(stop.service)||!/^\d{3}$/.test(stop.id)){warn('中間市の登録済みMPを選んでから写真を読み込んでください。');return {photos,warnings};}
-      const publicPattern=new RegExp('^public-data/photos/'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
-      const relativePattern=new RegExp('^\\.\\./public-data/photos/'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
+      if(options.allowRegional ? !stop.municipality||!stop.service||!stop.id : stop.municipality!=='中間市'||!service(stop.service)||!/^\d{3}$/.test(stop.id)){warn('中間市の登録済みMPを選んでから写真を読み込んでください。');return {photos,warnings};}
+      const escapedId=stop.id.replace(/[.*+?^{}()|[\]\\$]/g,'\\$&');
+      const publicPattern=new RegExp('^public-data/photos/'+escapedId+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
+      const relativePattern=new RegExp('^\\.\\./public-data/photos/'+escapedId+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
       function urlFor(raw,source){
         if(typeof raw!=='string'||/[\u0000-\u0020\u007f]/.test(raw))throw Error('写真URLの形式を確認できません。');
         if(source==='public'){
@@ -75,11 +83,12 @@
           if(!global.MPFieldRegistry?.safeMediaURL)throw Error('写真の検証部品を読み込めません。');
           return global.MPFieldRegistry.safeMediaURL(raw,'photo');
         }
+        if(options.allowRegional)throw Error('この地域の写真は現地台帳内の画像データを使ってください。中間市の公開写真パスでは結び付けません。');
         if(publicPattern.test(raw))return '../'+raw;
         if(relativePattern.test(raw))return raw;
         let value,base;
         try{base=new URL('../public-data/photos/',global.location.href);value=new URL(raw,global.location.href);}catch(_){throw Error('同じサイトの公開写真パスを確認できません。');}
-        const file=new RegExp('^'+stop.id+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
+        const file=new RegExp('^'+escapedId+'(?:-[0-9]+)?\\.(jpg|jpeg|png|webp)$','i');
         if(!['https:','http:'].includes(value.protocol)||value.origin!==base.origin||value.username||value.password||value.search||value.hash||!value.pathname.startsWith(base.pathname)||!file.test(value.pathname.slice(base.pathname.length)))throw Error('外部URLや対応外の写真パスは自動読込しません。写真ファイルを選んでください。');
         return '../public-data/photos/'+value.pathname.slice(base.pathname.length);
       }
@@ -100,7 +109,7 @@
           const url=urlFor(photo.url,source),name=text(photo.name)||text(photo.caption)||'MP'+stop.id+'の登録写真';
           const role=['primary','additional'].includes(photo.role)?photo.role:sourceRole;
           const candidate={id,stopId:stop.id,url,name,sourceLabel,role,warning,photoDate:photoDay(photo,message=>warn(sourceLabel+'：'+message)),media:mediaFor(photo,url,name)};
-          if(source==='local'&&service(sourceService))candidate.media.sourceService=text(sourceService);
+          if(source==='local'&&(options.allowRegional?text(sourceService)===stop.service:service(sourceService)))candidate.media.sourceService=text(sourceService);
           const key=(candidate.media.sourceService||'public')+'\n'+url;
           let previous=seen.get(key);
           if(source==='public'){
@@ -128,6 +137,10 @@
         if(row.additionalPhotos!==undefined&&!Array.isArray(row.additionalPhotos)){warn(label+'：追加写真の形式を読み取れません。');return;}
         (row.additionalPhotos||[]).forEach((photo,index)=>add(photo,photoLabel,source,prefix+'-'+(index+1),sourceService,'additional',warning));
       }
+      if(options.getRecords){
+        try{const records=await options.getRecords();if(!Array.isArray(records))throw Error('台帳形式を確認してください。');records.forEach((row,i)=>recordPhotos(row,'本体の現地台帳（作業中）','local','parent-'+i));}
+        catch(error){warn('本体の現地台帳：'+error.message);}
+      }
       const results=await Promise.allSettled([
         readExisting(factory,'mp-field-registry-1','workspaces',['main-v2','main']),
         readExisting(factory,'field-capture-1','collections',['main'])
@@ -149,6 +162,7 @@
           });
         }
       });
+      if(options.allowRegional) return {photos,warnings};
       if(!publicData||publicData.schemaVersion!==1||!Array.isArray(publicData.stops))warn('公開写真一覧の形式を読み取れません。');
       else publicData.stops.forEach((row,i)=>{
         if(String(row?.id??'')!==stop.id)return;
@@ -162,5 +176,5 @@
     }
     return Object.freeze({list});
   }
-  const api=Object.freeze({version:'1.0.0',create});global.WaitingPhotoSources=api;if(typeof module==='object'&&module.exports)module.exports=api;
+  const api=Object.freeze({version:'1.0.0',create,registeredRecords});global.WaitingPhotoSources=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

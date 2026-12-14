@@ -1,6 +1,6 @@
 (function(global){
   'use strict';
-  const PROFILES=Object.freeze(['learning','regional','nakama']);
+  const PROFILES=Object.freeze(['learning','regional','nakama','local']);
   const FORMAT='noriba-workspace-sessions',VERSION=1,MAX_STORAGE_CHARS=2*1024*1024;
   const copy=value=>JSON.parse(JSON.stringify(value));
   function create(adapter){
@@ -24,7 +24,7 @@
     function capture(){return copy(adapter.capture());}
     async function switchProfile(next){
       if(recoveryRequired)return fail(Error('保持している入口別作業を保存し、新しい画面で開いてください。'));
-      if(!PROFILES.includes(next))return fail(Error('学習・地域交通の検討・中間市担当のいずれかを選んでください。'));
+      if(!PROFILES.includes(next))return fail(Error('作業する目的を入口から選んでください。'));
       if(switching)return fail(Error('入口の作業を切り替えています。完了までお待ちください。'));
       if(next===profile)return {ok:true,profile,unchanged:true};
       let previous;
@@ -59,29 +59,35 @@
         storage().setItem(storageKey,text);lastSavedAt=archive.savedAt;lastError='';notify();return {ok:true,savedAt:lastSavedAt,characters:text.length};
       }catch(error){return fail(error);}
     }
-    function validateArchive(raw){
+    function validateEnvelope(raw){
       if(!raw||raw.format!==FORMAT||raw.version!==VERSION||raw.datasetId!==(adapter.datasetId||'')||!PROFILES.includes(raw.activeProfile)||!raw.profiles||Array.isArray(raw.profiles)||!raw.profiles[raw.activeProfile]||Object.keys(raw.profiles).some(k=>!PROFILES.includes(k)))throw Error('このアプリのデータ版に対応する入口別作業を選んでください。');
-      const archive=copy(raw);
+      return copy(raw);
+    }
+    function validateArchive(raw){
+      const archive=validateEnvelope(raw);
       for(const value of Object.values(archive.profiles)){if(adapter.validateSnapshot)adapter.validateSnapshot(value);else if(!value||typeof value!=='object')throw Error('入口別の作業内容を確認してください。');}
       return archive;
     }
-    async function restoreSnapshot(raw){
+    async function restoreSnapshot(raw,options={}){
       if(switching)return fail(Error('入口の切替が終わってから開いてください。'));
       if(used||Object.keys(profiles).length||adapter.isPristine&& !adapter.isPristine())return fail(Error('このページで始めた作業があります。入口別作業ファイルを保存し、新しく開いた画面で復元してください。'));
-      let archive,previous;
-      try{adapter.assertReady();archive=validateArchive(raw);previous=capture();}catch(error){return fail(error);}
+      let archive,previous,prepared=null;
+      try{adapter.assertReady();archive=options.prepare?validateEnvelope(raw):validateArchive(raw);previous=capture();}catch(error){return fail(error);}
       const previousProfile=profile;switching=true;lastError='';notify();
       try{
         if(adapter.begin)adapter.begin();
+        if(options.prepare){prepared=await options.prepare();archive=validateArchive(archive);}
         if(adapter.prepareArchive)await adapter.prepareArchive(archive);
         await adapter.restore(copy(archive.profiles[archive.activeProfile]));
+        if(prepared&&prepared.commit)await prepared.commit();
         startupBackup=previous;profiles=Object.assign(Object.create(null),archive.profiles);profile=archive.activeProfile;used=true;lastSavedAt=archive.savedAt||null;
         return {ok:true,profile,restored:true};
       }catch(error){
-        let rollbackError=null;try{await adapter.restore(copy(previous));}catch(rollback){rollbackError=rollback;}
+        let rollbackError=null,preparationError=null;try{await adapter.restore(copy(previous));}catch(rollback){rollbackError=rollback;}
+        if(prepared&&prepared.rollback&&!rollbackError){try{await prepared.rollback();}catch(rollback){preparationError=rollback;}}
         profile=previousProfile;recoveryRequired=!!rollbackError;
         if(rollbackError){profiles[previousProfile]=previous;startupBackup=previous;}
-        return fail(Error(reason(error)+(rollbackError?' 元の作業を画面へ戻せませんでした。正常な入口別作業を保持しています。保存して新しい画面で開いてください。':'')));
+        return fail(Error(reason(error)+(rollbackError?' 元の作業を画面へ戻せませんでした。正常な入口別作業を保持しています。保存して新しい画面で開いてください。':preparationError?' 元の作業は保持していますが、復元用に追加した一部の地域資料を取り消せませんでした。':'')));
       }finally{switching=false;if(adapter.end)adapter.end();notify();}
     }
     async function restorePersisted(){

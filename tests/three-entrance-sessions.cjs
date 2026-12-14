@@ -43,7 +43,16 @@ test('three profiles retain current and other-region works, history, saved finge
   await h.controller.switchProfile('regional');assert.deepEqual(h.current(),regional);
   await h.controller.switchProfile('learning');assert.deepEqual(h.current(),learning);
   await h.controller.switchProfile('nakama');assert.deepEqual(h.current(),nakama);
-  assert.deepEqual(h.controller.getState().profiles.map(row=>row.id),['learning','regional','nakama']);
+  assert.deepEqual(h.controller.getState().profiles.map(row=>row.id),['learning','regional','nakama','local']);
+});
+
+test('new-region work is separate from Nakama and regional research and restores with its archive',async()=>{
+  const h=harness();await h.controller.switchProfile('nakama');const nakama=clone(h.current());
+  await h.controller.switchProfile('local');h.current().current.municipalityKey='local_test';h.current().current.scenarios[0].label='new municipality';
+  const local=clone(h.current());await h.controller.switchProfile('regional');await h.controller.switchProfile('local');assert.deepEqual(h.current(),local);
+  await h.controller.switchProfile('nakama');assert.deepEqual(h.current(),nakama);
+  const archive=h.controller.exportSnapshot(),restored=harness();assert.equal((await restored.controller.restoreSnapshot(archive)).ok,true);
+  await restored.controller.switchProfile('local');assert.deepEqual(restored.current(),local);
 });
 
 test('snapshots crossing the adapter and exported archives have no mutable aliases',async()=>{

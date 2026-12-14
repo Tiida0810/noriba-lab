@@ -130,7 +130,20 @@
       ])
     ]}
   ];
-  const api={version:1,profiles,getProfile:id=>profiles.find(p=>p.id===id),getTask:id=>profiles.flatMap(p=>p.categories.flatMap(c=>c.tasks)).find(t=>t.id===id)};
+  // The fourth entrance is an onboarding action. Imported-region work has its
+  // own session, but is resumed through that entrance rather than a fifth card.
+  const localCategories=profiles.find(p=>p.id==='nakama').categories.map(group=>({
+    ...group,id:group.id.replace(/^N/,'D'),
+    ...(group.defaultTask?{defaultTask:group.defaultTask.replace(/^N/,'D')}:{}),
+    tasks:group.tasks.map(item=>({...item,id:item.id.replace(/^N/,'D'),fieldTask:item.id}))
+  }));
+  const baseline=localCategories.flatMap(group=>group.tasks).find(item=>item.id==='D4-baseline');
+  Object.assign(baseline,{label:'取り込んだ停留所の配置を確認する',route:'map',selector:'#learning-map-slot',kind:'map',mapMode:'edit',side:'closed'});
+  delete baseline.custom;
+  localCategories[7].tasks.unshift(t('D8-import','新しい地域の資料を取り込む','region','#municipality-import-panel'));
+  localCategories[7].tasks.push(t('D8-regions','追加した地域を切り替える','home',null,{custom:'region-entry'}));
+  profiles.push({id:'local',entrance:false,title:'地域の乗り場・案内をつくる',shortTitle:'追加地域の業務',audience:'municipal',categories:localCategories});
+  const api={version:2,profiles,entranceProfiles:profiles.filter(p=>p.entrance!==false),getProfile:id=>profiles.find(p=>p.id===id),getTask:id=>profiles.flatMap(p=>p.categories.flatMap(c=>c.tasks)).find(t=>t.id===id)};
   if(typeof module==='object'&&module.exports)module.exports=api;
   global.NoribaWorkspaceConfig=api;
 })(typeof window!=='undefined'?window:globalThis);
