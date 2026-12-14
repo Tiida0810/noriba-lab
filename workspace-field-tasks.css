@@ -1,0 +1,20 @@
+/* Task-specific field registry views; legacy hidden flags remain authoritative. */
+#field-registry-panel[data-wft-task] [data-wft-hidden="true"]{display:none!important}
+#field-registry-panel .wft-task-header{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid #d5e1dd}
+#field-registry-panel .wft-title{font-size:20px;line-height:1.45;margin:0 0 7px}
+#field-registry-panel .wft-description{font-size:14px;line-height:1.8;margin:0;color:#48615e}
+#field-registry-panel .wft-options{margin-top:12px;font-size:13px;color:#48615e}
+#field-registry-panel .wft-options summary{cursor:pointer;min-height:32px;display:list-item;line-height:2}
+#field-registry-panel .wft-options label{display:flex;align-items:center;gap:9px;margin:8px 0}
+#field-registry-panel .wft-options p{margin:6px 0;line-height:1.7}
+#field-registry-panel .wft-waiting{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+#field-registry-panel .wft-waiting span{font-size:12px;color:#48615e}
+#field-registry-panel[data-wft-task]:not([data-wft-task="N2-ledger"]):not([data-wft-all="true"]) .fr-columns{display:block}
+#field-registry-panel[data-wft-task] #fr-counts{font-weight:650;margin:10px 0}
+#field-registry-panel[data-wft-task] #fr-status:empty{display:none}
+#field-registry-panel[data-wft-task] #fr-storage{font-size:12px;color:#566e68;line-height:1.7}
+#field-registry-panel[data-wft-task] .fr-map-export,#field-registry-panel[data-wft-task] .fr-plan-sync{max-width:100%;margin:14px 0}
+#field-registry-panel[data-wft-task] .fr-map-column{min-width:0}
+#field-registry-panel[data-wft-task] .fr-table td,#field-registry-panel[data-wft-task] .fr-table th{font-size:13px}
+@media(max-width:700px){#field-registry-panel .wft-title{font-size:18px}#field-registry-panel .wft-waiting{align-items:stretch;flex-direction:column}}
+@media print{#field-registry-panel .wft-options{display:none!important}}

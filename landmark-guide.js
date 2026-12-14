@@ -262,11 +262,11 @@
     near.forEach(item => ui.nearby.append(candidateCard(item, '登録済み実MPのうち位置を比較できる地点から、直線距離順に表示しています。')));
     renderPlans(); draw();
   }
-  function renderChoices() {
+  function renderChoices(options = {}) {
     if (!data) return;
     const q = ui.search.value.trim().toLocaleLowerCase('ja-JP'), filtered = data.facilities.filter(f => [f.name, f.address, ...f.aliases].join(' ').toLocaleLowerCase('ja-JP').includes(q));
     const previous = selection;
-    if (!filtered.some(f => f.id === selection)) { selection = filtered[0] && filtered[0].id; selectedStop = ''; }
+    if (!filtered.some(f => f.id === selection) && !(options.allowEmpty && !selection)) { selection = filtered[0] && filtered[0].id; selectedStop = ''; }
     ui.choices.replaceChildren();
     for (const f of filtered) { const b = button((f.priority ? '先行5施設　' : '') + f.name, () => { selection = f.id; renderChoices(); renderFacility(); }, { 'aria-pressed': String(f.id === selection), class: 'lg-facility-button' }); ui.choices.append(b); }
     ui.searchCount.textContent = filtered.length + '施設 ／ 登録 ' + data.facilities.length + '施設';
@@ -373,6 +373,25 @@
     if (loading) return loading; api = planner; if (!mount()) return Promise.resolve(false);
     loading = refresh(); return loading;
   }
-  const exported = Object.freeze({ init, refresh, draw, validate, distance, nearby, candidates, safeURL, planDistances, point, comparisonWork, workSignature });
+  function setMapSelection(value = {}) {
+    if (!ui || !data) return false;
+    selection = data.facilities.some(f => f.id === value.facilityId) ? value.facilityId : '';
+    selectedStop = data.stops.some(s => s.id === value.stopId) ? value.stopId : '';
+    ui.search.value = '';
+    renderChoices({ allowEmpty: true }); renderFacility(); draw();
+    return true;
+  }
+  function getSessionState() {
+    if (comparisonBusy) throw Error('実MP比較の切替処理が完了してから入口を切り替えてください。');
+    return { comparisonBackup: comparisonBackup ? JSON.parse(JSON.stringify(comparisonBackup)) : null, savedWorkSignature };
+  }
+  function restoreSessionState(value) {
+    if (comparisonBusy) throw Error('実MP比較の切替処理が完了してから入口を切り替えてください。');
+    comparisonBackup = value && value.comparisonBackup ? JSON.parse(JSON.stringify(value.comparisonBackup)) : null;
+    savedWorkSignature = value && typeof value.savedWorkSignature === 'string' ? value.savedWorkSignature : '';
+    if (ui) { renderComparison(); renderPlans(); }
+    return true;
+  }
+  const exported = Object.freeze({ init, refresh, draw, showStop, setMapSelection, getSessionState, restoreSessionState, validate, distance, nearby, candidates, safeURL, planDistances, point, comparisonWork, workSignature });
   global.LandmarkGuide = exported; if (typeof module === 'object' && module.exports) module.exports = exported;
 })(typeof window !== 'undefined' ? window : globalThis);
