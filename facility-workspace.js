@@ -3,6 +3,8 @@
   const MAX_BYTES = 2 * 1024 * 1024;
   let api, ui, data, active = false, loading = null, failure = '', mode = 'facilities', query = '', selectedFacilityId = '', selectedStopId = '', lastDraw, overlay, marker, focusRevision = 0;
   let requestedRegionKey = 'nakama', publicCatalog = null, localRevision = '', loadGeneration = 0, stopMarker, photoDialog, regionalPoints;
+  const guidanceDrafts = new Map();
+  let guidanceSaving = false;
   const rows = value => Array.isArray(value) ? value : [];
   const text = value => value == null ? '' : String(value).trim();
   const displayId = stop => text(stop && (stop.displayId || stop.id));
@@ -30,6 +32,104 @@
       stops.push({id:'ledger:' + JSON.stringify([r.municipality,r.service,r.mpId]), displayId:text(r.mpId), name:r.name, municipality:r.municipality, service:r.service, lat:r.lat, lon:r.lon, address:r.address, photos:photos(r), record:r, origin:'ledger', note:r.notes, positionNote:r.locationReviewRequired ? '位置変更後の写真は未再確認です。' : ''});
     }
     return {regionKey:key, regionLabel:label, importedStopCount:rows(region.stops).length, separateLedgerCount:stops.filter(s=>s.origin==='ledger').length, facilities:rows(region.facilities).map((f,i)=>({...f,id:text(f.id || 'facility-' + i),name:text(f.name) || '名称未登録の施設'})), stops};
+  }
+
+  function mergeNakamaCatalog(bundle,region,resolveEvidence){
+    const resolve=resolveEvidence||(f=>global.FacilityEntranceEvidence?.find(f)),facilities=[],byId=new Map();
+    const categories={commercial:'商業',medical:'医療',public:'公共施設',park:'公園',station:'駅',school:'学校'};
+    for(const source of [...rows(bundle.facilities),...rows(region&&region.key==='nakama'&&region.facilities)]){
+      const evidence=resolve(source),id=text(evidence?.facilityId||source.id),aliases=[...new Set([id,source.id,...rows(evidence?.matchedCatalogIds)].filter(Boolean))];
+      if(!id)continue;
+      if(byId.has(id)){const f=byId.get(id);f.facilityAliases=[...new Set([...f.facilityAliases,...aliases])];continue;}
+      const held=source.evaluationHold===true,f={...source,id,facilityAliases:aliases,category:categories[source.category]||source.category||'施設',lat:held?null:source.lat,lon:held?null:source.lon,pointStatus:source.pointStatus||'representative'};
+      facilities.push(f);byId.set(id,f);
+    }
+    return {...bundle,regionKey:'nakama',regionLabel:'中間市',facilities};
+  }
+  function savedGuidanceStop(record,stops){return record?rows(stops).find(s=>s.id===record.stopId)||null:null;}
+  function guidanceRecord(f){return f&&api.facilityGuidance?.get(f.id)||null;}
+  function localToday(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+  function guidanceDraft(f){
+    const key=[data.regionKey,api.expansion?.getRegion()?.datasetSignature||'',f.id].join('|'),record=guidanceRecord(f),signature=JSON.stringify(record);
+    let draft=guidanceDrafts.get(key);
+    if(!draft||!draft.dirty&&draft.signature!==signature){
+      const saved=savedGuidanceStop(record,data.stops);
+      draft={key,signature,stopId:saved?.id||'',reason:record?.reason||'',confirmedOn:record?.confirmedOn||localToday(),confirmedBy:record?.confirmedBy||'',confirmed:false,dirty:false,open:false};
+      guidanceDrafts.set(key,draft);
+    }
+    return draft;
+  }
+  function previewGuidanceStop(id){
+    const s=data?.stops.find(x=>x.id===id);if(!s)return;
+    selectedStopId=id;syncGuideSelection();draw();
+    for(const card of ui.selection.querySelectorAll('[data-nf-card]')){
+      const selected=card.dataset.nfCard===id;card.classList.toggle('nf-stop-selected',selected);
+      card.querySelector('[data-nf-select-stop]')?.setAttribute('aria-pressed',String(selected));
+    }
+    if(isPoint(s)&&!s.excludeFromNearby)focusLocation(s,isPoint(facility())?[facility()]:[]);
+  }
+  function editGuidance(f,s){
+    const draft=guidanceDraft(f);draft.open=true;
+    if(s){draft.stopId=s.id;draft.confirmed=false;draft.dirty=true;selectedStopId=s.id;}
+    renderSelection();syncGuideSelection();draw();
+    if(s&&isPoint(s)&&!s.excludeFromNearby)focusLocation(s,isPoint(f)?[f]:[]);
+    const editor=ui.selection.querySelector('.nf-guidance-editor');
+    if(editor){editor.scrollIntoView({block:'nearest'});editor.querySelector('select')?.focus({preventScroll:true});}
+  }
+  function renderGuidance(f){
+    if(!api.facilityGuidance)return null;
+    const section=element('section',{class:'nf-guidance','aria-label':'担当者が確認した案内MP'}),record=guidanceRecord(f),draft=guidanceDraft(f);
+    section.append(element('h4',{},'案内に使うMP'));
+    if(record){
+      section.append(element('strong',{class:record.reviewRequired?'nf-guidance-review':'nf-guidance-confirmed'},record.reviewRequired?'再確認が必要':'担当者確認済み'),element('p',{class:'nf-guidance-saved'},'MP '+record.mpId+' '+(record.mpName||record.stopName||'')),note(record.reason),note('確認日 '+record.confirmedOn+(record.confirmedBy?' ／ '+record.confirmedBy:'')));
+      if(record.reviewRequired&&record.reviewNote)section.append(note(record.reviewNote,true));
+      const saved=savedGuidanceStop(record,data.stops);
+      if(saved){section.append(button('指定したMPを地図で確認',()=>selectStop(saved.id,true),{'data-nf-saved-mp':record.mpId}));if(rows(saved.photos).length)section.append(button('指定したMPの写真を見る',()=>openPhoto(saved.id),{'data-nf-saved-photo':saved.id}));}
+    }else section.append(note('担当者による案内MPは、まだ指定されていません。'));
+    section.append(button(record?'指定を変更する':'案内MPを設定する',()=>editGuidance(f),{'data-nf-edit-guidance':f.id}));
+    if(!draft.open)return section;
+    const form=element('form',{class:'nf-guidance-editor'});
+    if(isLocal()&&data.stops.some(s=>s.origin==='ledger'))form.append(note('台帳だけに追加した地点は、地域の停留所データに反映してから案内MPに指定できます。'));
+    form.append(note('入口や利用条件を確認し、案内に使うMPを指定します。自動計算の最短MPは変更しません。'));
+    const select=element('select',{id:'nf-guidance-stop',required:''});select.append(element('option',{value:''},'MPを選択してください'));
+    for(const s of data.stops.filter(s=>!s.excludeFromNearby&&s.origin!=='ledger'&&isPoint(s)).sort((a,b)=>displayId(a).localeCompare(displayId(b),'ja',{numeric:true})))select.append(element('option',{value:s.id},'MP '+displayId(s)+' '+s.name));
+    select.value=draft.stopId;
+    const reason=element('textarea',{id:'nf-guidance-reason',rows:3,maxlength:500,required:'',placeholder:'例：入口脇の標柱を写真で確認'});reason.value=draft.reason;
+    const date=element('input',{id:'nf-guidance-date',type:'date',required:'',max:localToday()});date.value=draft.confirmedOn;
+    const person=element('input',{id:'nf-guidance-person',type:'text',maxlength:80,placeholder:'任意'});person.value=draft.confirmedBy;
+    for(const [label,input] of [['案内に使うMP',select],['指定理由・確認したこと',reason],['確認日',date],['確認者（任意）',person]]){
+      const field=element('label',{class:'nf-guidance-field',for:input.id},label);field.append(input);form.append(field);
+    }
+    const confirmation=element('input',{type:'checkbox',id:'nf-guidance-confirm',required:''});confirmation.checked=draft.confirmed;
+    const confirmLabel=element('label',{class:'nf-guidance-check'});confirmLabel.append(confirmation,element('span',{},'写真・現地資料などを確認して、このMPを案内先に指定します。'));form.append(confirmLabel);
+    const markDirty=()=>{draft.stopId=select.value;draft.reason=reason.value;draft.confirmedOn=date.value;draft.confirmedBy=person.value;draft.confirmed=confirmation.checked;draft.dirty=true;};
+    [reason,date,person,confirmation].forEach(input=>input.addEventListener('input',markDirty));
+    select.addEventListener('change',()=>{confirmation.checked=false;markDirty();previewGuidanceStop(select.value);});
+    const status=element('p',{class:'nf-guidance-status',role:'status','aria-live':'polite'}),actions=element('div',{class:'nf-card-actions'});
+    actions.append(button('案内MPを保存',()=>{},{type:'submit','data-nf-save-guidance':f.id}),button('編集を取り消す',()=>{guidanceDrafts.delete(draft.key);renderSelection();},{'data-nf-cancel-guidance':f.id}));
+    if(record)actions.append(button('指定を解除',async()=>{
+      if(guidanceSaving||!global.confirm(f.name+'の案内MP指定を解除しますか？ MPの位置・写真は残ります。'))return;
+      guidanceSaving=true;for(const c of form.elements)c.disabled=true;
+      try{await api.facilityGuidance.remove(f.id);guidanceDrafts.delete(draft.key);renderSelection();setStatus('案内MPの指定を解除し、このブラウザに保存しました。');}
+      catch(error){status.textContent='解除できませんでした。'+error.message;status.setAttribute('role','alert');}
+      finally{guidanceSaving=false;for(const c of form.elements)c.disabled=false;}
+    },{'data-nf-remove-guidance':f.id}));
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();if(guidanceSaving||!form.reportValidity())return;
+      markDirty();const selected=data.stops.find(s=>s.id===draft.stopId);if(!selected){status.textContent='MPを選び直してください。';return;}
+      const regionKey=data.regionKey,facilityId=f.id;
+      guidanceSaving=true;for(const c of form.elements)c.disabled=true;status.textContent='保存しています…';
+      try{
+        const result=await api.facilityGuidance.set({facilityId,facilityName:f.name,facilityAliases:f.facilityAliases||[f.id],stopId:selected.id,mpId:displayId(selected),stopName:selected.name,stopLat:selected.lat,stopLon:selected.lon,reason:draft.reason.trim(),confirmedOn:draft.confirmedOn,confirmedBy:draft.confirmedBy.trim(),confirmed:confirmation.checked});
+        if(result?.ok===false)throw Error(result.reason||'保存できませんでした。');
+        guidanceDrafts.delete(draft.key);
+        if(data.regionKey===regionKey&&facility()?.id===facilityId){renderSelection();ui.selection.querySelector('.nf-guidance')?.scrollIntoView({block:'nearest'});ui.selection.querySelector('[data-nf-edit-guidance]')?.focus({preventScroll:true});}
+        setStatus('案内MP '+displayId(selected)+' をこのブラウザに保存しました。次回は入口の「前回の作業を開く」から再開できます。');
+      }catch(error){status.textContent='保存できませんでした。'+error.message;status.setAttribute('role','alert');}
+      finally{guidanceSaving=false;for(const c of form.elements)c.disabled=false;}
+    });
+    form.append(actions,status,note('このブラウザに保存します。別端末へは「入口別の作業をまとめて保存」で作業ファイルを書き出してください。公開サイト全体には自動反映されません。'));
+    section.append(form);return section;
   }
   function distance(a,b) {
     if (!isPoint(a) || !isPoint(b)) return null;
@@ -164,9 +264,12 @@
   function stopCard(item, candidate) {
     const s = item.stop, card = element('article', {class: 'nf-stop-card', 'data-nf-card': item.id});
     if (s && selectedStopId === s.id) card.classList.add('nf-stop-selected');
-    card.append(element('h4', {}, 'MP ' + (s ? displayId(s) : item.id) + (s ? ' ' + s.name : '')));
+    const title=element('h4');
+    if(s&&candidate)title.append(button('MP '+displayId(s)+' '+s.name,()=>selectStop(s.id,true),{'data-nf-select-stop':s.id,'aria-pressed':String(selectedStopId===s.id),class:'nf-button nf-candidate-select'}));
+    else title.textContent='MP '+(s?displayId(s):item.id)+(s?' '+s.name:'');
+    card.append(title);
     if (!s) { card.append(note('公開台帳に未収録です。写真・距離は表示できません。', true)); return card; }
-    if (candidate) card.append(note('直線距離 ' + (item.distanceM == null ? '未算出' : Math.round(item.distanceM).toLocaleString('ja-JP') + ' m')));
+    if (candidate) card.append(note('施設代表点からの直線距離 ' + (item.distanceM == null ? '未算出' : Math.round(item.distanceM).toLocaleString('ja-JP') + ' m')));
     if (s.excludeFromNearby || s.positionNote) card.append(note(s.positionNote || s.note || '位置の再確認が必要です。', true));
     if (isLocal()) {
       card.append(note((s.origin==='ledger' ? '現地台帳' : '取り込んだ停留所') + ' ／ ' + (s.service || 'サービス未登録')));
@@ -185,6 +288,7 @@
     if (rows(s.photos).length || !isLocal()) actions.append(photos);
     else card.append(note('対応する登録写真はありません。現地資料の登録・更新から追加できます。'));
     if (isPoint(s) && !s.excludeFromNearby) actions.append(button('地図で見る', () => selectStop(s.id, !!facility()), {'data-nf-locate-stop': s.id}));
+    if(candidate&&!s.excludeFromNearby&&s.origin!=='ledger'&&isPoint(s)&&api.facilityGuidance)actions.append(button('このMPを案内先に設定',()=>editGuidance(facility(),s),{'data-nf-assign-stop':s.id}));
     if(global.NoribaWorkspace?.openWaitingForStop)actions.append(button('待つ範囲を作る',()=>openWaiting(s),{'data-nf-waiting':displayId(s)}));
     card.append(actions); return card;
   }
@@ -207,6 +311,7 @@
       evidence.append(element('a',{href:'./docs/facility-entrance-review.html#'+encodeURIComponent(entranceEvidence.facilityId),target:'_blank',rel:'noopener'},'写真・公式資料の確認結果を見る'));
       ui.selection.append(evidence);
     }
+    const guidance=renderGuidance(f);if(guidance)ui.selection.append(guidance);
     if (f.note) ui.selection.append(note(f.note, true));
     const named = !isLocal() && rows(f.candidateMpIds).length > 0, choices = measuredCandidates(f);
     ui.selection.append(element('h4', {class: 'nf-candidate-heading'}, named ? '周辺MPの確認候補' : '直線距離が近いMP'));
@@ -270,7 +375,7 @@
       dot.style.left=pos[0]*box.width/map.width+'px';dot.style.top=pos[1]*box.height/map.height+'px';regionalPoints.append(dot);
     }
     stopMarker.hidden = !isPoint(selected) || selected.excludeFromNearby;
-    if(!stopMarker.hidden){const pos=xy(selected);stopMarker.hidden=!Array.isArray(pos)||!pos.every(Number.isFinite)||pos[0]<0||pos[1]<0||pos[0]>map.width||pos[1]>map.height;if(!stopMarker.hidden){stopMarker.textContent='MP '+displayId(selected)+' '+selected.name;stopMarker.style.left=pos[0]*box.width/map.width+'px';stopMarker.style.top=pos[1]*box.height/map.height+'px';}}
+    if(!stopMarker.hidden){const pos=xy(selected);stopMarker.hidden=!Array.isArray(pos)||!pos.every(Number.isFinite)||pos[0]<0||pos[1]<0||pos[0]>map.width||pos[1]>map.height;if(!stopMarker.hidden){stopMarker.textContent='選択中 MP '+displayId(selected)+' '+selected.name;stopMarker.style.left=pos[0]*box.width/map.width+'px';stopMarker.style.top=pos[1]*box.height/map.height+'px';}}
     marker.hidden = !isPoint(f);
     if(marker.hidden) return;
     const position = xy(f);
@@ -278,8 +383,20 @@
     if (marker.hidden) return;
     marker.replaceChildren();
     if (facilitySymbol(f)) marker.append(element('span', {class: 'nf-marker-symbol', 'aria-hidden': 'true'}, facilitySymbol(f)));
-    marker.append(element('span', {}, f.name)); marker.setAttribute('aria-label', '選択中の施設 ' + f.name + '。一覧と周辺MPを開く');
+    marker.append(element('span', {}, f.name+(f.pointStatus==='entrance-confirmed'?'（入口）':'（施設代表点）'))); marker.setAttribute('aria-label', '選択中の施設 ' + f.name + '。一覧と周辺MPを開く');
     marker.style.left = position[0] * box.width / map.width + 'px'; marker.style.top = position[1] * box.height / map.height + 'px';
+  }
+  async function showGuidance(facilityId,mpId){
+    const shell=global.NoribaWorkspace;
+    const result=shell?.openTask(shell.getState().profile==='local'?'D1-search':'N1-search');
+    if(!result?.ok)return result||{ok:false,reason:'施設の画面を開けませんでした。'};
+    if(!data&&!await reload())return {ok:false,reason:failure||'施設を読み込めませんでした。'};
+    const f=data.facilities.find(f=>f.id===facilityId||rows(f.facilityAliases).includes(facilityId));
+    const record=api.facilityGuidance?.get(facilityId),targetId=record?.mpId===mpId?record.stopId:mpId;
+    const s=data.stops.find(s=>s.id===targetId);
+    if(!f||!s)return {ok:false,reason:'施設またはMPの現在の登録を確認できません。'};
+    selectFacility(f.id);selectStop(s.id,true);ui.panel.open=true;
+    ui.selection.scrollIntoView({block:'nearest'});return {ok:true};
   }
   function setActive(value, options = {}) {
     active = !!value;
@@ -289,6 +406,12 @@
       if(ui){ui.search.value='';reload();}
     } else if(active && requestedRegionKey !== 'nakama' && ui) refreshLocalCatalog();
     else if(active && ui && !data)reload();
+    if(active&&data&&requestedRegionKey==='nakama'&&publicCatalog){
+      const merged=mergeNakamaCatalog(publicCatalog,api.expansion?.getRegion());
+      if(merged.facilities.map(f=>f.id).join('|')!==data.facilities.map(f=>f.id).join('|')){
+        data=merged;renderList();renderSelection();
+      }
+    }
     if (active && data) syncGuideSelection();
     if (!active && overlay) overlay.hidden = true;
     if(!active && photoDialog && photoDialog.open)photoDialog.close();
@@ -340,7 +463,7 @@
         if (!ready && !await global.LandmarkGuide.refresh()) throw Error('写真表示の公開データを準備できませんでした。');
         publicCatalog = loaded;
         if(generation!==loadGeneration||requestedRegionKey!=='nakama')return false;
-        data = {...loaded,regionKey:'nakama',regionLabel:'中間市'};
+        data = mergeNakamaCatalog(loaded,api.expansion?.getRegion());
         ui.heading.textContent='施設・実MPを探す';ui.modeStops.textContent='実MP一覧';
         if (!data.facilities.some(f => f.id === selectedFacilityId)) selectedFacilityId = '';
         if (!data.stops.some(s => s.id === selectedStopId)) selectedStopId = '';
@@ -387,12 +510,14 @@
     global.addEventListener('resize', () => draw());
     panel.addEventListener('toggle',()=>{if(panel.open&&requestedRegionKey!=='nakama')refreshLocalCatalog();if(panel.open&&global.innerWidth<=900&&(facility()||stop()))global.requestAnimationFrame(()=>{body.scrollTop=Math.max(0,selection.offsetTop-body.offsetTop);});});
     global.document.addEventListener('noriba-pilot-region-changed', () => { lastDraw = null; if (overlay) overlay.hidden = true;if(photoDialog&&photoDialog.open)photoDialog.close();if(requestedRegionKey!=='nakama'){requestedRegionKey=api.getRegionSummary().key;data=null;localRevision='';selectedFacilityId='';selectedStopId='';if(active)reload();} });
+    global.addEventListener('beforeunload',event=>{if([...guidanceDrafts.values()].some(d=>d.dirty)){event.preventDefault();event.returnValue='';}});
+    global.document.addEventListener('noriba-facility-guidance-changed',()=>{if(active&&!guidanceSaving)renderSelection();});
     return reload();
   }
   function getState() {
-    return {active, regionKey:data && data.regionKey || requestedRegionKey, loaded: !!data, loading: !!loading, error: failure, mode, query, selectedFacilityId, selectedStopId, panelOpen: !!(ui && ui.panel.open), facilityCount: data ? data.facilities.length : 0, locatedFacilityCount: data ? data.facilities.filter(isPoint).length : 0, stopCount: data ? data.stops.length : 0, photoCount: data ? data.stops.reduce((n, s) => n + rows(s.photos).length, 0) : 0};
+    return {active, regionKey:data && data.regionKey || requestedRegionKey, loaded: !!data, loading: !!loading, error: failure, mode, query, selectedFacilityId, selectedStopId, panelOpen: !!(ui && ui.panel.open), facilityCount: data ? data.facilities.length : 0, locatedFacilityCount: data ? data.facilities.filter(isPoint).length : 0, stopCount: data ? data.stops.length : 0, photoCount: data ? data.stops.reduce((n, s) => n + rows(s.photos).length, 0) : 0, guidanceSaving};
   }
-  const exported = Object.freeze({init, setActive, draw, getState, testing: Object.freeze({filterRows, focusBounds, facilitySymbol, isPoint, localCatalog})});
+  const exported = Object.freeze({init, setActive, draw, getState, showGuidance, testing: Object.freeze({filterRows, focusBounds, facilitySymbol, isPoint, localCatalog, mergeNakamaCatalog, savedGuidanceStop})});
   global.NoribaFacilities = exported;
   if (typeof module === 'object' && module.exports) module.exports = exported;
 })(typeof window !== 'undefined' ? window : globalThis);

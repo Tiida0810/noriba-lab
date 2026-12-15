@@ -12,9 +12,22 @@
   function downloadSessions(){
     try{const snapshot=api.workspaceSessions.exportSnapshot(),blob=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=make('a',{href:url,download:'のりば設計室_入口別の作業.json'});doc.body.append(link);link.click();link.remove();global.setTimeout(()=>URL.revokeObjectURL(url),30000);message('入口別の作業をファイルに保存しました。追加地域を含む場合は、その地域のZIPも保存してください。');}catch(e){message(e.message,true);}
   }
+  async function restoreSavedWork(){
+    if(changing)return {ok:false,reason:'作業を準備しています。'};
+    changing=true;$('nw-entrance').setAttribute('inert','');message('このブラウザに保存した作業を確認しています。');
+    try{
+      const result=await api.workspaceSessions.restorePersisted();
+      if(!result.ok){message(result.reason||'保存した作業を開けませんでした。',true);return result;}
+      profile=config.getProfile(result.profile);category=profile.categories[0];task=null;categoryOverview=false;
+      global.NoribaRegionEntry.refresh();showContent();
+      message('案内MPの指定を含む前回の作業を復元しました。対応する入口から続けられます。');
+      $('nw-restore-local-work').hidden=true;return result;
+    }catch(error){message(error.message,true);return {ok:false,reason:error.message};}
+    finally{changing=false;$('nw-entrance').removeAttribute('inert');}
+  }
   function createEntrance(){
     const el=make('section',{id:'nw-entrance','aria-labelledby':'nw-entrance-title'});
-    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 8.31.3'));
+    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 8.32.0'));
     const intro=make('header',{class:'nw-entrance-intro'});intro.append(make('h1',{id:'nw-entrance-title'},'今日は、何をしますか？'),make('p',{},'目的を選ぶと、その作業に必要な機能が開きます。'));
     const cards=make('div',{class:'nw-entry-cards'});
     for(const p of config.entranceProfiles){
@@ -27,6 +40,11 @@
     const importButton=make('button',{type:'button',id:'nw-add-region',class:'nw-primary'},'新しい地域を追加する →');importButton.onclick=()=>global.NoribaRegionEntry.show();
     importCard.append(make('span',{class:'nw-entry-number'},'04'),make('h2',{},'新しい地域を追加する'),make('p',{},'地域の資料を取り込み、調査や乗り場づくりに使う。保存した地域の作業も開けます。'),importList,importButton);cards.append(importCard);
     const saved=make('div',{class:'nw-entry-saved'});
+    const localResume=make('div',{class:'nw-local-resume',id:'nw-local-resume'});
+    const localRestore=make('button',{type:'button',id:'nw-restore-local-work'},'前回の作業を開く');
+    localRestore.onclick=restoreSavedWork;localResume.hidden=!api.workspaceSessions.getState().hasPersisted;
+    localResume.append(make('strong',{},'このブラウザに保存した作業があります'),make('p',{},'担当者が指定した案内MPと、保存時の配置案・記録を復元します。'),localRestore);
+
     const archive=make('details',{class:'nw-session-files'});archive.append(make('summary',{},'作業ファイルの保存・復元'));const archiveBody=make('div'),download=make('button',{type:'button'},'入口別の作業をファイルに保存');download.onclick=downloadSessions;
     const uploadLabel=make('label',{},'入口別の作業JSON '),upload=make('input',{id:'nw-session-json',type:'file',accept:'.json,application/json'});uploadLabel.append(upload);
     const projectsLabel=make('label',{},'追加地域のZIP（追加地域がある場合・複数選択可） '),projects=make('input',{id:'nw-session-projects',type:'file',accept:'.zip,application/zip',multiple:''});projectsLabel.append(projects);
@@ -43,7 +61,7 @@
       }catch(e){message(e.message,true);}finally{changing=false;el.removeAttribute('inert');}
     };
     archiveBody.append(download,uploadLabel,projectsLabel,restore,make('p',{},'復元は新しく開いた作業開始前の画面で行います。追加地域を含む場合は、入口別JSONと必要な地域ZIPを一緒に選んでください。ZIPの配置案ではなく、JSONに保存した入口ごとの作業を復元します。以前の3つの入口のJSONも使用できます。写真・待つ範囲はそれぞれの保存ファイルを使ってください。'));archive.append(archiveBody);
-    saved.append(archive,make('p',{id:'nw-entry-status',role:'status','aria-live':'polite'}));el.append(top,intro,cards,saved);doc.body.append(el);
+    saved.append(archive,make('p',{id:'nw-entry-status',role:'status','aria-live':'polite'}));el.append(top,intro,localResume,cards,saved);doc.body.append(el);
   }
   function createShell(){
     const main=$('planner-main');
@@ -240,7 +258,7 @@
     global.addEventListener('resize',()=>{if(ready){const wasMobile=doc.body.dataset.nwMobile==='true';if(wasMobile&&!isMobile()&&categoryOverview&&!entrance)openCategory(profile.categories[0].id,{forceChooser:true});else showContent();}});
     return true;
   }
-  const publicApi={init,openProfile,openCategory,openTask,openWaitingForStop,showCategories,showEntrance,onLegacyRender,isFacilitySearch,announce:message,getState:()=>({ready,profile:profile?.id||null,category:category?.id||null,task:task?.id||null,entrance,changing,mobile:isMobile(),categoryOverview})};
+  const publicApi={init,restoreSavedWork,openProfile,openCategory,openTask,openWaitingForStop,showCategories,showEntrance,onLegacyRender,isFacilitySearch,announce:message,getState:()=>({ready,profile:profile?.id||null,category:category?.id||null,task:task?.id||null,entrance,changing,mobile:isMobile(),categoryOverview})};
   Object.defineProperty(publicApi,'ready',{get:()=>ready});global.NoribaWorkspace=publicApi;
   let attempts=0;const timer=global.setInterval(()=>{attempts++;if(global.PlannerUI?.workspace?.getState().ready){init().then(done=>{if(done||attempts>1200)global.clearInterval(timer);}).catch(e=>{global.clearInterval(timer);console.error('Workspace initialization:',e);});}if(attempts>1200)global.clearInterval(timer);},100);
 })(window);

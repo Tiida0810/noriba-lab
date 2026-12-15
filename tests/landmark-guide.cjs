@@ -6,7 +6,7 @@ const source = JSON.parse(fs.readFileSync(__dirname + '/../public-data/udc2026.j
 function uiHarness(bundles, plannerOverrides = {}) {
   const vm = require('node:vm'), nodes = [];
   class Element {
-    constructor(tag) { this.tagName=tag; this.children=[]; this.attrs={}; this.events={}; this.style={}; this.value=''; this.open=false; this.isConnected=true; this.classList={toggle(){}}; nodes.push(this); }
+    constructor(tag) { this.tagName=tag; this.children=[]; this.attrs={}; this.events={}; this.style={}; this.value=''; this.open=false; this.isConnected=true; const classes=new Set();this.classList={toggle(name,force){if(force===undefined?!classes.has(name):force)classes.add(name);else classes.delete(name);},contains(name){return classes.has(name);}}; nodes.push(this); }
     setAttribute(k,v){this.attrs[k]=String(v);if(k==='id')this.id=String(v);if(k==='open')this.open=true;}
     removeAttribute(k){delete this.attrs[k];if(k==='open')this.open=false;}
     append(...children){for(const child of children){this.children.push(child);child.parentElement=this;}}
@@ -187,4 +187,46 @@ test('search alias selects the matching facility and no-result search clears all
   assert(h.home.textContent.includes('0施設'));assert(!h.home.textContent.includes('病院の代表点説明'));assert(!h.home.textContent.includes('病院の乗り場'));
   assert.equal(h.descendants(h.home).filter(n=>n.tagName==='button'&&n.textContent==='写真・動画と確認状況').length,0);
   search.value='';for(const f of search.events.input)f({target:search});assert(h.home.textContent.includes('学校の代表点説明'));
+});
+
+
+test('map selection distinguishes one active MP from facility candidates and clears on facility change', async()=>{
+  const fixture={schemaVersion:1,stops:[
+    {id:'513',name:'イオン入口',lat:33,lon:130,photos:[],videos:[]},
+    {id:'628',name:'通谷西向き',lat:33.001,lon:130,photos:[],videos:[]},
+    {id:'629',name:'本館入口',lat:33.002,lon:130,photos:[],videos:[]}
+  ],facilities:[
+    {id:'aeon',name:'イオン',lat:33,lon:130,candidateMpIds:['513','628']},
+    {id:'hall',name:'会館',lat:33.002,lon:130,candidateMpIds:['629']}
+  ]};
+  const h=uiHarness([fixture]);await h.guide.init(h.planner);
+  const canvas=new h.body.constructor('canvas');canvas.setAttribute('id','planner-map');h.body.append(canvas);
+  canvas.getBoundingClientRect=h.body.getBoundingClientRect=()=>({left:0,top:0,width:600,height:400});h.body.clientLeft=0;h.body.clientTop=0;
+  const context={map:{width:600,height:400},xy:s=>[100,100+(s.lat-33)*10000],region:{key:'nakama'}};
+  h.guide.draw(context);
+  const marker=id=>h.nodes.find(n=>n.attrs.class==='lg-marker'&&n.title==='実MP '+id+' '+fixture.stops.find(s=>s.id===id).name);
+  assert.equal(marker('513').textContent,'実MP 513');assert.equal(marker('628').textContent,'実MP 628');
+  assert.equal(marker('513').classList.contains('lg-marker-active'),false);
+  h.guide.setMapSelection({facilityId:'aeon',stopId:'513'});
+  assert.equal(marker('513').textContent,'選択中 MP 513');assert.equal(marker('513').attrs['aria-pressed'],'true');
+  assert(marker('513').classList.contains('lg-marker-active'));assert(marker('628').classList.contains('lg-marker-selected'));
+  assert.equal(marker('628').classList.contains('lg-marker-active'),false);assert.equal(marker('628').attrs['aria-pressed'],'false');
+  h.guide.setMapSelection({facilityId:'aeon',stopId:'629'});
+  assert.equal(marker('513').textContent,'実MP 513');assert.equal(marker('513').classList.contains('lg-marker-active'),false);
+  assert.equal(marker('629').textContent,'選択中 MP 629');assert(marker('629').classList.contains('lg-marker-active'));
+  h.descendants(h.home).find(n=>n.tagName==='button'&&n.textContent==='会館').click();
+  assert.equal(marker('629').textContent,'実MP 629');assert.equal(marker('629').classList.contains('lg-marker-active'),false);
+  marker('629').click();assert.equal(marker('629').textContent,'選択中 MP 629');
+  assert(h.nodes.some(n=>n.tagName==='dialog'&&n.open));
+  h.guide.setMapSelection({facilityId:'hall',stopId:'unknown'});
+  assert.equal(marker('629').textContent,'実MP 629');assert.equal(marker('629').attrs['aria-pressed'],'false');
+  h.guide.setMapSelection({facilityId:'comparison-only-facility',stopId:'628'});
+  assert.equal(marker('628').textContent,'選択中 MP 628');assert.equal(marker('513').textContent,'');
+  assert.equal(marker('629').textContent,'');assert(marker('628').classList.contains('lg-marker-active'));
+  h.guide.draw({...context,xy:s=>s.id==='628'?[-20,-20]:context.xy(s)});
+  assert.equal(marker('628').hidden,true);assert.equal(marker('628').classList.contains('lg-marker-active'),false);assert.equal(marker('628').attrs['aria-pressed'],'false');
+  h.guide.setMapSelection({facilityId:'aeon',stopId:'513'});
+  assert(marker('513').classList.contains('lg-marker-active'));assert.equal(marker('628').classList.contains('lg-marker-active'),false);
+  h.guide.draw({...context,region:{key:'umi'}});assert(fixture.stops.every(s=>marker(s.id).hidden));
+  h.guide.draw(context);assert(fixture.stops.every(s=>!marker(s.id).hidden));
 });

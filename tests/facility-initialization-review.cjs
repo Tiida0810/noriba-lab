@@ -32,7 +32,7 @@ function initializationHarness(loader = async () => ({})) {
     changed:()=>{ctx.state.revision++;}, renderEditor(){}
   };
   vm.createContext(ctx);
-  vm.runInContext(part('  let nakamaInitialScenarios=null;', '  function updatePopulationPoints()') +
+  vm.runInContext(part('  let nakamaInitialScenarios=null', '  function updatePopulationPoints()') +
     part('  function regionLoading(busy,key)', '  function bindJapanRegionPicker()'), ctx);
   return {ctx, nodes, messages, loaded, loading, selection, baseline};
 }

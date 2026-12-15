@@ -156,3 +156,22 @@ test('local photo dialog shows only its service-matched ledger photo and closes 
   assert.equal(dialog.children.find(n=>n.tagName==='figure').children[0].attrs.src,'https://example.test/correct.jpg');assert.equal(h.calls.some(c=>c.kind==='photo'),false);
   h.api.setActive(false);assert.equal(dialog.open,false);
 });
+
+test('guide and comparison facilities merge by evidence IDs while held coordinates and source files remain unchanged',()=>{
+  const publicData={facilities:[{id:'guide-a',name:'A',lat:33,lon:130}],stops:[]};
+  const region={key:'nakama',facilities:[{id:'lm-a',name:'A comparison',lat:34,lon:131},{id:'lm-b',name:'B',lat:35,lon:132,evaluationHold:true}]};
+  const before=JSON.stringify([publicData,region]);
+  const merged=model.mergeNakamaCatalog(publicData,region,f=>['guide-a','lm-a'].includes(f.id)?{facilityId:'guide-a',matchedCatalogIds:['guide-a','lm-a']}:null);
+  assert.equal(merged.facilities.length,2);
+  assert.equal(merged.facilities[0].lat,33);
+  assert(merged.facilities[0].facilityAliases.includes('lm-a'));
+  assert.equal(merged.facilities[1].lat,null);
+  assert.equal(merged.facilities[1].lon,null);
+  assert.equal(JSON.stringify([publicData,region]),before);
+  assert.equal(model.mergeNakamaCatalog(publicData,{...region,key:'other'},()=>null).facilities.length,1);
+});
+test('saved guidance resolves the exact stop ID and never borrows another service with the same display number',()=>{
+  const stops=[{id:'service-a:12',displayId:'12'},{id:'service-b:12',displayId:'12'}];
+  assert.equal(model.savedGuidanceStop({stopId:'service-b:12',mpId:'12'},stops),stops[1]);
+  assert.equal(model.savedGuidanceStop({stopId:'removed:12',mpId:'12'},stops),null);
+});

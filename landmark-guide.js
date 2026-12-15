@@ -292,7 +292,7 @@
     const previous = selection;
     if (!filtered.some(f => f.id === selection) && !(options.allowEmpty && !selection)) { selection = filtered[0] && filtered[0].id; selectedStop = ''; }
     ui.choices.replaceChildren();
-    for (const f of filtered) { const b = button((f.priority ? '先行5施設　' : '') + f.name, () => { selection = f.id; renderChoices(); renderFacility(); }, { 'aria-pressed': String(f.id === selection), class: 'lg-facility-button' }); ui.choices.append(b); }
+    for (const f of filtered) { const b = button((f.priority ? '先行5施設　' : '') + f.name, () => { if (selection !== f.id) selectedStop = ''; selection = f.id; renderChoices(); renderFacility(); }, { 'aria-pressed': String(f.id === selection), class: 'lg-facility-button' }); ui.choices.append(b); }
     ui.searchCount.textContent = filtered.length + '施設 ／ 登録 ' + data.facilities.length + '施設';
     if (!filtered.length) ui.choices.append(note('一致する施設はありません。施設名・住所・旧名で検索できます。'));
     if (previous !== selection || !filtered.length) renderFacility();
@@ -311,11 +311,16 @@
       const pos = xy(stop); if (!Array.isArray(pos) || !pos.every(Number.isFinite) || pos[0] < 0 || pos[1] < 0 || pos[0] > map.width || pos[1] > map.height) continue;
       let marker = markers.get(stop.id);
       if (!marker) { marker = button('', () => showStop(stop.id, marker), { class: 'lg-marker', 'aria-label': '実MP ' + stop.id + ' ' + stop.name + 'の現地資料' }); markers.set(stop.id, marker); overlay.append(marker); }
-      const highlighted = chosen.has(stop.id) || selectedStop === stop.id;
-      marker.classList.toggle('lg-marker-selected', highlighted); marker.textContent = highlighted ? '実MP ' + stop.id : ''; marker.title = '実MP ' + stop.id + ' ' + stop.name; marker.hidden = false;
+      const selected = selectedStop === stop.id, highlighted = chosen.has(stop.id) || selected;
+      marker.classList.toggle('lg-marker-selected', highlighted);
+      marker.classList.toggle('lg-marker-active', selected);
+      marker.textContent = selected ? '選択中 MP ' + stop.id : highlighted ? '実MP ' + stop.id : '';
+      marker.setAttribute('aria-pressed', String(selected));
+      marker.setAttribute('aria-label', (selected ? '選択中 MP ' : '実MP ') + stop.id + ' ' + stop.name + 'の現地資料');
+      marker.title = '実MP ' + stop.id + ' ' + stop.name; marker.hidden = false;
       marker.style.left = pos[0] * box.width / map.width + 'px'; marker.style.top = pos[1] * box.height / map.height + 'px'; visible.add(stop.id);
     }
-    for (const [id, marker] of markers) if (!visible.has(id)) marker.hidden = true;
+    for (const [id, marker] of markers) if (!visible.has(id)) {marker.hidden = true;marker.classList.toggle('lg-marker-active',false);marker.setAttribute('aria-pressed','false');}
   }
   async function fetchData() {
     const controller = new AbortController(), timeout = global.setTimeout(() => controller.abort(), 20000);

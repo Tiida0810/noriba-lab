@@ -6,14 +6,21 @@ const css = fs.readFileSync(__dirname + '/../landmark-guide.css', 'utf8');
 // Compare the actual inherited button rules with the overlay rules. The page
 // inserts the map into .learning-shell on both mobile and desktop.
 const head = html.slice(0, html.indexOf('</head>'));
-const sources = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).concat(css);
+const sources = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).concat(css, fs.readFileSync(__dirname + '/../workspace-shell.css', 'utf8'));
 const rules = sources.flatMap(source => [...source.matchAll(/([^{}]+)\{([^{}]+)\}/g)].flatMap(m => m[1].trim().split(',').map(selector => ({selector: selector.trim(), body: m[2]}))));
 function specificity(selector) {
   return [ (selector.match(/#[\w-]+/g) || []).length, (selector.match(/[.:][\w-]+/g) || []).length, (selector.replace(/[.#:][\w-]+/g, '').match(/\b[a-z]+\b/g) || []).length ];
 }
-function markerStyle(selected = false, focused = false) {
+function markerStyle(selected = false, focused = false, active = false, workspace = false) {
   const applicable = new Set(['button', '.learning-shell button', '.lg-marker', '.lg-map-overlay > button.lg-marker']);
   if (selected) { applicable.add('.lg-marker-selected'); applicable.add('.lg-map-overlay > button.lg-marker-selected'); }
+  if (active) applicable.add('.lg-map-overlay > button.lg-marker-active');
+  if (workspace) {
+    const prefix='body[data-nw-active="true"][data-nw-map-mode="search"] .lg-map-overlay>button.';
+    applicable.add(prefix+'lg-marker');
+    if(selected)applicable.add(prefix+'lg-marker-selected');
+    if(active)applicable.add(prefix+'lg-marker.lg-marker-active');
+  }
   if (focused) { applicable.add('.lg-marker:focus'); applicable.add('.lg-map-overlay > button.lg-marker:focus'); }
   const winners = {};
   for (const rule of rules) if (applicable.has(rule.selector)) {
@@ -48,4 +55,22 @@ test('selected and keyboard-focused markers retain their label and focus styles'
   assert.equal(focused['min-width'], '28px'); assert.equal(focused['min-height'], '28px');
   assert.equal(focused.background, '#007f78'); assert.equal(focused.padding, '0');
   assert.equal(markerStyle(true, true).width, 'auto');
+});
+
+
+test('the active MP has a heavier ring and stacks above candidate labels without changing their size',()=>{
+  const candidate=markerStyle(true),active=markerStyle(true,false,true);
+  assert.equal(active['border-width'],'3px');assert.equal(active['box-shadow'],'0 0 0 3px #173c3b,0 3px 8px #173c3b55');
+  assert.equal(active['z-index'],'3');assert.equal(candidate['z-index'],'2');
+  for(const property of ['width','height','min-height','padding','background'])assert.equal(active[property],candidate[property]);
+  assert.equal(markerStyle(true,true,true).width,'auto');
+});
+
+
+test('active selection retains its heavy ring under the search workspace marker overrides',()=>{
+  const ordinary=markerStyle(false,false,false,true),candidate=markerStyle(true,false,false,true),active=markerStyle(true,false,true,true);
+  assert.equal(ordinary.width,'12px');assert.equal(ordinary['box-shadow'],'0 0 0 1px #244960');
+  assert.equal(candidate.width,'auto');assert.equal(candidate['min-height'],'30px');
+  assert.equal(active.width,'auto');assert.equal(active['min-height'],'30px');
+  assert.equal(active['border-width'],'3px');assert.equal(active['box-shadow'],'0 0 0 3px #173c3b,0 3px 8px #173c3b55');assert.equal(active['z-index'],'3');
 });
