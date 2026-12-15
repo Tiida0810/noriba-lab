@@ -38,6 +38,7 @@
     const resolve=resolveEvidence||(f=>global.FacilityEntranceEvidence?.find(f)),facilities=[],byId=new Map();
     const categories={commercial:'商業',medical:'医療',public:'公共施設',park:'公園',station:'駅',school:'学校'};
     for(const source of [...rows(bundle.facilities),...rows(region&&region.key==='nakama'&&region.facilities)]){
+      if(global.NoribaFacilityPolicy&&!global.NoribaFacilityPolicy.includesFacility(source,region||{key:'nakama'}))continue;
       const evidence=resolve(source),id=text(evidence?.facilityId||source.id),aliases=[...new Set([id,source.id,...rows(evidence?.matchedCatalogIds)].filter(Boolean))];
       if(!id)continue;
       if(byId.has(id)){const f=byId.get(id);f.facilityAliases=[...new Set([...f.facilityAliases,...aliases])];continue;}
