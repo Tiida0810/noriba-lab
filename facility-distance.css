@@ -1,0 +1,32 @@
+.facility-plan-basis{margin:12px 0;padding:12px 14px;border-left:4px solid #166088;background:#eef6fa;color:#183749;font-weight:700;line-height:1.6}
+.facility-plan-basis[data-virtual="true"]{border-color:#9c4e0b;background:#fff5e8;color:#62370c}
+.facility-scroll-controls{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;padding:9px 12px;margin:12px 0 0;border:1px solid #8a9da8;background:#f0f5f8;border-radius:7px 7px 0 0}
+.facility-scroll-controls[hidden]{display:none}
+.facility-scroll-controls>span{font-size:14px;min-width:12em;color:#263c4a}
+.facility-scroll-controls>button{min-width:40px;min-height:36px;border:1px solid #517187;border-radius:4px;background:white;color:#123c56;font-size:20px;cursor:pointer}
+.facility-scroll-controls>button:disabled{opacity:.4;cursor:default}
+.facility-scroll-controls>input{flex:1;min-width:70px;height:26px;accent-color:#17698d;cursor:ew-resize}
+#facility-results{overflow-x:scroll;scrollbar-width:auto;scrollbar-color:#486d85 #dce6ed;scrollbar-gutter:stable;max-height:65vh;max-height:65dvh;isolation:isolate;border:1px solid #8a9da8;border-top:0}
+#facility-results::-webkit-scrollbar{height:16px;width:14px}
+#facility-results::-webkit-scrollbar-track{background:#dce6ed}
+#facility-results::-webkit-scrollbar-thumb{background:#486d85;border:3px solid #dce6ed;border-radius:8px}
+#facility-results:focus-visible{outline:3px solid #17698d;outline-offset:3px}
+#facility-results .facility-evaluation-table{min-width:1440px;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#facility-results .facility-evaluation-table th,#facility-results .facility-evaluation-table td{padding:13px 14px;vertical-align:top;border-bottom:1px solid #d7e0e4;text-align:left;overflow-wrap:anywhere;line-height:1.55}
+#facility-results .facility-evaluation-table thead th{position:sticky;top:0;z-index:2;background:#e5edf2;color:#203d4d}
+#facility-results .facility-evaluation-table th:first-child{width:220px;position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid #b9c9d3}
+#facility-results .facility-evaluation-table thead th:first-child{z-index:3;background:#e5edf2}
+#facility-results .facility-evaluation-table th:nth-child(2){width:220px}
+#facility-results .facility-evaluation-table th:nth-child(3){width:240px}
+#facility-results .facility-evaluation-table th:nth-child(4){width:280px}
+#facility-results .facility-evaluation-table th:nth-child(5){width:240px}
+#facility-results .facility-evaluation-table th:nth-child(6){width:240px}
+.facility-distance-value{display:block;font-size:21px;font-weight:750;margin:5px 0;color:#193d52}
+.facility-evaluation-table small{display:block;margin-top:5px;font-weight:400;color:#465d69}
+.facility-evaluation-table .text-button{font-size:15px;line-height:1.6;text-align:left;white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.facility-route-difference{display:block;font-size:13px;line-height:1.6;margin-top:9px;border-left:3px solid #a85c14;padding-left:8px;color:#76470c}
+.facility-evaluation-table .facility-status{display:inline-block;min-width:5em;background:#e4edf1;color:#123f54;padding:3px 8px;border-radius:4px}
+.facility-evaluation-table .facility-status.unevaluated{background:#fff1dc;color:#704409}
+@media(max-width:640px){.facility-scroll-controls{flex-wrap:wrap;padding:8px}.facility-scroll-controls>span{width:100%;font-size:13px}#facility-results .facility-evaluation-table th:first-child{width:160px}.facility-plan-basis{font-size:14px}}
+@media print{.facility-scroll-controls{display:none!important}#facility-results{max-height:none;overflow:visible;border:0}.facility-evaluation-table{min-width:0!important;font-size:10px}#facility-results .facility-evaluation-table th,#facility-results .facility-evaluation-table td{position:static!important;width:auto!important;padding:4px}}
+.nf-entrance-evidence{margin:12px 0;padding:12px 14px;background:#edf5f8;border-left:4px solid #39728c;border-radius:3px}.nf-entrance-evidence p{font-size:14px}.facility-photo-evidence{display:block;margin-top:9px;padding:8px;border-left:3px solid #39728c;background:#edf5f8;font-weight:400;font-size:13px}.facility-photo-evidence a{color:#175a86}.facility-baseline-action{font:inherit;padding:8px 12px;background:white;border:1px solid #b47534;border-radius:5px;color:#684218;cursor:pointer}.facility-baseline-action[hidden]{display:none}

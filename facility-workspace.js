@@ -200,6 +200,13 @@
     ui.selection.append(element('h3', {}, f.name), note(f.address || '住所未収録'));
     if (!isPoint(f)) ui.selection.append(note('施設の位置確認待ち。施設マーカーと距離順は表示しません。', true));
     else ui.selection.append(note(f.pointStatus === 'entrance-confirmed' ? '確認済み入口の位置' : '施設代表点。入口・校門の位置は未確認です。'));
+    const entranceEvidence=!isLocal()&&global.FacilityEntranceEvidence&&global.FacilityEntranceEvidence.find(f);
+    if(entranceEvidence){
+      const evidence=element('div',{class:'nf-entrance-evidence'});
+      evidence.append(element('strong',{},'入口と乗り場の写真照合'),note(entranceEvidence.summary),note(entranceEvidence.finding));
+      evidence.append(element('a',{href:'./docs/facility-entrance-review.html#'+encodeURIComponent(entranceEvidence.facilityId),target:'_blank',rel:'noopener'},'写真・公式資料の確認結果を見る'));
+      ui.selection.append(evidence);
+    }
     if (f.note) ui.selection.append(note(f.note, true));
     const named = !isLocal() && rows(f.candidateMpIds).length > 0, choices = measuredCandidates(f);
     ui.selection.append(element('h4', {class: 'nf-candidate-heading'}, named ? '周辺MPの確認候補' : '直線距離が近いMP'));
