@@ -14,7 +14,7 @@
   }
   function createEntrance(){
     const el=make('section',{id:'nw-entrance','aria-labelledby':'nw-entrance-title'});
-    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 8.31.2'));
+    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 8.31.3'));
     const intro=make('header',{class:'nw-entrance-intro'});intro.append(make('h1',{id:'nw-entrance-title'},'今日は、何をしますか？'),make('p',{},'目的を選ぶと、その作業に必要な機能が開きます。'));
     const cards=make('div',{class:'nw-entry-cards'});
     for(const p of config.entranceProfiles){
