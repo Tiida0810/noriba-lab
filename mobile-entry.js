@@ -139,7 +139,7 @@
     const workspaceLink = workspaceRequested(global.location.href);
     const explicitWorkspace = workspaceLink && new URL(global.location.href).searchParams.has('workspace');
     const autoRequested = shouldOpen({ width: global.innerWidth, href: global.location.href, seen }) || explicitWorkspace && global.innerWidth > 0 && global.innerWidth <= 900;
-    if (autoRequested) {
+    if (autoRequested && !(workspaceLink && global.NoribaStartup?.active)) {
       if (workspaceLink && typeof global.NoribaWorkspace?.init === 'function' && typeof global.setTimeout === 'function') {
         // The shared workspace owns the normal entrance on every screen size.
         // Keep the legacy page usable if that optional module cannot initialize.

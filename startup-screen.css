@@ -1,0 +1,18 @@
+/* The startup surface stays visible until the shared entrance is ready. */
+html[data-noriba-startup] body > :not(#loading-panel):not(script):not(style):not(noscript){visibility:hidden;pointer-events:none}
+html[data-noriba-startup] #loading-panel,html[data-noriba-startup] #loading-panel[hidden]{display:grid!important;visibility:visible;pointer-events:auto}
+html[data-noriba-startup] body{overflow:hidden}
+#loading-panel{background:#f5f7fa;color:#182b3a;z-index:10000;padding:24px}
+#loading-panel>div{width:min(100%,520px);max-width:520px;background:#fff;border:1px solid #ccd6df;border-radius:16px;padding:32px;box-shadow:0 8px 32px #182b3a0d}
+#loading-panel .startup-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin:0 0 28px}
+#loading-panel .startup-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#255574;color:#fff;font-size:25px}
+#loading-panel .loading-spinner{border-color:#dbe4eb;border-top-color:#255574;width:24px;height:24px}
+#loading-panel h2{font-size:22px;letter-spacing:0;margin:16px 0 12px;line-height:1.5}
+#loading-panel p{font-size:14px;line-height:1.8;color:#465c6d}
+#loading-panel .help{font-size:12px;margin-top:24px;color:#536776}
+#loading-panel a{color:#174f76;font-size:15px;font-weight:700;display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid #8a9fab;border-radius:7px}
+#loading-panel a[hidden]{display:none}
+#loading-panel details{margin-top:18px;overflow-wrap:anywhere}
+html[data-noriba-startup=error] #loading-panel .loading-spinner{display:none}
+@media(max-width:600px){#loading-panel{padding:20px}#loading-panel>div{padding:24px}#loading-panel h2{font-size:20px}}
+@media print{#loading-panel{display:none!important}}

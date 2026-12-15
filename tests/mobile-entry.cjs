@@ -26,7 +26,7 @@ function harness(options = {}) {
   heading.id='lg-heading'; workspaceHeading.id='workspace-screen-title';
   document={body,activeElement:body,createElement:tag=>new Element(tag),querySelector:selector=>selector==='.masthead .header-note'?host:selector==='dialog[open]'?nodes.find(n=>n.tagName==='dialog'&&n.open)||null:null,getElementById:id=>nodes.find(n=>n.id===id)||null};
   const planner={workspace:{navigate(screen,opts){calls.push({screen,opts}); return options.blocked?{ok:false,reason:'未反映の入力があります'}:{ok:true};}},loadWork(){throw Error('Never replace user work');},setRegion(){throw Error('Never replace region');}};
-  const window={document,innerWidth:options.width??390,location:{href:options.href||base},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if(options.storageThrows)throw Error('Storage unavailable');storage.set(k,v);}},addEventListener:(k,fn)=>{events[k]=fn;},setTimeout:fn=>{timers.push(fn);return timers.length;},NoribaWorkspace:options.shell};
+  const window={document,innerWidth:options.width??390,location:{href:options.href||base},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{if(options.storageThrows)throw Error('Storage unavailable');storage.set(k,v);}},addEventListener:(k,fn)=>{events[k]=fn;},setTimeout:fn=>{timers.push(fn);return timers.length;},NoribaWorkspace:options.shell,NoribaStartup:options.startup};
   vm.runInNewContext(source,{window,URL,Number,Object,Array,module:{exports:{}},console});
   const instance=window.MobileEntry.init(planner);
   return {window,document,nodes,storage,calls,instance,events,timers,tick:()=>timers.shift()?.(),dialog:nodes.find(n=>n.id==='mobile-entry'),button:action=>nodes.find(n=>n.attrs['data-mobile-action']===action)};
@@ -128,4 +128,15 @@ test('the hook preserves existing local text fixes and all inline scripts parse'
     new vm.Script(match[2],{filename:'index-inline-'+(++count)});
   }
   assert.equal(count,10);
+});
+
+test('managed startup never opens the old mobile entrance while pending or showing a retry error',()=>{
+  for(const suffix of ['', '?entry=mobile','?workspace=nakama'])for(const shell of [undefined,{init(){},ready:false}]){
+    const h=harness({href:base+suffix,shell,startup:{active:true}});
+    assert.equal(h.dialog.open,false,suffix);assert.equal(h.timers.length,0);assert.equal(h.calls.length,0);assert.equal(h.storage.size,0);
+  }
+});
+
+test('inactive startup preserves the original standalone mobile recovery path',()=>{
+  const h=harness({startup:{active:false}});assert.equal(h.dialog.open,true);assert.equal(h.calls.length,0);
 });

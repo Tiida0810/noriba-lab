@@ -8436,7 +8436,8 @@
       "id": "jr_nakama",
       "name": "JR中間駅",
       "aliases": [
-        "中間駅"
+        "中間駅",
+        "中間"
       ],
       "priority": true,
       "category": "駅",
@@ -8549,7 +8550,8 @@
       "id": "jr_chikuzen_habu",
       "name": "JR筑前垣生駅",
       "aliases": [
-        "筑前垣生駅"
+        "筑前垣生駅",
+        "筑前垣生"
       ],
       "priority": false,
       "category": "駅",
@@ -8574,9 +8576,12 @@
     },
     {
       "id": "toritani_station",
-      "name": "通谷駅",
+      "name": "筑豊電気鉄道 通谷駅",
       "aliases": [
-        "通谷電停"
+        "通谷電停",
+        "通谷駅",
+        "通谷",
+        "ちくてつ 通谷駅"
       ],
       "priority": false,
       "category": "駅",

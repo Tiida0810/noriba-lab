@@ -40,3 +40,31 @@ test('application routes use filtered facilities and stale signatures without ch
 test('missing policy refuses built-in Nakama with a visible error, and does not block imported or other regions',()=>{
  const c={FacilityElevationSupplement:{apply:m=>m},LandmarkAddresses:{apply:m=>m}};const evaluate=new Function('window',implementation('evaluationRegion')+';return evaluationRegion;')(c);assert.throws(()=>evaluate(original),/施設対象を整理する部品/);for(const m of [{...original,key:'umi'},{...original,importMetadata:{settings:{}}}])assert.strictEqual(evaluate(m),m);
 });
+
+test('Nakama station names distinguish JR and Chikutetsu without changing routing or saved-work identity',()=>{
+ const expected=new Map([
+  ['lm:71b82e1f0888bf3f','JR中間駅'],['lm:d3b55c36dc7c9eb3','JR筑前垣生駅'],
+  ['lm:15c6647ba9e75ba2','筑豊電気鉄道 通谷駅'],['lm:84316898b2d3cbb3','筑豊電気鉄道 東中間駅'],
+  ['lm:c4319e9440237df4','筑豊電気鉄道 筑豊中間駅'],['lm:8f8984b09f315163','筑豊電気鉄道 希望が丘高校前駅']
+ ]),G=require('../facility-guidance.js'),region=P.apply(original);
+ for(const [id,name] of expected){
+  const old=original.facilities.find(f=>f.id===id),f=region.facilities.find(f=>f.id===id);
+  assert.equal(f.name,name);assert(f.aliases.includes(old.name));assert.equal(f.id,old.id);assert.equal(f.lat,old.lat);assert.equal(f.lon,old.lon);assert.equal(f.z,old.z);assert.equal(f.category,old.category);assert.equal(G.sourceSignature(f),G.sourceSignature(old));
+  assert.deepEqual(P.presentFacility(f,original),f);
+  for(const outside of [{...original,key:'umi'},{...original,importMetadata:{}}])assert.strictEqual(P.presentFacility(old,outside),old);
+ }
+ assert.strictEqual(region.stops,original.stops);
+});
+
+test('operator names and original station names remain searchable in the 31-facility catalog',()=>{
+ const evidenceContext={};evidenceContext.window=evidenceContext;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../facility-entrance-evidence.js'),'utf8'),evidenceContext);
+ const merged=W.mergeNakamaCatalog(C,original,f=>evidenceContext.FacilityEntranceEvidence.find(f));
+ assert.equal(merged.facilities.length,31);
+ const jr=W.filterRows(merged.facilities,'JR'),chikutetsu=W.filterRows(merged.facilities,'筑豊電気鉄道');
+ assert.equal(jr.length,2);assert.equal(chikutetsu.length,4);assert.equal(W.filterRows(merged.facilities,'ちくてつ').length,4);
+ for(const f of [...jr,...chikutetsu])assert.equal(f.category,'駅');
+ assert.equal(W.filterRows(merged.facilities,'通谷駅')[0].name,'筑豊電気鉄道 通谷駅');
+ assert.equal(W.filterRows(merged.facilities,'希望が丘高校前')[0].name,'筑豊電気鉄道 希望が丘高校前駅');
+ assert.equal(C.facilities.find(f=>f.id==='toritani_station').name,'筑豊電気鉄道 通谷駅');
+ assert(C.facilities.find(f=>f.id==='toritani_station').aliases.includes('通谷駅'));
+});

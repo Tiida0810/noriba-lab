@@ -27,7 +27,7 @@
   }
   function createEntrance(){
     const el=make('section',{id:'nw-entrance','aria-labelledby':'nw-entrance-title'});
-    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 8.32.0'));
+    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 '+api.version));
     const intro=make('header',{class:'nw-entrance-intro'});intro.append(make('h1',{id:'nw-entrance-title'},'今日は、何をしますか？'),make('p',{},'目的を選ぶと、その作業に必要な機能が開きます。'));
     const cards=make('div',{class:'nw-entry-cards'});
     for(const p of config.entranceProfiles){
@@ -256,9 +256,10 @@
     global.NoribaFacilities?.init(api,{host:$('nw-facility-host')}).catch(e=>message('施設データを読み込めませんでした：'+e.message,true));
     if(config.getProfile(requested))await openProfile(requested);
     global.addEventListener('resize',()=>{if(ready){const wasMobile=doc.body.dataset.nwMobile==='true';if(wasMobile&&!isMobile()&&categoryOverview&&!entrance)openCategory(profile.categories[0].id,{forceChooser:true});else showContent();}});
+    global.NoribaStartup?.complete();
     return true;
   }
   const publicApi={init,restoreSavedWork,openProfile,openCategory,openTask,openWaitingForStop,showCategories,showEntrance,onLegacyRender,isFacilitySearch,announce:message,getState:()=>({ready,profile:profile?.id||null,category:category?.id||null,task:task?.id||null,entrance,changing,mobile:isMobile(),categoryOverview})};
   Object.defineProperty(publicApi,'ready',{get:()=>ready});global.NoribaWorkspace=publicApi;
-  let attempts=0;const timer=global.setInterval(()=>{attempts++;if(global.PlannerUI?.workspace?.getState().ready){init().then(done=>{if(done||attempts>1200)global.clearInterval(timer);}).catch(e=>{global.clearInterval(timer);console.error('Workspace initialization:',e);});}if(attempts>1200)global.clearInterval(timer);},100);
+  let attempts=0;const timer=global.setInterval(()=>{attempts++;if(global.PlannerUI?.workspace?.getState().ready){init().then(done=>{if(done||attempts>1200)global.clearInterval(timer);}).catch(e=>{global.clearInterval(timer);global.NoribaStartup?.fail(e);console.error('Workspace initialization:',e);});}if(attempts>1200)global.clearInterval(timer);},100);
 })(window);

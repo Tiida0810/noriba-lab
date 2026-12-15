@@ -344,7 +344,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:71b82e1f0888bf3f",
-        "name": "中間",
+        "name": "JR中間駅",
         "lat": 33.82776,
         "lon": 130.709355,
         "z": 3.2600000000000002,
@@ -755,7 +755,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:d3b55c36dc7c9eb3",
-        "name": "筑前垣生",
+        "name": "JR筑前垣生駅",
         "lat": 33.818445,
         "lon": 130.702375,
         "z": 9.47,
@@ -838,7 +838,7 @@
     },
     {
       "facilityId": "toritani_station",
-      "name": "通谷駅",
+      "name": "筑豊電気鉄道 通谷駅",
       "matchedCatalogIds": [
         "toritani_station",
         "lm:15c6647ba9e75ba2"
@@ -880,7 +880,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:15c6647ba9e75ba2",
-        "name": "通谷",
+        "name": "筑豊電気鉄道 通谷駅",
         "lat": 33.82303,
         "lon": 130.72701,
         "z": 9.76,
@@ -2975,7 +2975,7 @@
     },
     {
       "facilityId": "lm:8f8984b09f315163",
-      "name": "希望が丘高校前",
+      "name": "筑豊電気鉄道 希望が丘高校前駅",
       "matchedCatalogIds": [
         "lm:8f8984b09f315163"
       ],
@@ -3019,7 +3019,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:8f8984b09f315163",
-        "name": "希望が丘高校前",
+        "name": "筑豊電気鉄道 希望が丘高校前駅",
         "lat": 33.808505,
         "lon": 130.71152,
         "z": 9.09,
@@ -3150,7 +3150,7 @@
     },
     {
       "facilityId": "lm:84316898b2d3cbb3",
-      "name": "東中間",
+      "name": "筑豊電気鉄道 東中間駅",
       "matchedCatalogIds": [
         "lm:84316898b2d3cbb3"
       ],
@@ -3197,7 +3197,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:84316898b2d3cbb3",
-        "name": "東中間",
+        "name": "筑豊電気鉄道 東中間駅",
         "lat": 33.820485,
         "lon": 130.72187000000002,
         "z": 13.64,
@@ -3280,7 +3280,7 @@
     },
     {
       "facilityId": "lm:c4319e9440237df4",
-      "name": "筑豊中間",
+      "name": "筑豊電気鉄道 筑豊中間駅",
       "matchedCatalogIds": [
         "lm:c4319e9440237df4"
       ],
@@ -3315,7 +3315,7 @@
       ],
       "calculationSnapshot": {
         "id": "lm:c4319e9440237df4",
-        "name": "筑豊中間",
+        "name": "筑豊電気鉄道 筑豊中間駅",
         "lat": 33.81691,
         "lon": 130.71684,
         "z": 8.99,
