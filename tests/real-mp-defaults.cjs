@@ -85,7 +85,7 @@ test('new work requires all 213 valid public positions, while explicit partial c
   }
 });
 
-test('initial plans preserve every original coordinate, unknown endpoint height and independent A/B/C edits', async () => {
+test('initial plans preserve every original coordinate, registered endpoint height and independent A/B/C edits', async () => {
   const h = harness(), originalBundle = JSON.stringify(bundle), before = work(), originalWork = JSON.stringify(before);
   const result = await h.guide.createInitialComparisonWork(before);
   assert.equal(JSON.stringify(before), originalWork, 'initial construction must not overwrite saved work');
@@ -104,7 +104,7 @@ test('initial plans preserve every original coordinate, unknown endpoint height 
       assert.ok(point, stop.id);
       assert.equal(point.lat, stop.lat);
       assert.equal(point.lon, stop.lon);
-      assert.equal(point.z, null);
+      assert.equal(point.z, stop.elevationM ?? null);
       assert.equal(point.projectionOffsetM, null);
       assert.equal(point.source, 'field_registry_coordinate');
       assert.deepEqual(copy(point.originalCoordinate), { lat: stop.lat, lon: stop.lon });

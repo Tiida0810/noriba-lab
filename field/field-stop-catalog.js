@@ -11,12 +11,13 @@
   function timestamp(value){if(typeof value!=='string'||!value)throw Error('停留所一覧の書出し日時を確認してください。');return core().validateWorkspace({schemaVersion:2,records:[],updatedAt:value}).updatedAt;}
   function now(options){return timestamp(options&&options.now!==undefined?options.now:new Date().toISOString());}
   function normalizeEntry(raw){
-    object(raw,'停留所');keys(raw,ENTRY_FIELDS.concat('positionNote'),'停留所');
+    object(raw,'停留所');keys(raw,ENTRY_FIELDS.concat('positionNote','elevationBasis'),'停留所');
     for(const key of ['municipality','service','mpId','name'])if(typeof raw[key]!=='string')throw Error('自治体・サービス・番号・名前は文字で指定してください。番号001と1は区別します。');
     for(const key of ['lat','lon','elevationM'])if(raw[key]!==undefined&&raw[key]!==null&&(typeof raw[key]!=='number'||!Number.isFinite(raw[key])))throw Error('参考位置と標高は有限の数値か未入力で指定してください。');
     if(raw.address!==undefined&&raw.address!==null&&typeof raw.address!=='string')throw Error('住所は文字で指定してください。');
     if(raw.positionNote!==undefined&&(typeof raw.positionNote!=='string'||raw.positionNote.length>2000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(raw.positionNote)))throw Error('位置に関する注意は2000文字以内の文字で指定してください。');
-    const normalized=core().normalizeRecord(raw),entry={};for(const key of ENTRY_FIELDS)entry[key]=normalized[key];if(raw.positionNote!==undefined)entry.positionNote=raw.positionNote;return entry;
+    if(raw.elevationBasis!==undefined&&(typeof raw.elevationBasis!=='string'||raw.elevationBasis.length>950||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(raw.elevationBasis)))throw Error('標高の根拠は950文字以内の文字で指定してください。');
+    const normalized=core().normalizeRecord(raw),entry={};for(const key of ENTRY_FIELDS)entry[key]=normalized[key];if(raw.positionNote!==undefined)entry.positionNote=raw.positionNote;if(raw.elevationBasis!==undefined)entry.elevationBasis=raw.elevationBasis;return entry;
   }
   function keyOf(raw){return core().keyOf(normalizeEntry(raw));}
   function empty(options={}){return {format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:[]};}
@@ -35,18 +36,18 @@
   function stringify(catalog){return JSON.stringify(validate(catalog));}
   function fromRegistry(raw,options={}){
     const workspace=core().validateWorkspace(raw),catalog=empty(options);
-    catalog.entries=workspace.records.filter((record,index)=>record.active!==false&&!record.archived&&raw.records[index].archived!==true).map(record=>{const entry={};for(const key of ENTRY_FIELDS)entry[key]=record[key];return entry;});
+    catalog.entries=workspace.records.filter((record,index)=>record.active!==false&&!record.archived&&raw.records[index].archived!==true).map(record=>{const entry={};for(const key of ENTRY_FIELDS)entry[key]=record[key];if(record.elevationM!==null&&record.coordinateBasis)entry.elevationBasis=record.coordinateBasis.slice(0,950);return entry;});
     return validate(catalog);
   }
   function localDay(at){const date=new Date(at),pad=n=>String(n).padStart(2,'0');return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());}
   function createCaptureFields(raw,options={}){
-    const entry=normalizeEntry(raw),at=now(options),record=core().normalizeRecord({...entry,observedAt:localDay(at),coordinateBasis:REFERENCE_NOTICE,confirmation:'unconfirmed',notes:entry.positionNote||'',photo:null,additionalPhotos:[],video:null}),fields={};
+    const entry=normalizeEntry(raw),at=now(options),record=core().normalizeRecord({...entry,observedAt:localDay(at),coordinateBasis:[REFERENCE_NOTICE,entry.elevationM!==null?entry.elevationBasis:''].filter(Boolean).join('／').slice(0,1000),confirmation:'unconfirmed',notes:entry.positionNote||'',photo:null,additionalPhotos:[],video:null}),fields={};
     for(const key of CAPTURE_FIELDS)fields[key]=record[key];return fields;
   }
   function fromPublicData(raw,options={}){
     object(raw,'公開案内の停留所一覧');
     if(raw.schemaVersion!==1||!Array.isArray(raw.stops)||!raw.stops.length||raw.stops.length>LIMITS.entries)throw Error('公開案内の停留所一覧を読み込めません。');
-    return validate({format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:raw.stops.map(stop=>{object(stop,'公開案内の停留所');if(!(typeof stop.id==='string'&&stop.id.trim()||typeof stop.id==='number'&&Number.isFinite(stop.id)))throw Error('公開案内のMP番号を確認してください。');const entry={municipality:'中間市',service:'のるーとなかま',mpId:String(stop.id),name:stop.name,lat:stop.excludeFromNearby===true?null:stop.lat,lon:stop.excludeFromNearby===true?null:stop.lon,elevationM:null,address:''};if(stop.positionNote!==undefined)entry.positionNote=stop.positionNote;return entry;})});
+    return validate({format:FORMAT,schemaVersion:1,exportedAt:now(options),entries:raw.stops.map(stop=>{object(stop,'公開案内の停留所');if(stop.elevationM!=null&&(typeof stop.elevationM!=='number'||!Number.isFinite(stop.elevationM)||stop.elevationM< -500||stop.elevationM>10000))throw Error('実MPの標高を確認してください。');if(!(typeof stop.id==='string'&&stop.id.trim()||typeof stop.id==='number'&&Number.isFinite(stop.id)))throw Error('公開案内のMP番号を確認してください。');const entry={municipality:'中間市',service:'のるーとなかま',mpId:String(stop.id),name:stop.name,lat:stop.excludeFromNearby===true?null:stop.lat,lon:stop.excludeFromNearby===true?null:stop.lon,elevationM:stop.excludeFromNearby===true?null:(stop.elevationM==null?null:stop.elevationM),address:''};if(stop.positionNote!==undefined)entry.positionNote=stop.positionNote;if(entry.elevationM!==null)entry.elevationBasis=['登録座標の参考標高（測量値ではありません）',typeof stop.elevationSource==='string'?stop.elevationSource:'出典未記載',typeof stop.elevationBasis==='string'?stop.elevationBasis:''].filter(Boolean).join('／');return entry;})});
   }
   const api=Object.freeze({version:'1.2.0',FORMAT,LIMITS,REFERENCE_NOTICE,empty,validate,parse,stringify,fromRegistry,fromPublicData,keyOf,createCaptureFields});
   global.FieldStopCatalog=api;if(typeof module==='object'&&module.exports)module.exports=api;

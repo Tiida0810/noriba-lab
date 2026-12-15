@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "totalPlanned": 213,
   "sourceNote": "中間市の実MP213地点を自主調査の受領台帳・原素材と照合。計算上の初期213仮配置とは別です。既存184地点に2026年12月5日受領の401〜429の29地点を追加し、写真は213地点427枚。公開済み動画リンクは93地点（11月29日の公開状況記録）で、原本動画の所持・制作完了とは別です。写真の撮影日を受領日や動画日時から推定していません。429には市提供地図と現地看板の位置相違の現地報告があり、市の確認済み訂正や移設とは扱いません。",
   "stops": [
@@ -33,7 +33,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "102",
@@ -64,7 +69,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "103",
@@ -95,7 +105,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "104",
@@ -126,7 +141,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 13.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "105",
@@ -157,7 +177,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "106",
@@ -188,7 +213,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "107",
@@ -219,7 +249,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "108",
@@ -250,7 +285,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "109",
@@ -281,7 +321,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "110",
@@ -312,7 +357,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "111",
@@ -343,7 +393,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "112",
@@ -374,7 +429,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "113",
@@ -405,7 +465,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "114",
@@ -436,7 +501,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "115",
@@ -467,7 +537,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "116",
@@ -498,7 +573,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 9.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "117",
@@ -529,7 +609,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "118",
@@ -560,7 +645,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "119",
@@ -591,7 +681,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "120",
@@ -622,7 +717,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "121",
@@ -653,7 +753,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "122",
@@ -684,7 +789,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "123",
@@ -715,7 +825,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "124",
@@ -746,7 +861,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "125",
@@ -777,7 +897,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "126",
@@ -808,7 +933,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "127",
@@ -839,7 +969,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "128",
@@ -870,7 +1005,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "201",
@@ -901,7 +1041,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "202",
@@ -932,7 +1077,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "203",
@@ -963,7 +1113,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "204",
@@ -994,7 +1149,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "205",
@@ -1025,7 +1185,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "2026年11月1日に須賀神社駐車場へ移設。11月29日受領の写真・座標資料を採用。市の移設告知 https://www.city.nakama.lg.jp/soshiki/19/21398.html と受領記録の場所説明を照合。"
+      "note": "2026年11月1日に須賀神社駐車場へ移設。11月29日受領の写真・座標資料を採用。市の移設告知 https://www.city.nakama.lg.jp/soshiki/19/21398.html と受領記録の場所説明を照合。",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "206",
@@ -1056,7 +1221,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "207",
@@ -1087,7 +1257,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "211",
@@ -1125,7 +1300,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "212",
@@ -1163,7 +1343,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "213",
@@ -1201,7 +1386,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "214",
@@ -1239,7 +1429,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "215",
@@ -1270,7 +1465,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "216",
@@ -1301,7 +1501,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "217",
@@ -1339,7 +1544,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "218",
@@ -1377,7 +1587,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "219",
@@ -1415,7 +1630,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "229",
@@ -1453,7 +1673,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "230",
@@ -1491,7 +1716,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "231",
@@ -1529,7 +1759,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 1.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "232",
@@ -1567,7 +1802,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "233",
@@ -1605,7 +1845,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "234",
@@ -1643,7 +1888,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "235",
@@ -1681,7 +1931,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "236",
@@ -1719,7 +1974,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "237",
@@ -1757,7 +2017,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "301",
@@ -1788,7 +2053,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "302",
@@ -1819,7 +2089,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 2.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "303",
@@ -1850,7 +2125,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "304",
@@ -1881,7 +2161,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "305",
@@ -1912,7 +2197,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "306",
@@ -1943,7 +2233,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "307",
@@ -1974,7 +2269,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "308",
@@ -2005,7 +2305,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "309",
@@ -2036,7 +2341,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "310",
@@ -2067,7 +2377,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "311",
@@ -2098,7 +2413,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "312",
@@ -2129,7 +2449,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "313",
@@ -2160,7 +2485,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "314",
@@ -2191,7 +2521,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "315",
@@ -2222,7 +2557,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 9.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "316",
@@ -2253,7 +2593,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 20.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "317",
@@ -2284,7 +2629,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 14.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "318",
@@ -2315,7 +2665,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "319",
@@ -2346,7 +2701,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "320",
@@ -2377,7 +2737,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "321",
@@ -2408,7 +2773,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "322",
@@ -2439,7 +2809,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "323",
@@ -2470,7 +2845,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 9.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "324",
@@ -2501,7 +2881,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 11.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "501",
@@ -2532,7 +2917,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "502",
@@ -2570,7 +2960,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "503",
@@ -2608,7 +3003,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "504",
@@ -2646,7 +3046,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 11.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "505",
@@ -2684,7 +3089,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 11.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "506",
@@ -2722,7 +3132,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 17.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "507",
@@ -2753,7 +3168,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 14.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "508",
@@ -2784,7 +3204,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 9.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "509",
@@ -2815,7 +3240,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 13.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "510",
@@ -2846,7 +3276,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 24.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "511",
@@ -2877,7 +3312,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "512",
@@ -2908,7 +3348,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "513",
@@ -2946,7 +3391,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "514",
@@ -2984,7 +3434,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "515",
@@ -3022,7 +3477,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "516",
@@ -3060,7 +3520,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。"
+      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "517",
@@ -3098,7 +3563,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。"
+      "note": "MP原本名称には中間市立病院が残っていますが、同院は閉院済みです。診療施設としての案内ではありません。",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "518",
@@ -3122,7 +3592,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.8,
+      "elevationSource": "1m（レーザ）",
+      "elevationBasis": "原資料の標高欄は欠測（---）。登録座標を国土地理院の標高取得サービスで2026-12-15に照会して補完。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "gsi_coordinate_lookup",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "519",
@@ -3167,7 +3642,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "520",
@@ -3205,7 +3685,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "521",
@@ -3236,7 +3721,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "522",
@@ -3267,7 +3757,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "523",
@@ -3305,7 +3800,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "524",
@@ -3343,7 +3843,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "525",
@@ -3374,7 +3879,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 9.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "526",
@@ -3405,7 +3915,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "527",
@@ -3436,7 +3951,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "528",
@@ -3467,7 +3987,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "529",
@@ -3505,7 +4030,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "530",
@@ -3543,7 +4073,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "531",
@@ -3581,7 +4116,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 22.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "532",
@@ -3619,7 +4159,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 25.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "533",
@@ -3657,7 +4202,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "534",
@@ -3695,7 +4245,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "535",
@@ -3733,7 +4288,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "536",
@@ -3764,7 +4324,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "537",
@@ -3795,7 +4360,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "538",
@@ -3826,7 +4396,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "539",
@@ -3864,7 +4439,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "540",
@@ -3902,7 +4482,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "541",
@@ -3940,7 +4525,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "601",
@@ -3978,7 +4568,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 21.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "602",
@@ -4016,7 +4611,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 19.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "603",
@@ -4054,7 +4654,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 25.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "604",
@@ -4092,7 +4697,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 10.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "605",
@@ -4130,7 +4740,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 10.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "606",
@@ -4175,7 +4790,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 4.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "607",
@@ -4220,7 +4840,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 18.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "608",
@@ -4265,7 +4890,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 28.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "609",
@@ -4317,7 +4947,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 15.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "610",
@@ -4355,7 +4990,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 37.9,
+      "elevationSource": "1m（レーザ）",
+      "elevationBasis": "原資料の標高欄は欠測（---）。登録座標を国土地理院の標高取得サービスで2026-12-15に照会して補完。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "gsi_coordinate_lookup",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "611",
@@ -4393,7 +5033,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 32.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "612",
@@ -4431,7 +5076,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 24.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "613",
@@ -4469,7 +5119,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 18.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "614",
@@ -4507,7 +5162,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 30.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "615",
@@ -4538,7 +5198,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 32.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "616",
@@ -4576,7 +5241,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 39.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "617",
@@ -4607,7 +5277,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 41.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "618",
@@ -4645,7 +5320,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 46.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "619",
@@ -4683,7 +5363,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 52.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "620",
@@ -4721,7 +5406,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 48.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "621",
@@ -4759,7 +5449,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 45.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "622",
@@ -4797,7 +5492,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "623",
@@ -4835,7 +5535,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 35.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "624",
@@ -4873,7 +5578,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 28.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "625",
@@ -4911,7 +5621,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 6.9,
+      "elevationSource": "1m（レーザ）",
+      "elevationBasis": "原資料の標高欄は欠測（---）。登録座標を国土地理院の標高取得サービスで2026-12-15に照会して補完。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "gsi_coordinate_lookup",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "626",
@@ -4949,7 +5664,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 7.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "627",
@@ -4987,7 +5707,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "628",
@@ -5032,7 +5757,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 3.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "629",
@@ -5070,7 +5800,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 8.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "630",
@@ -5108,7 +5843,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 47.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "631",
@@ -5146,7 +5886,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 48.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "632",
@@ -5184,7 +5929,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 39.7,
+      "elevationSource": "1m（レーザ）",
+      "elevationBasis": "原資料の標高欄は欠測（---）。登録座標を国土地理院の標高取得サービスで2026-12-15に照会して補完。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "gsi_coordinate_lookup",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "633",
@@ -5222,7 +5972,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "634",
@@ -5260,7 +6015,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "635",
@@ -5298,7 +6058,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 30.0,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "636",
@@ -5336,7 +6101,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 33.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "637",
@@ -5374,7 +6144,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 39.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "638",
@@ -5412,7 +6187,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 39.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "639",
@@ -5450,7 +6230,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "640",
@@ -5488,7 +6273,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 12.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "641",
@@ -5526,7 +6316,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 36.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "642",
@@ -5564,7 +6359,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 33.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "643",
@@ -5602,7 +6402,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 31.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "644",
@@ -5633,7 +6438,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 41.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "645",
@@ -5664,7 +6474,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 26.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "646",
@@ -5702,7 +6517,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 15.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "647",
@@ -5740,7 +6560,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 15.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "648",
@@ -5778,7 +6603,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 13.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "649",
@@ -5816,7 +6646,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 20.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "650",
@@ -5854,7 +6689,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 16.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "651",
@@ -5892,7 +6732,12 @@
         }
       ],
       "excludeFromNearby": false,
-      "note": ""
+      "note": "",
+      "elevationM": 5.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "208",
@@ -5923,7 +6768,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "209",
@@ -5954,7 +6804,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "210",
@@ -5985,7 +6840,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "220",
@@ -6023,7 +6883,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 4.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "221",
@@ -6054,7 +6919,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "222",
@@ -6085,7 +6955,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "223",
@@ -6116,7 +6991,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "224",
@@ -6147,7 +7027,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "225",
@@ -6178,7 +7063,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "226",
@@ -6209,7 +7099,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "227",
@@ -6240,7 +7135,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "228",
@@ -6271,7 +7171,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "238",
@@ -6302,7 +7207,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 3.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "239",
@@ -6333,7 +7243,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "240",
@@ -6364,7 +7279,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 2.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "401",
@@ -6395,7 +7315,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 15.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "402",
@@ -6426,7 +7351,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 7.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "403",
@@ -6457,7 +7387,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 7.5,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "404",
@@ -6488,7 +7423,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "405",
@@ -6519,7 +7459,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 7.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "406",
@@ -6550,7 +7495,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 9.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "407",
@@ -6581,7 +7531,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 9.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "408",
@@ -6612,7 +7567,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 9.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "409",
@@ -6643,7 +7603,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 9.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "410",
@@ -6674,7 +7639,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 17.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "411",
@@ -6705,7 +7675,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 16.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "412",
@@ -6736,7 +7711,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 18.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "413",
@@ -6767,7 +7747,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 19.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "414",
@@ -6798,7 +7783,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 27.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "415",
@@ -6829,7 +7819,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 9.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "416",
@@ -6860,7 +7855,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 6.9,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "417",
@@ -6891,7 +7891,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 17.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "418",
@@ -6922,7 +7927,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 18.8,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "419",
@@ -6953,7 +7963,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 22.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "420",
@@ -6984,7 +7999,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 17.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "421",
@@ -7015,7 +8035,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 26.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "422",
@@ -7046,7 +8071,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 26.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "423",
@@ -7077,7 +8107,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 17.7,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "424",
@@ -7108,7 +8143,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 17.6,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "425",
@@ -7139,7 +8179,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 19.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "426",
@@ -7170,7 +8215,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 19.4,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "427",
@@ -7201,7 +8251,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 31.3,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "428",
@@ -7232,7 +8287,12 @@
       ],
       "videos": [],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。"
+      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "elevationM": 41.1,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     },
     {
       "id": "429",
@@ -7287,7 +8347,12 @@
         "original_map_marker_preserved": true,
         "production_note": "第5組の429ショート、横長の429区間、台本、投稿文に位置相違の注意・提出位置・現地写真を含める。"
       },
-      "positionNote": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。"
+      "positionNote": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。",
+      "elevationM": 35.2,
+      "elevationSource": "DEM1A",
+      "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
+      "elevationAcquisitionMethod": "source_image",
+      "elevationCheckedAt": "2026-12-15"
     }
   ],
   "facilities": [
@@ -7855,13 +8920,23 @@
       "videos": 216,
       "coordinateScreens": 215,
       "total": 858
+    },
+    "elevation": {
+      "checkedAt": "2026-12-15",
+      "registeredMpCount": 213,
+      "elevationCount": 213,
+      "sourceImageCount": 209,
+      "coordinateLookupCount": 4,
+      "missingCount": 0,
+      "basis": "登録座標における国土地理院DEMの参考標高。現地測量・道路面高さ・待つ場所の安全性の確認とは別。原画像に値がない地点は座標照会で補完し、各地点に方法と出典を保持。"
     }
   },
   "policy": "受領した213地点の中の候補。距離は入口未確認の代表点からの直線距離です。全地点の資料取得は、現行運行・施設入口・徒歩経路・待機範囲・安全性の確認完了を意味しません。徒歩時間・安全・利用可能性を確定しません。",
   "sources": {
     "officialMpService": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
     "survey": "自主調査・受領原素材照合台帳（11月29日以前、12月1日15地点、12月5日29地点受領。12月7日に追加29地点を照合）",
-    "videoChannel": "https://www.youtube.com/@nakama-odekake-guide"
+    "videoChannel": "https://www.youtube.com/@nakama-odekake-guide",
+    "elevation": "https://maps.gsi.go.jp/development/elevation_s.html"
   },
   "currentPositionReview": {
     "checkedAt": "2026-12-07",

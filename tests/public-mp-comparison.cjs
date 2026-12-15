@@ -28,7 +28,7 @@ test('213 public positions become separate equal A/B/C baselines; source work an
   assert.equal(work.parameters.uphillWeight,0);assert.equal(work.learningRecord,null);assert.equal(work.decisionNote,null);assert.equal(work.countPlanning,null);assert.deepEqual(work.recordKinds,[]);
   assert.deepEqual(work.expansionWork.map,{preserve:true});assert.equal(work.expansionWork.workflow,null);
   assert.equal(work.accessPolicy.coverage,'partial');assert.equal(work.accessPolicy.coverageFingerprint,null);
-  for(const plan of work.scenarios){assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,213);for(const [i,p] of plan.customStops.entries()){assert.equal(p.lat,bundle.stops[i].lat);assert.equal(p.lon,bundle.stops[i].lon);assert.equal(p.z,null);assert.equal(p.source,'field_registry_coordinate');assert.equal(p.fieldRegistryLink.mpId,bundle.stops[i].id);}}
+  for(const plan of work.scenarios){assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,213);for(const [i,p] of plan.customStops.entries()){assert.equal(p.lat,bundle.stops[i].lat);assert.equal(p.lon,bundle.stops[i].lon);assert.equal(p.z,bundle.stops.find(s=>s.id===p.fieldRegistryLink.mpId).elevationM??null);assert.equal(p.source,'field_registry_coordinate');assert.equal(p.fieldRegistryLink.mpId,bundle.stops[i].id);}}
   assert.deepEqual(work.scenarios[0].customStops,work.scenarios[1].customStops);
   work.scenarios[1].customStops[0].active=false;assert.equal(work.scenarios[0].customStops[0].active,true);
 });
@@ -36,7 +36,7 @@ test('actual schema13 import branch preserves every coordinate across JSON save/
   const h=restoreHarness(), work=guide.comparisonWork(beforeWork(),bundle);
   const restored=h.restore(JSON.parse(JSON.stringify(work)));
   assert.equal(h.projections(),0);
-  for(const [i,plan] of restored.scenarios.entries())for(const [j,p] of plan.customStops.entries()){const src=work.scenarios[i].customStops[j];assert.equal(p.lat,src.lat);assert.equal(p.lon,src.lon);assert.equal(p.z,null);assert.deepEqual(copy(p.originalCoordinate),src.originalCoordinate);assert.equal(p.fieldRegistryLink.mpId,src.fieldRegistryLink.mpId);}
+  for(const [i,plan] of restored.scenarios.entries())for(const [j,p] of plan.customStops.entries()){const src=work.scenarios[i].customStops[j];assert.equal(p.lat,src.lat);assert.equal(p.lon,src.lon);assert.equal(p.z,bundle.stops.find(s=>s.id===p.fieldRegistryLink.mpId).elevationM??null);assert.deepEqual(copy(p.originalCoordinate),src.originalCoordinate);assert.equal(p.fieldRegistryLink.mpId,src.fieldRegistryLink.mpId);}
   const second=h.restore(JSON.parse(JSON.stringify({...work,scenarios:restored.scenarios})));
   assert.deepEqual(copy(second.scenarios),copy(restored.scenarios));assert.equal(h.projections(),0);
   const tampered=copy(work);tampered.scenarios[0].customStops[0].originalCoordinate.lat+=.00001;
@@ -54,7 +54,7 @@ test('newly acquired MPs enter every 213-point comparison with original coordina
   const prior=beforeWork(),work=guide.comparisonWork(prior,bundle),ids=['208','209','210','220','221','222','223','224','225','226','227','228','238','239','240',...Array.from({length:29},(_,i)=>String(401+i))];
   for(const plan of work.scenarios){
     assert.deepEqual(plan.activeStopIds,[]);assert.equal(plan.customStops.length,213);assert.equal(new Set(plan.customStops.map(p=>p.id)).size,213);
-    for(const id of ids){const stop=bundle.stops.find(s=>s.id===id),point=plan.customStops.find(p=>p.fieldRegistryLink.mpId===id);assert(point,id);assert.equal(point.lat,stop.lat);assert.equal(point.lon,stop.lon);assert.equal(point.z,null);assert.deepEqual(point.originalCoordinate,{lat:stop.lat,lon:stop.lon});}
+    for(const id of ids){const stop=bundle.stops.find(s=>s.id===id),point=plan.customStops.find(p=>p.fieldRegistryLink.mpId===id);assert(point,id);assert.equal(point.lat,stop.lat);assert.equal(point.lon,stop.lon);assert.equal(point.z,stop.elevationM??null);assert.deepEqual(point.originalCoordinate,{lat:stop.lat,lon:stop.lon});}
   }
   assert.deepEqual(prior.scenarios[0].activeStopIds,['NZ001','NZ002']);
 });
@@ -66,7 +66,7 @@ test('MP429 source-position caution survives all three comparisons and JSON rest
   for(const snapshot of [work,restored])for(const plan of snapshot.scenarios){
     const last=plan.customStops.find(stop=>stop.fieldRegistryLink.mpId==='429'),previous=plan.customStops.find(stop=>stop.fieldRegistryLink.mpId==='428');
     assert.ok(last.fieldRegistryLink.coordinateBasis.includes(note));assert.ok(!previous.fieldRegistryLink.coordinateBasis.includes(note));
-    assert.equal(last.active,true);assert.equal(last.z,null);assert.equal(last.lat,bundle.stops.find(stop=>stop.id==='429').lat);assert.equal(last.lon,bundle.stops.find(stop=>stop.id==='429').lon);
+    assert.equal(last.active,true);assert.equal(last.z,bundle.stops.find(stop=>stop.id==='429').elevationM??null);assert.equal(last.lat,bundle.stops.find(stop=>stop.id==='429').lat);assert.equal(last.lon,bundle.stops.find(stop=>stop.id==='429').lon);
   }
 });
 test('guarded work replacement blocks pending/fixed/stale state and preserves saved-state fingerprint',()=>{
@@ -87,8 +87,8 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.32.0'"));assert(html.includes('公開版8.32.0'));
-  assert(html.includes('./landmark-guide.js?v=8.32.0'),'updated landmark APIs must bypass the old cached script');
+  assert(checked>=10);assert(html.includes("version:'8.32.1'"));assert(html.includes('公開版8.32.1'));
+  assert(html.includes('./landmark-guide.js?v=8.32.1'),'updated landmark APIs must bypass the old cached script');
 });
 
 

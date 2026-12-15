@@ -270,6 +270,7 @@
     card.append(title);
     if (!s) { card.append(note('公開台帳に未収録です。写真・距離は表示できません。', true)); return card; }
     if (candidate) card.append(note('施設代表点からの直線距離 ' + (item.distanceM == null ? '未算出' : Math.round(item.distanceM).toLocaleString('ja-JP') + ' m')));
+    if (!isLocal() && Number.isFinite(s.elevationM)) card.append(element('p', {class:'nf-note nf-stop-elevation', title:s.elevationBasis || '登録座標の地形データによる参考標高。現地測量値ではありません。'}, '標高 ' + s.elevationM.toFixed(1) + ' m（地理院 ' + (s.elevationSource || 'DEM') + (s.elevationAcquisitionMethod === 'gsi_coordinate_lookup' ? '・座標照会' : '・原資料') + '）'));
     if (s.excludeFromNearby || s.positionNote) card.append(note(s.positionNote || s.note || '位置の再確認が必要です。', true));
     if (isLocal()) {
       card.append(note((s.origin==='ledger' ? '現地台帳' : '取り込んだ停留所') + ' ／ ' + (s.service || 'サービス未登録')));

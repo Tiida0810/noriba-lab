@@ -31,6 +31,29 @@
       return url.href;
     } catch (_) { return ''; }
   }
+  function publicElevation(stop) {
+    if (!stop || stop.elevationM == null) return null;
+    if (typeof stop.elevationM !== 'number' || !Number.isFinite(stop.elevationM) || stop.elevationM < -500 || stop.elevationM > 10000) throw Error('実MPの標高を確認してください。');
+    for (const key of ['elevationSource', 'elevationBasis']) if (stop[key] != null && (typeof stop[key] !== 'string' || stop[key].length > 900 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(stop[key]))) throw Error('実MPの標高の出典を確認してください。');
+    return stop.elevationM;
+  }
+  function elevationNote(stop) {
+    const z = publicElevation(stop);
+    return z === null ? '' : '参考標高 ' + z + 'm ／ ' + (text(stop.elevationSource) || '出典未記載') + ' ／ ' + (text(stop.elevationBasis) || '登録座標に対応する参考値。測量値ではありません。');
+  }
+  function supplementCandidateElevation(candidate, bundle, municipalityKey) {
+    const link = candidate && candidate.fieldRegistryLink;
+    if (municipalityKey !== 'nakama' || !candidate || candidate.z != null || candidate.source !== 'field_registry_coordinate' || !link || link.municipality !== '中間市' || link.service !== 'のるーとなかま') return candidate;
+    const key = JSON.stringify([link.municipality, link.service, link.mpId]);
+    if (link.key !== key || !String(candidate.id).startsWith('field-' + registryHash(key))) return candidate;
+    const stop = list(bundle && bundle.stops).find(s => s.id === link.mpId), original = candidate.originalCoordinate;
+    if (!stop || stop.excludeFromNearby || stop.locationReviewRequired || !point(stop) || !original || candidate.lat !== stop.lat || candidate.lon !== stop.lon || original.lat !== stop.lat || original.lon !== stop.lon) return candidate;
+    const z = publicElevation(stop); if (z === null) return candidate;
+    return { ...candidate, z, fieldRegistryLink: { ...link, elevationM: z, elevationSource: text(stop.elevationSource), elevationBasis: text(stop.elevationBasis) } };
+  }
+  function supplementScenarioElevations(scenarios, bundle, municipalityKey) {
+    return scenarios.map(s => ({ ...s, customStops: list(s.customStops).map(p => supplementCandidateElevation(p, bundle, municipalityKey)) }));
+  }
   function validate(raw) {
     if (!raw || raw.schemaVersion !== 1 || !Array.isArray(raw.stops) || !Array.isArray(raw.facilities) || raw.stops.length > 5000 || raw.facilities.length > 500) throw Error('公開データの形式を確認してください。');
     function unique(rows, label) {
@@ -41,7 +64,7 @@
         ids.add(row.id);
       }
     }
-    unique(raw.stops, '実MP'); unique(raw.facilities, '施設');
+    unique(raw.stops, '実MP'); unique(raw.facilities, '施設'); raw.stops.forEach(publicElevation);
     return { ...raw, stops: raw.stops.map(s => ({ ...s, photos: list(s.photos).filter(p => p && safeURL(p.url, 'photo', s.id)), videos: list(s.videos).filter(v => v && safeURL(v.url, 'video')) })), facilities: raw.facilities.map(f => ({ ...f, aliases: list(f.aliases).filter(a => typeof a === 'string'), candidateMpIds: list(f.candidateMpIds).map(String) })) };
   }
   function candidates(facility, stops) {
@@ -70,7 +93,8 @@
     const points = stops.map(stop => {
       const link = { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, coordinateBasis: ('応募版の公開台帳 ' + text(verified.updatedAt) + '／' + text(stop.coordinateBasis) + (text(stop.positionNote) ? '／' + text(stop.positionNote) : '')).slice(0, 1000) };
       link.key = JSON.stringify([link.municipality, link.service, link.mpId]);
-      return { id: 'field-' + registryHash(link.key), name: ('MP ' + stop.id + ' ' + stop.name).slice(0, 120), lat: stop.lat, lon: stop.lon, z: null, active: true, source: 'field_registry_coordinate', originalCoordinate: { lat: stop.lat, lon: stop.lon }, projectionOffsetM: null, placementBasis: 'registered_coordinate_unprojected', fieldRegistryLink: link };
+      const z = publicElevation(stop); if (z !== null) Object.assign(link, { elevationM: z, elevationSource: text(stop.elevationSource), elevationBasis: text(stop.elevationBasis) });
+      return { id: 'field-' + registryHash(link.key), name: ('MP ' + stop.id + ' ' + stop.name).slice(0, 120), lat: stop.lat, lon: stop.lon, z, active: true, source: 'field_registry_coordinate', originalCoordinate: { lat: stop.lat, lon: stop.lon }, projectionOffsetM: null, placementBasis: 'registered_coordinate_unprojected', fieldRegistryLink: link };
     });
     return { verified, stops, points };
   }
@@ -98,7 +122,7 @@
     if (work.expansionWork) work.expansionWork.workflow = null;
     if (work.accessPolicy) { work.accessPolicy.coverage = 'partial'; work.accessPolicy.coverageFingerprint = null; }
     work.accessPolicyPending = false; work.accessDraft = null;
-    work.notice = (stops.length === verified.totalPlanned ? '登録済み実MP' + stops.length + '地点の配置比較。' : '登録済み実MPのみの部分的な配置比較。') + '元座標を保持し標高は欠測。徒歩経路、停車・横断の安全性、現在の運行状況の確認とは別です。';
+    work.notice = (stops.length === verified.totalPlanned ? '登録済み実MP' + stops.length + '地点の配置比較。' : '登録済み実MPのみの部分的な配置比較。') + '元座標を保持し、登録座標の参考標高がある実MPは計算に使用します。測量値ではありません。未取得の標高は欠測を維持します。徒歩経路、停車・横断の安全性、現在の運行状況の確認とは別です。';
     return work;
   }
   async function comparisonContext() {
@@ -153,7 +177,7 @@
     ui.restoreComparison.hidden = !comparisonBackup; ui.restoreComparison.disabled = comparisonBusy;
     const total = data && Number.isInteger(data.totalPlanned) ? data.totalPlanned : null;
     const remaining = total === null ? '' : ' 全' + total + '地点のうち比較位置未収録・除外 ' + Math.max(0, total - count) + '地点。';
-    ui.comparisonNote.textContent = 'A・B・C案を同じ登録済み実MPから始めます。初期213仮配置は計算対象から外して保管します。位置を道路上へ移さず、標高は欠測のまま、上り重み0の道路距離で開始します。道路への接続範囲外は未評価です。' + remaining + '市全体の現況評価ではありません。';
+    ui.comparisonNote.textContent = 'A・B・C案を同じ登録済み実MPから始めます。初期213仮配置は計算対象から外して保管します。位置を道路上へ移さず、登録座標の参考標高を使用し、上り重み0の道路距離で開始します。未取得の標高は欠測のままです。道路への接続範囲外は未評価です。' + remaining + '市全体の現況評価ではありません。';
     if (ui.comparisonBanner) {
       let summary; try { summary = api.getRegionSummary(); } catch (_) { return; }
       const included = summary.key === 'nakama' ? list(summary.scenarios).map(s => list(s.customStops).filter(p => p.active !== false && p.source === 'field_registry_coordinate').length) : [];
@@ -219,6 +243,7 @@
       const waiting=button('この乗り場の待つ範囲を作る',()=>{closeDialog();global.NoribaWorkspace.openWaitingForStop({mpId:stop.id,municipality:'中間市'}).catch(error=>status(error.message,true));});waiting.setAttribute('data-nf-waiting',stop.id);ui.detail.append(waiting);
     }
     media(stop, ui.detail);
+    if (publicElevation(stop) !== null) ui.detail.append(note(elevationNote(stop)));
     if (point(stop) && !stop.excludeFromNearby) ui.detail.append(button('参考位置を配置検討の地図で見る', () => { closeDialog(); focusMap(stop); }));
     ui.returnFocus = trigger || global.document.activeElement; ui.dialog.hidden = false;
     if (!ui.dialog.open) { if (typeof ui.dialog.showModal === 'function') ui.dialog.showModal(); else ui.dialog.setAttribute('open', ''); }
@@ -432,6 +457,6 @@
     if (ui) { renderComparison(); renderPlans(); }
     return true;
   }
-  const exported = Object.freeze({ init, refresh, draw, showStop, setMapSelection, getSessionState, restoreSessionState, validate, distance, nearby, candidates, safeURL, planDistances, point, comparisonWork, initialComparisonScenarios, createInitialComparisonWork, loadComparisonData, workSignature });
+  const exported = Object.freeze({ init, refresh, draw, showStop, setMapSelection, getSessionState, restoreSessionState, validate, publicElevation, elevationNote, supplementCandidateElevation, supplementScenarioElevations, distance, nearby, candidates, safeURL, planDistances, point, comparisonWork, initialComparisonScenarios, createInitialComparisonWork, loadComparisonData, workSignature });
   global.LandmarkGuide = exported; if (typeof module === 'object' && module.exports) module.exports = exported;
 })(typeof window !== 'undefined' ? window : globalThis);

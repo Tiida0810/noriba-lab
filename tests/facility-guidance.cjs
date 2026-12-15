@@ -84,3 +84,22 @@ test('application transport paths carry the guidance expansion section through o
   assert.match(functionPart('  function setRegion(key, restored)', '  function renderStatus()'),/expansionWork:clone\(state\.expansionWork\)/);
   assert.match(functionPart('  function workspaceSessionCapture()', '  function workspaceSessionValidate'),/current:exportState\(\),views:state\.views/);
 });
+
+test('adding DEM elevation evidence preserves a saved guidance assignment and its confirmation',async()=>{
+  const h=harness();
+  for(const stop of h.ctx.stops)for(const key of ['elevationM','elevationSource','elevationBasis','elevationEvidence'])delete stop[key];
+  await h.api.set(input());
+  const savedBefore=h.saved,shownBefore=h.api.get('aeon_nakama'),revisionBefore=h.revision(),historyBefore=copy(h.history);
+  const stop=h.ctx.stops.find(s=>s.id==='513');
+  Object.assign(stop,{elevationM:3.9,elevationSource:'DEM1A',elevationBasis:'受領地理院地図の登録座標に表示された標高。路面の実測値ではありません。'});
+  const shownAfter=h.api.get('aeon_nakama');
+  assert.deepEqual(shownAfter,shownBefore);
+  assert.deepEqual(h.api.get('lm:6db86ed159a45b29'),shownBefore);
+  assert.equal(shownAfter.stopId,'513');assert.equal(shownAfter.mpId,'513');
+  assert.equal(shownAfter.reason,input().reason);assert.equal(shownAfter.confirmedOn,input().confirmedOn);
+  assert.equal(shownAfter.confirmed,true);assert.equal(shownAfter.reviewStatus,'current');assert.equal(shownAfter.reviewRequired,false);
+  assert.deepEqual(h.saved,savedBefore);assert.equal(h.revision(),revisionBefore);assert.deepEqual(h.history,historyBefore);
+  // The prior work record also remains current when restored against the enriched catalog.
+  h.saved=model.normalizeSection(JSON.parse(JSON.stringify(savedBefore)),'nakama');
+  assert.deepEqual(h.api.get('aeon_nakama'),shownBefore);
+});

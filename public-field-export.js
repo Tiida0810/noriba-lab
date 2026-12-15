@@ -40,12 +40,15 @@
     if (!raw || raw.schemaVersion !== 1 || !Array.isArray(raw.stops) || raw.stops.length > 5000) throw Error('公開資料の形式を確認してください。');
     if (!raw.stops.length) throw Error('公開案内に出力できる地点がありません。公開資料を再読込してください。');
     if (bytes(JSON.stringify(raw)) > LIMITS.catalogBytes) throw Error('公開資料の一覧が2MiBを超えています。');
+    for(const stop of raw.stops)if(stop&&stop.elevationM!=null&&(typeof stop.elevationM!=='number'||!Number.isFinite(stop.elevationM)||stop.elevationM< -500||stop.elevationM>10000))throw Error('実MPの標高を確認してください。');
     const result = clone(raw), ids = new Set(), base = baseURL(options.baseURL);
     result.sourceNote = text(result.sourceNote, '公開資料の出典', 5000);
     for (const stop of result.stops) {
       if (!stop || typeof stop.id !== 'string' || !/^\d{3}$/.test(stop.id) || ids.has(stop.id)) throw Error('公開資料のMP番号を確認してください。');
       ids.add(stop.id); text(stop.name, '乗り場名', 240, true);
       if ((stop.lat != null || stop.lon != null) && (typeof stop.lat !== 'number' || typeof stop.lon !== 'number' || !Number.isFinite(stop.lat) || !Number.isFinite(stop.lon) || Math.abs(stop.lat) > 90 || Math.abs(stop.lon) > 180)) throw Error('MP' + stop.id + 'の参考位置を確認してください。');
+      if(stop.elevationM!=null&&(typeof stop.elevationM!=='number'||!Number.isFinite(stop.elevationM)||stop.elevationM< -500||stop.elevationM>10000))throw Error('MP'+stop.id+'の標高を確認してください。');
+      text(stop.elevationSource,'標高の出典',900);text(stop.elevationBasis,'標高の根拠',900);
       for (const key of ['coordinateBasis', 'positionStatus', 'acquiredAt', 'note', 'address']) text(stop[key], 'MP' + stop.id + 'の説明', key === 'note' ? 2500 : 1000);
       validDay(text(stop.photoDate, '撮影日', 10));
       if (stop.confirmation != null && !['unconfirmed', 'document', 'field'].includes(stop.confirmation)) throw Error('確認状況を確認してください。');
@@ -82,8 +85,9 @@
   function recordFromStop(stop, photos) {
     const review = stop.locationReviewRequired === true || stop.excludeFromNearby === true;
     const notes = [stop.positionStatus, stop.note, stop.acquiredAt ? '受領資料：' + stop.acquiredAt : '', review ? '位置の再確認が必要な資料です。参考位置として表示しています。' : '', PHOTO_NOTE];
+    if(stop.elevationM!=null)notes.push('参考標高 '+stop.elevationM+'m／'+(stop.elevationSource||'出典未記載')+'／'+(stop.elevationBasis||'登録座標に対応する参考値。測量値ではありません。'));
     if (stop.videos.length > 1) notes.push('関連動画（通信あり）：\n' + stop.videos.map(v => (v.title || v.caption || '公開動画') + '\n' + v.url).join('\n'));
-    return { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, name: stop.name, lat: stop.lat == null ? null : stop.lat, lon: stop.lon == null ? null : stop.lon, elevationM: null, address: stop.address || '', observedAt: stop.photoDate || '', coordinateBasis: stop.coordinateBasis || '', confirmation: review ? 'unconfirmed' : stop.confirmation || 'document', locationReviewRequired: review, notes: notes.filter(Boolean).join('\n'), photo: photos[0] || null, additionalPhotos: photos.slice(1), video: stop.videos[0] ? { url: stop.videos[0].url, name: stop.videos[0].title || stop.videos[0].caption || '公開動画（通信あり）', mime: 'video/youtube' } : null };
+    return { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, name: stop.name, lat: stop.lat == null ? null : stop.lat, lon: stop.lon == null ? null : stop.lon, elevationM: stop.elevationM == null ? null : stop.elevationM, address: stop.address || '', observedAt: stop.photoDate || '', coordinateBasis: [stop.coordinateBasis || '',stop.elevationM==null?'':'参考標高 '+stop.elevationM+'m／'+(stop.elevationSource||'出典未記載')+'／'+(stop.elevationBasis||'登録座標に対応する参考値。測量値ではありません。')].filter(Boolean).join('／').slice(0,1000), confirmation: review ? 'unconfirmed' : stop.confirmation || 'document', locationReviewRequired: review, notes: notes.filter(Boolean).join('\n'), photo: photos[0] || null, additionalPhotos: photos.slice(1), video: stop.videos[0] ? { url: stop.videos[0].url, name: stop.videos[0].title || stop.videos[0].caption || '公開動画（通信あり）', mime: 'video/youtube' } : null };
   }
   async function prepareWorkspace(raw, options = {}) {
     const C = options.registry || global.MPFieldRegistry;
