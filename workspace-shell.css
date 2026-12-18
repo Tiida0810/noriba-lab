@@ -99,3 +99,379 @@ body[data-nw-map-mode="search"] .workspace-map-side-tabs,
 body[data-nw-map-mode="search"] #circle-gap-side>div>h3:first-child{display:none!important}
 #map-layer-options small{line-height:1.5;color:#43525f}
 body[data-nw-mobile="true"] #map-search-toggles label{min-height:44px}
+
+/* Purpose-based home. Scoped to the entry view. */
+#nw-home * { box-sizing:border-box }
+#nw-home { margin:0;background:#f5f8f9;color:#14354b; font:16px/1.6 "Noto Sans JP","Meiryo",sans-serif; font-feature-settings:"palt";letter-spacing:.035em;--sea:#00796e;--ink:#14354b }
+#nw-home button { min-height:0;box-shadow:none;margin:0;width:auto; cursor:pointer;color:inherit;font:inherit;font-weight:650;letter-spacing:inherit;background:none;border:none;padding:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:9px }
+#nw-home button:focus-visible { outline:3px solid #2870c5;outline-offset:3px }
+#nw-home button:hover { filter:brightness(.94);text-decoration:underline;text-underline-offset:4px }
+#nw-home h1, #nw-home h2, #nw-home p { margin:0 }
+#nw-home svg { display:block }
+#nw-home .nh-i { width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none }
+#nw-home .nh-inner { width:88%;max-width:1210px;margin:auto }
+#nw-home header { background:#fff;border-bottom:1px solid #dce9e8 }
+#nw-home header .nh-inner, #nw-home .nh-brand, #nw-home nav, #nw-home .nh-legend, #nw-home .nh-stats, #nw-home .nh-stats span, #nw-home .nh-caption, #nw-home .nh-kicker, #nw-home .nh-switch, #nw-home footer .nh-inner { display:flex;align-items:center }
+#nw-home header .nh-inner, #nw-home footer .nh-inner { justify-content:space-between }
+#nw-home header .nh-inner { height:clamp(62px,8vh,78px) }
+#nw-home .nh-brand { gap:10px;font-weight:850;font-size:25px;letter-spacing:.055em }
+#nw-home .nh-brand svg { width:42px;height:44px }
+#nw-home nav { gap:26px;font-size:14px;font-weight:550 }
+#nw-home .nh-switch { gap:5px }
+#nw-home .nh-switch span { margin-right:6px }
+#nw-home .nh-switch button { height:32px;min-width:35px;padding:0 11px;border-radius:6px;border:1px solid #c9d7d9 }
+#nw-home .nh-switch button[aria-pressed=true] { background:#e1f4ef;color:#00675f;border-color:#1e9181 }
+#nw-home nav>button { border-left:1px solid #d7e0e3;padding:2px 0 2px 24px;border-radius:0 }
+#nw-home .nh-hero { background:linear-gradient(106deg,#f3fcf8 0,#e6f6f2 55%,#d1edee);position:relative;isolation:isolate;overflow:hidden }
+#nw-home .nh-photo { width:51%;height:100%;position:absolute;inset:0 0 0 auto;z-index:-1;clip-path:ellipse(95% 130% at 100% 62%);background:url("./public-data/photos/126-02.jpg") 0 27%/cover no-repeat }
+#nw-home .nh-caption { position:absolute;bottom:17px;right:max(6%, (100% - 1210px)/2);font-size:13px;color:white;background:#0d2239cf;gap:6px;font-weight:500;padding:6px 12px;border-radius:6px }
+#nw-home .nh-hero .nh-inner { padding-block:clamp(22px,3.6vh,43px) }
+#nw-home .nh-kicker { gap:8px;color:#006e65;font-size:15px;letter-spacing:.08em;font-weight:700 }
+#nw-home .nh-kicker:before { content:"";width:28px;height:3px;background:#009487;border-radius:3px }
+#nw-home h1 { font-size:clamp(37px,min(3.65vw,6.25vh),60px);font-weight:830;letter-spacing:.04em;line-height:1.3;margin:10px 0 15px }
+#nw-home h1 b { color:var(--sea);font-weight:inherit;text-decoration:underline;text-decoration-color:#ffdb70;text-underline-offset:-.12em;text-decoration-thickness:.18em;text-decoration-skip-ink:none }
+#nw-home .nh-story { font-size:clamp(15px,1.25vw,18px);line-height:1.8;font-weight:500;color:#274958;letter-spacing:.025em }
+#nw-home .nh-story strong { color:#0a645f;font-weight:750 }
+#nw-home .nh-stats { gap:0;margin-top:clamp(12px,2.3vh,24px);font-size:clamp(13px,1.05vw,16px);font-weight:600 }
+#nw-home .nh-stats span { gap:6px;line-height:1.1 }
+#nw-home .nh-stats span+span { border-left:1px solid #adcfc9;margin-left:1.25vw;padding-left:1.25vw }
+#nw-home .nh-stats b { font-size:1.65em;font-weight:780;letter-spacing:.01em }
+#nw-home .nh-stats .nh-i { color:#008479;margin-right:2px;font-size:1.13em }
+#nw-home .nh-routes { position:absolute;top:0;height:100%;width:18%;left:37%;z-index:-2 }
+#nw-home .nh-map { position:absolute;inset:0 40% 0 auto;width:50%;height:100%;z-index:-3;opacity:.42;mask-image:linear-gradient(90deg,transparent 20%,black) }
+#nw-home .nh-groups { display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:clamp(20px,3.4vh,38px) }
+#nw-home article { background:white;border-radius:18px;border:1px solid #dbe4e7;box-shadow:0 5px 14px #27425d08;padding:clamp(20px,3vh,30px) clamp(22px,2.2vw,36px);position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;--color:#006f67;--pale:#d9f3eb }
+#nw-home .nh-kids { --color:#955200;--pale:#fff0c7 }
+#nw-home h2 { display:flex;align-items:center;gap:12px;font-size:clamp(21px,1.8vw,29px);font-weight:790;letter-spacing:.036em }
+#nw-home h2 span { display:grid;place-items:center;color:var(--color);background:var(--pale);width:1.8em;height:1.8em;border-radius:50% }
+#nw-home h2 .nh-i { width:1.03em;height:1.03em }
+#nw-home article p { margin:clamp(12px,1.65vh,18px) 0 clamp(16px,2.1vh,21px);color:#344f5e;line-height:1.8;font-weight:500;font-size:clamp(15px,1.18vw,19px) }
+#nw-home .nh-draw { position:absolute;width:31%;right:4%;top:5%;z-index:-1 }
+#nw-home .nh-kids .nh-draw { width:32%;top:13% }
+#nw-home .nh-primary { width:100%;height:clamp(50px,6.6vh,62px);border-radius:10px;background:var(--sea);color:white;font-size:clamp(16px,1.31vw,21px);font-weight:700;justify-content:flex-start;padding:0 19px;gap:14px;margin-top:auto }
+#nw-home .nh-primary .nh-i, #nw-home .nh-minor .nh-i:last-child { margin-left:auto;width:1.25em }
+#nw-home .nh-kids .nh-primary { background:#ffca54;color:#273445 }
+#nw-home .nh-other { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px }
+#nw-home .nh-minor { color:#00675f;border:1px solid #9ccac4;background:#f6fcfa;font-size:clamp(14px,1.04vw,17px);padding:0 13px;height:clamp(42px,5.3vh,50px);gap:9px;letter-spacing:.01em }
+#nw-home .nh-minor .nh-i:last-child { width:1.05em }
+#nw-home footer { color:#4e6675;font-size:13px;font-weight:500 }
+#nw-home footer .nh-inner { border-top:1px solid #d6e0e2;padding:16px 0;gap:10px }
+#nw-home footer button { font-weight:550;gap:5px }
+#nw-home footer div div { display:flex;gap:24px }
+#nw-home footer .nh-i { width:16px }
+#nw-home dialog { border:0;border-radius:18px;width:min(90%,510px);padding:32px;color:var(--ink) }
+#nw-home dialog::backdrop { background:#10374b6b }
+#nw-home dialog p { margin-block:20px;white-space:pre-line }
+#nw-home dialog button { padding:10px 25px;color:white;background:var(--sea) }
+#nw-home dialog small { display:block;color:#577; margin-bottom:8px }
+#nw-home.nh-large .nh-story, #nw-home.nh-large article p { font-size:1.26em }
+#nw-home.nh-large .nh-draw { opacity:.22 }
+#nw-home.nh-large .nh-hero { background:#e7f5f2 }
+#nw-home.nh-large .nh-photo { width:44% }
+#nw-home.nh-large button { font-size:1.1em }
+
+@media(min-width:1001px) and (max-height:790px) {
+#nw-home .nh-hero .nh-inner { padding-block:20px }
+#nw-home h1 { margin:7px 0 11px;font-size:min(3.3vw,44px) }
+#nw-home .nh-story { font-size:16px;line-height:1.65 }
+#nw-home .nh-stats { margin-top:15px }
+#nw-home .nh-groups { padding-block:20px }
+#nw-home article { padding-block:18px }
+#nw-home article p { margin:10px 0 14px;font-size:16px;line-height:1.7 }
+#nw-home footer .nh-inner { padding:11px 0 }
+#nw-home .nh-draw { top:2%;width:28% }
+#nw-home .nh-kids .nh-draw { top:9%;width:30% }
+}
+
+@media(min-width:1001px) and (max-width:1260px) {
+#nw-home .nh-inner { width:93% }
+#nw-home .nh-groups { gap:16px }
+#nw-home article { padding-inline:18px }
+#nw-home .nh-draw { width:26%;right:2%;top:14% }
+#nw-home .nh-kids .nh-draw { width:27%;right:2%;top:19% }
+#nw-home .nh-minor { padding-inline:9px }
+#nw-home .nh-story { font-size:14px }
+#nw-home .nh-photo { width:49% }
+#nw-home .nh-routes { left:39% }
+#nw-home .nh-caption { right:3.5% }
+}
+
+@media(max-width:1000px) {
+#nw-home .nh-inner { width:90%;max-width:610px }
+#nw-home header .nh-inner { height:58px }
+#nw-home .nh-brand { font-size:20px;gap:6px }
+#nw-home .nh-brand svg { width:33px;height:35px }
+#nw-home nav>button { border:0;padding:0;font-size:13px;gap:4px }
+#nw-home .nh-switch { display:none }
+#nw-home .nh-hero .nh-inner { padding:20px 0 18px;display:flex;flex-direction:column }
+#nw-home .nh-kicker { font-size:12px }
+#nw-home .nh-kicker:before { width:18px }
+#nw-home h1 { font-size:clamp(26px,7.4vw,39px);margin:6px 0 14px }
+#nw-home .nh-photo, #nw-home.nh-large .nh-photo { position:relative;width:100%;clip-path:none;inset:auto;height:clamp(114px,32vw,185px);border-radius:12px;background-position:0 27% }
+#nw-home .nh-caption { font-size:10px;padding:4px 7px;bottom:7px;right:7px }
+#nw-home .nh-routes { display:none }
+#nw-home .nh-map { width:100%;right:0 }
+#nw-home .nh-story { margin-top:10px;font-size:14px;line-height:1.7;letter-spacing:.01em }
+#nw-home .nh-story br { display:none }
+#nw-home .nh-stats { margin-top:13px;justify-content:space-between;font-size:clamp(11px,3.1vw,15px) }
+#nw-home .nh-stats span+span { margin-left:0;padding-left:3vw }
+#nw-home .nh-stats span { gap:3px }
+#nw-home .nh-stats b { font-size:1.47em }
+#nw-home .nh-groups { grid-template-columns:1fr;gap:15px;padding-block:18px }
+#nw-home article { padding:17px 18px;border-radius:14px }
+#nw-home h2 { font-size:20px;gap:9px }
+#nw-home article p { font-size:clamp(13px,3.55vw,16px);margin:9px 0 14px;letter-spacing:.01em }
+#nw-home .nh-draw, #nw-home .nh-kids .nh-draw { width:28%;max-width:117px;right:3%;top:12% }
+#nw-home .nh-kids .nh-draw { top:18% }
+#nw-home .nh-primary { height:47px;font-size:16px;padding-inline:13px;gap:10px }
+#nw-home .nh-minor { font-size:13px;padding:4px;line-height:1.4;gap:5px }
+#nw-home .nh-minor .nh-i:last-child { display:none }
+#nw-home .nh-other { gap:6px;margin-top:8px }
+#nw-home footer .nh-inner { flex-direction:column-reverse;font-size:12px;padding:14px 0;text-align:center }
+}
+
+@media(max-width:369px) {
+#nw-home .nh-draw { display:none }
+#nw-home .nh-other { grid-template-columns:1fr }
+#nw-home .nh-primary { font-size:14px }
+#nw-home .nh-stats .nh-i { display:none }
+#nw-home article p { font-size:13px }
+}
+
+
+@media(max-width:1000px) {
+#nw-home .nh-stats span { white-space:nowrap }
+#nw-home .nh-stats span+span { padding-left:2vw }
+#nw-home .nh-stats { letter-spacing:0;font-size:clamp(11px,3vw,14px) }
+#nw-home .nh-stats .nh-i { font-size:.93em }
+#nw-home .nh-other { grid-template-columns:1.05fr 1fr }
+#nw-home .nh-minor { font-size:clamp(12px,3.05vw,15px) }
+#nw-home article p { width:71%;text-wrap:pretty;line-height:1.65;font-size:14px }
+#nw-home article p br { display:none }
+#nw-home .nh-draw, #nw-home .nh-kids .nh-draw { width:26%;top:50px;right:3% }
+#nw-home .nh-story { line-height:1.6 }
+#nw-home .nh-photo { background-position:0 24% }
+#nw-home article { padding-inline:15px }
+#nw-home .nh-kids p { width:72% }
+}
+
+@media(max-width:480px) {
+#nw-home .nh-stats .nh-i { display:none }
+#nw-home .nh-stats span+span { padding-left:3vw }
+#nw-home .nh-stats { font-size:3.15vw }
+}
+
+@media(max-width:369px) {
+#nw-home article p, #nw-home .nh-kids p { width:100% }
+}
+
+@media(min-width:1001px) and (max-width:1250px) {
+#nw-home article p { font-size:14px }
+#nw-home .nh-draw, #nw-home .nh-kids .nh-draw { width:24%;right:2% }
+#nw-home .nh-stats { font-size:12px }
+#nw-home .nh-stats span+span { margin-left:10px;padding-left:10px }
+}
+
+@media(min-width:1001px) and (max-height:680px) {
+#nw-home .nh-hero .nh-inner { padding-block:15px }
+#nw-home .nh-groups { padding-block:16px }
+#nw-home h1 { font-size:39px }
+#nw-home .nh-stats { margin-top:12px }
+#nw-home .nh-photo { background-position:0 30% }
+}
+
+@media(min-width:1750px) {
+#nw-home .nh-photo { background-position:0 30% }
+}
+#nw-home.nh-large .nh-draw { display:none }
+#nw-home.nh-large .nh-story { width:55% }
+#nw-home.nh-large .nh-story br { display:none }
+
+@media(min-width:1001px) and (max-width:1200px) {
+#nw-home .nh-minor .nh-i:last-child { display:none }
+#nw-home .nh-minor { font-size:14px;gap:7px;padding-inline:5px }
+#nw-home .nh-other { gap:8px }
+}
+
+@media(max-width:1000px) {
+#nw-home .nh-story, #nw-home .nh-kids p, #nw-home article p { word-break:auto-phrase;text-wrap:pretty }
+#nw-home .nh-stats span { gap:2px }
+#nw-home .nh-stats span+span { padding-left:2vw }
+}
+
+@media(max-width:430px) {
+#nw-home .nh-other { grid-template-columns:1fr }
+#nw-home .nh-minor { justify-content:flex-start;font-size:14px;padding:0 14px;gap:10px }
+#nw-home .nh-minor .nh-i:last-child { display:block }
+#nw-home .nh-primary { font-size:clamp(13px,4.1vw,16px) }
+#nw-home .nh-stats span { gap:3px }
+}
+#nw-home .nh-groups button { height:auto;text-align:left;line-height:1.4;gap:5px }
+#nw-home .nh-groups button strong { font-weight:730;display:block }
+#nw-home .nh-groups .nh-primary { padding:10px 19px;min-height:70px;font-size:20px }
+#nw-home .nh-groups button small { display:block;font-size:14px;letter-spacing:.035em;margin-top:3px;font-weight:500 }
+#nw-home .nh-groups .nh-primary small { color:#ebfffc }
+#nw-home .nh-groups .nh-minor { padding:10px 13px;font-size:16px;justify-content:flex-start }
+#nw-home .nh-groups .nh-minor small { font-size:13px;letter-spacing:0;color:#385963 }
+#nw-home .nh-groups .nh-minor .nh-i { display:block }
+#nw-home .nh-groups .nh-other { grid-template-columns:1fr 1fr }
+#nw-home .nh-groups .nh-draw { width:27%;top:5% }
+#nw-home .nh-groups .nh-kids .nh-draw { width:32%;top:13% }
+#nw-home article p { margin-block:11px 17px }
+
+@media(min-width:1001px) and (max-height:790px) {
+#nw-home .nh-groups { padding-block:14px }
+#nw-home .nh-groups article { padding-block:15px }
+#nw-home .nh-groups .nh-primary { min-height:60px;padding-block:7px;font-size:18px }
+#nw-home .nh-groups .nh-minor { padding-block:7px;font-size:15px }
+#nw-home .nh-other { margin-top:8px }
+#nw-home article p { margin-block:7px 10px }
+#nw-home .nh-groups .nh-draw { width:24%;top:2% }
+#nw-home .nh-groups .nh-kids .nh-draw { width:30%;top:12% }
+#nw-home .nh-groups .nh-primary small { font-size:13px }
+#nw-home .nh-groups button small { margin-top:1px }
+}
+
+@media(min-width:1001px) and (max-width:1210px) {
+#nw-home .nh-groups .nh-minor { padding-inline:9px;font-size:15px }
+#nw-home .nh-groups .nh-minor small { font-size:12px }
+#nw-home .nh-groups .nh-draw { top:7%;width:23% }
+#nw-home .nh-groups .nh-kids .nh-draw { width:26%;top:14% }
+}
+
+@media(max-width:1000px) {
+#nw-home .nh-groups .nh-draw, #nw-home .nh-groups .nh-kids .nh-draw { width:25%;top:48px }
+#nw-home .nh-groups .nh-other { grid-template-columns:1fr }
+#nw-home .nh-groups .nh-primary, #nw-home .nh-groups .nh-minor { padding:10px 16px;font-size:17px;min-height:50px }
+#nw-home .nh-groups .nh-minor { font-size:16px }
+#nw-home .nh-groups button small { font-size:13px }
+#nw-home .nh-groups .nh-minor .nh-i { width:1.25em }
+#nw-home .nh-groups p { margin:9px 0 14px }
+#nw-home .nh-groups .nh-other { gap:9px;margin-top:9px }
+}
+
+@media(max-width:369px) {
+#nw-home .nh-groups .nh-primary, #nw-home .nh-groups .nh-minor { padding-inline:10px }
+}
+
+@media(min-width:1001px) and (min-height:791px) and (max-height:935px) {
+#nw-home .nh-groups { padding-block:20px }
+#nw-home .nh-groups article { padding-block:21px }
+#nw-home .nh-hero .nh-inner { padding-block:25px }
+#nw-home footer .nh-inner { padding-block:13px }
+}
+
+@media(min-width:1001px) and (max-width:1400px) {
+#nw-home .nh-groups .nh-minor .nh-i:last-child { display:none }
+#nw-home .nh-groups .nh-minor small { font-size:12px }
+}
+
+@media(min-width:1001px) and (max-height:680px) {
+#nw-home .nh-photo { background-position:0 27% }
+}
+
+@media(max-width:369px) {
+#nw-home .nh-groups .nh-minor small { font-size:12px }
+}
+#nw-home .nh-recommend { align-self:flex-start;display:flex;align-items:center;font-size:14px;font-weight:650;background:var(--pale);color:var(--color);border-radius:7px;gap:7px;line-height:1.45;padding:5px 11px;margin-bottom:9px }
+#nw-home .nh-recommend .nh-i { width:1.22em;height:1.22em }
+#nw-home .nh-groups h2 { font-size:clamp(21px,1.82vw,27px);letter-spacing:.02em;line-height:1.4;display:block }
+#nw-home .nh-groups .nh-draw { width:26%;top:7% }
+#nw-home .nh-groups .nh-kids .nh-draw { top:15% }
+#nw-home .nh-groups article p { margin-block:8px 15px;line-height:1.7 }
+#nw-home .nh-groups { padding-bottom:0 }
+#nw-home .nh-welcome { display:flex;justify-content:center;align-items:center;gap:10px;color:#27555d;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.035em;padding-block:16px }
+#nw-home .nh-welcome .nh-i { color:#00796e;width:25px;height:25px }
+
+@media(min-width:1001px) and (max-height:935px) {
+#nw-home .nh-hero .nh-inner { padding-block:20px }
+#nw-home .nh-groups { padding-top:17px }
+#nw-home .nh-groups article { padding-block:18px }
+#nw-home .nh-welcome { padding-block:13px }
+#nw-home footer .nh-inner { padding-block:11px }
+}
+
+@media(min-width:1001px) and (max-height:790px) {
+#nw-home header .nh-inner { height:55px }
+#nw-home .nh-hero .nh-inner { padding-block:13px }
+#nw-home h1 { font-size:min(3.25vw,41px);margin:5px 0 8px }
+#nw-home .nh-stats { margin-top:11px }
+#nw-home .nh-groups { padding-top:14px }
+#nw-home .nh-groups article { padding-block:13px }
+#nw-home .nh-recommend { font-size:13px;padding:3px 9px;margin-bottom:6px }
+#nw-home .nh-groups h2 { font-size:23px }
+#nw-home .nh-groups article p { line-height:1.55;margin-block:6px 10px }
+#nw-home .nh-welcome { font-size:15px;padding-block:9px }
+#nw-home .nh-groups .nh-draw { width:25%;top:5% }
+#nw-home .nh-groups .nh-kids .nh-draw { width:28%;top:13% }
+#nw-home .nh-photo { background-position:0 29% }
+#nw-home footer .nh-inner { padding-block:9px }
+}
+
+@media(min-width:1001px) and (max-width:1259px) {
+#nw-home .nh-groups h2 { font-size:21px }
+#nw-home .nh-groups .nh-draw { width:23%;right:3% }
+}
+
+@media(max-width:1000px) {
+#nw-home .nh-recommend { font-size:12px;margin-bottom:7px;gap:6px;padding:4px 8px }
+#nw-home .nh-groups h2 { font-size:clamp(18px,5.2vw,23px) }
+#nw-home .nh-groups article p { font-size:14px;line-height:1.65;width:71%;margin-block:9px 13px }
+#nw-home .nh-groups .nh-draw, #nw-home .nh-groups .nh-kids .nh-draw { top:80px;width:25% }
+#nw-home .nh-welcome { font-size:clamp(12px,3.5vw,15px);gap:5px;padding:15px 0;letter-spacing:0 }
+#nw-home .nh-welcome .nh-i { width:20px;height:20px }
+#nw-home .nh-groups { padding-top:14px }
+}
+
+@media(max-width:369px) {
+#nw-home .nh-groups article p { width:100% }
+#nw-home .nh-welcome .nh-i { display:none }
+}
+
+@media(min-width:1001px) and (max-height:695px) {
+#nw-home header .nh-inner { height:50px }
+#nw-home .nh-hero .nh-inner { padding-block:9px }
+#nw-home h1 { font-size:36px;margin:3px 0 6px }
+#nw-home .nh-stats { margin-top:8px }
+#nw-home .nh-story { line-height:1.52 }
+#nw-home .nh-groups { padding-top:10px }
+#nw-home .nh-groups article { padding-block:11px }
+#nw-home .nh-photo { background-position:0 28% }
+#nw-home .nh-groups .nh-draw { top:4% }
+#nw-home .nh-groups article p { margin-block:5px 9px }
+#nw-home .nh-welcome { padding:8px 0 }
+
+}
+
+
+body[data-nw-active="true"]:not([data-nw-region-entry="true"]) #nw-entrance {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background:#f5f8f9;
+}
+body[data-nw-region-entry="true"] #nw-home,
+body[data-nw-region-entry="true"] #nw-local-resume {display:none}
+#nw-entrance #nw-local-resume:not([hidden]) {margin:12px auto 0;width:90%}
+#nw-entrance .nw-entry-saved {margin:0 auto 12px;width:88%;max-width:1210px;display:block}
+#nw-entrance .nw-session-files summary {font-size:14px}
+#nw-entry-status:not(:empty) {position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#123849;color:white;border-radius:8px;max-width:94vw;padding:10px 16px;z-index:12;pointer-events:none}
+#nw-home dialog {background:white;max-height:88vh;overflow:auto;line-height:1.8;text-align:left}
+#nw-home dialog a:not([hidden]) {display:block;margin-bottom:15px;color:#00675f}
+#nw-home button:disabled {opacity:.6;cursor:wait}
+#nw-home .nh-photo {background-color:#b9dce3}
+#nw-home .nh-brand, #nw-home .nh-switch span {white-space:nowrap}
+#nw-home .nh-groups article {min-width:0}
+#nw-home.nh-large .nh-groups button strong {font-size:1.16em}
+#nw-home.nh-large .nh-groups button small {font-size:16px}
+#nw-home.nh-large .nh-story {max-width:100%}
+@media(max-width:1000px){
+  #nw-home.nh-large .nh-story,#nw-home.nh-large .nh-groups p {width:100%}
+  #nw-home.nh-large .nh-photo {width:100%}
+}
+#nw-home footer {padding:0;line-height:1.6}
+#nw-home #nw-local-resume button {background:#165b76;color:white;min-height:44px;padding:9px 18px;border-radius:6px}
+#nw-home #nw-local-resume p {margin:5px 0 10px}
+#nw-entrance .nw-entry-saved [role=status]:empty {display:none}
+#nw-home dialog h2 {font-size:22px;line-height:1.5}
+#nw-home dialog p {font-size:16px;color:inherit}
+#nw-home dialog button {min-height:42px}
+#nw-home dialog a[hidden] {display:none}

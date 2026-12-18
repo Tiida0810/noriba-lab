@@ -18,7 +18,7 @@
   function show(purpose){
     const result=shell.showEntrance();if(!result.ok)return result;
     refresh();if(['regional','local'].includes(purpose))panel.querySelector('input[value="'+purpose+'"]').checked=true;
-    doc.body.dataset.nwRegionEntry='true';say('');panel.querySelector('h1').focus({preventScroll:true});return {ok:true};
+    doc.body.dataset.nwRegionEntry='true';panel.parentElement.scrollTop=0;say('');panel.querySelector('h1').focus({preventScroll:true});return {ok:true};
   }
   function setBusy(value){for(const b of panel.querySelectorAll('button,input,select'))b.disabled=value;if(!value)refresh();}
   async function start(kind){
@@ -50,7 +50,7 @@
     if(!notice){notice=make('section',{id:'nr-import-purpose',class:'nr-import-purpose'});notice.append(make('strong'),make('p'),make('p',{role:'status','aria-live':'polite'}));}
     if(!host.contains(notice))host.prepend(notice);
     notice.hidden=false;
-    notice.querySelector('strong').textContent=flow.purpose==='local'?'取込後：この地域の乗り場・案内をつくる':'取込後：②でこの地域の交通を調べる';
+    notice.querySelector('strong').textContent=flow.purpose==='local'?'取込後：この地域の乗り場・案内をつくる':'取込後：この地域の交通を調べる';
     notice.querySelector('p').textContent='1 資料を選ぶ → 2 列・内容を検査 → 3 登録 → 選んだ作業へ進む。取込先はこの端末です。';
   }
   function applied(state){
@@ -66,9 +66,9 @@
   function init(options){
     if(panel)return;api=options.api;shell=options.shell;
     panel=make('section',{id:'nw-region-entry','aria-labelledby':'nr-title'});
-    panel.append(button('← 入口に戻る',()=>shell.showEntrance(),{class:'nr-back'}),make('p',{class:'nr-kicker'},'04 / 新しい地域を追加する'),make('h1',{id:'nr-title',tabindex:'-1'},'この地域で、何をしますか？'),make('p',{class:'nr-intro'},'使い方を選んでから、地域の資料を取り込みます。中間市の作業は別に保持します。'));
+    panel.append(button('← 入口に戻る',()=>shell.showEntrance(),{class:'nr-back'}),make('p',{class:'nr-kicker'},'新しい地域を追加する'),make('h1',{id:'nr-title',tabindex:'-1'},'この地域で、何をしますか？'),make('p',{class:'nr-intro'},'使い方を選んでから、地域の資料を取り込みます。中間市の作業は別に保持します。'));
     const fieldset=make('fieldset',{class:'nr-purposes'});fieldset.append(make('legend',{},'取込後の使い方'));
-    for(const[id,title,description]of [['regional','②で交通を調べる','停留所・運行資料・人口を見て、地域の状況を確認する。'],['local','乗り場の配置・案内をつくる','③と同じ作業構成で、配置検討・現地資料・案内作成を進める。']]){
+    for(const[id,title,description]of [['regional','この地域の交通を調べる','停留所・運行資料・人口を見て、地域の状況を確認する。'],['local','乗り場の配置・案内をつくる','「中間市の乗り場」と同じ手順で、配置検討・現地資料・案内作成を進める。']]){
       const label=make('label',{class:'nr-purpose'}),input=make('input',{type:'radio',name:'nr-purpose',value:id});input.checked=id==='regional';
       const copy=make('span');copy.append(make('strong',{},title),make('small',{},description));label.append(input,copy);fieldset.append(label);
     }

@@ -6,7 +6,7 @@
   const frames=new Map(),mapControlHomes=new Map();
   const $=id=>doc.getElementById(id),all=(s,root=doc)=>Array.from(root.querySelectorAll(s));
   const make=(tag,attrs={},text)=>{const el=doc.createElement(tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!=null)el.textContent=text;return el;};
-  function message(text,error=false){const node=$('nw-message');if(node){node.textContent=text||'';node.dataset.error=String(error);}const entry=$('nw-entry-status');if(entry&&entrance)entry.textContent=text||'';if(text&&error&&isMobile()&&!entrance)setMobileTools(true);}
+  function message(text,error=false){const node=$('nw-message');if(node){node.textContent=text||'';node.dataset.error=String(error);}const entry=$('nw-entry-status');if(entry){clearTimeout(message.timeout);entry.textContent=entrance?text||'':'';if(entry.textContent)message.timeout=setTimeout(()=>{entry.textContent='';},9000);}if(text&&error&&isMobile()&&!entrance)setMobileTools(true);}
   function setMobileTools(open){doc.body.dataset.nwToolsOpen=String(!!open);const b=$('nw-mobile-tools-toggle');if(b)b.setAttribute('aria-expanded',String(!!open));}
   function setText(node,text){if(node&&node.textContent!==text)node.textContent=text;}
   function downloadSessions(){
@@ -27,18 +27,63 @@
   }
   function createEntrance(){
     const el=make('section',{id:'nw-entrance','aria-labelledby':'nw-entrance-title'});
-    const top=make('div',{class:'nw-entrance-brand'});top.append(make('strong',{},'のりば設計室'),make('span',{class:'nw-preview-label'},'公開版 '+api.version));
-    const intro=make('header',{class:'nw-entrance-intro'});intro.append(make('h1',{id:'nw-entrance-title'},'今日は、何をしますか？'),make('p',{},'目的を選ぶと、その作業に必要な機能が開きます。'));
-    const cards=make('div',{class:'nw-entry-cards'});
-    for(const p of config.entranceProfiles){
-      const card=make('article',{class:'nw-entry-card'}),number=make('span',{class:'nw-entry-number'},p.number),title=make('h2',{},p.title),description=make('p',{},p.description),list=make('ul');
-      for(const example of p.examples)list.append(make('li',{},example));
-      const button=make('button',{type:'button','data-nw-profile':p.id,class:'nw-primary'},p.startLabel+' →');button.onclick=()=>openProfile(p.id);card.append(number,title,description,list,button);cards.append(card);
+    const home=make('div',{id:'nw-home'});
+    // Static markup only. Session data and file input stay on the existing DOM path.
+    home.innerHTML=`<header><div class="nh-inner"><div class="nh-brand"><svg aria-hidden="true" viewBox="0 0 44 46"><path fill="#007d71" d="M22 45C18 41 3 30 3 19a19 19 0 0 1 38 0c0 11-15 22-19 26"/><rect x="11" y="8" width="22" height="22" rx="5" fill="#fff"/><rect x="14" y="13" width="16" height="9" rx="2" fill="#007d71"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M15 29v2m14-2v2"/><path stroke="#007d71" stroke-width="1.6" stroke-linecap="round" d="M19 10.7h6"/><g fill="#f2a614"><circle cx="16" cy="26" r="2"/><circle cx="28" cy="26" r="2"/></g></svg>のりば設計室</div>
+<nav aria-label="入口の設定と使い方"><div class="nh-switch"><span>文字の大きさ</span><button type="button" aria-pressed="true" data-size="0">標準</button><button type="button" aria-pressed="false" data-size="1">大</button></div><button type="button" data-info="help"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3c-1 1-2 1-2 2.7m0 3v.1"/></svg>使い方</button></nav></div></header>
+<div class="nh-content"><section class="nh-hero">
+<svg aria-hidden="true" class="nh-map" viewBox="0 0 700 400" preserveAspectRatio="none" fill="none" stroke="white" stroke-width="4"><path d="M280-20L470 450M380-20L540 400M-20 255L595 26M130 428L580 174M570 0L0 379M20 345L639 216M98 0L388 400M369 0L60 415M0 83L601 110M82 0L441 379M430-30L574 318M180-20L162 176L323 400M0 161L672 141M300 0L609 385"/><path stroke-width="13" d="M305 430L391 290L435 185L402 0M5 234L276 270L575 169M238-20L262 122L161 432"/></svg>
+<svg aria-hidden="true" class="nh-routes" viewBox="0 0 240 400" preserveAspectRatio="none" fill="none"><path d="M78 -12V60Q78 78 96 78H148Q169 78 169 100V215Q169 235 149 235H126Q104 235 104 257V312Q104 333 125 333H215" stroke="#87cfc1" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 9"/><g fill="#fff" stroke="#61bba9" stroke-width="4"><circle cx="78" cy="39" r="7"/><circle cx="169" cy="165" r="7"/><circle cx="104" cy="294" r="7"/></g></svg>
+<div class="nh-inner">
+<div class="nh-kicker">福岡県中間市から始まった取り組み</div>
+<h1 id="nw-entrance-title" tabindex="-1">今の暮らしを支え、<br><b>未来のまち</b>を考える。</h1>
+<div class="nh-photo" role="img" aria-label="底井野小学校横の乗り場の現地写真"><div class="nh-caption"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>中間市　126　底井野小学校横</div></div>
+<p class="nh-story">「乗り場がどこにあるか分からない」。住民の声を受け、<br>中間市の乗り場<strong>全213地点</strong>を訪ねました。現地写真と<br>公共交通のオープンデータを地図にまとめています。</p>
+<div class="nh-stats"><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>現地調査 <b>213</b>地点</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>写真 <b>427</b>枚</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>動画 <b>93</b>地点</span></div>
+</div></section>
+<div class="nh-inner nh-groups">
+<article class="nh-kids">
+<div class="nh-recommend"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>小学生におすすめ</div><h2>地域の交通を学ぶ</h2>
+<svg class="nh-draw" viewBox="0 0 200 151" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#183e52" stroke-width="3"><circle cx="104" cy="76" r="68" fill="#fff4d9" stroke="none"/><path fill="#f4ca60" stroke="none" d="M14 101h170l-20 26H44Z"/><circle cx="150" cy="37" r="14" fill="#ffca53" stroke="none"/><path d="M23 71l34-25 28 21 31-24 41 27" stroke="#7ec6ae" stroke-width="8"/><path d="M46 95V55l22-15 22 15v42" fill="#fff"/><path d="M38 59l30-22 29 22" stroke-width="6" stroke="#ed9952"/><path d="M57 67h3m15 0h3M55 80h4m16 0h4"/><circle cx="68" cy="53" r="6" fill="white" stroke-width="2"/><path d="M68 49v4h3" stroke-width="1.8"/>
+<path d="M15 87q45-11 78 8 32-21 79-9l-10 45q-43-9-69 6-26-14-67-5Z" fill="#f2ac3c"/><path d="M22 80q40-11 71 9 27-20 71-11l-11 44q-33-6-60 9-36-15-62-8Z" fill="#fff"/><path d="M93 89v41M44 94l29 5m-26 7 24 4m38-12 26-7m-25 18 17-4" stroke="#8fadae" stroke-width="2.5"/><path d="M93 89v41"/>
+<g transform="rotate(33 149 72)"><path fill="#ffd051" d="M140 27h17v74l-8 20-9-20Z"/><path d="M140 40h17V29q0-7-9-7t-8 7Z" fill="#f28e61"/><path d="M140 48h17M140 101h17l-8 20Z" fill="#ffeed5"/><path d="M146 115h6l-3 6Z" fill="#183e52"/><path d="M149 53v41" stroke="#e99736"/></g><path d="M19 39h12m-6-6v12m153 15h10m-5-5v10" stroke="#e4a021"/></svg>
+<p>どこに乗り場があると、だれが助かるかな？<br>地図や写真を見ながら、みんなが<br>暮らしやすいまちを考えよう。</p>
+<button type="button" class="nh-primary" data-nw-profile="learning"><strong>学習を始める</strong><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</article>
+<article><div class="nh-recommend"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18q1 0 1 2v10q0 1-2 1H4q-2 0-2-1V9q0-2 1-2ZM8 7V4h8v3M2 12q10 4 20 0M12 13v3"/></svg>自治体・交通担当者におすすめ</div><h2>地域の交通を調べる・考える</h2>
+<svg class="nh-draw" viewBox="0 0 200 151" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#183e52" stroke-width="3"><circle cx="104" cy="76" r="68" fill="#e1f6ef" stroke="none"/><path d="M17 116L38 62l53 8 44-19 40 13 17 61-50-12-51 23Z" fill="#fff"/><path d="M36 95l48 12 34-15 57-14M124 58l13 56M54 65l-16 53M64 127l17-58" stroke="#addbc6" stroke-width="6"/><path d="M104 108q18-18 37-12t34 9" stroke="#e8ad33" stroke-dasharray="4 7"/><path fill="#008779" d="M158 39c0 15-21 37-21 37s-21-22-21-37a21 21 0 0 1 42 0Z"/><circle cx="137" cy="39" r="8" fill="#fff" stroke="none"/>
+<g transform="translate(13 4)"><rect x="21" y="91" width="11" height="18" rx="4" fill="#213d4c"/><rect x="77" y="91" width="11" height="18" rx="4" fill="#213d4c"/><rect x="16" y="31" width="77" height="70" rx="12" fill="#ffc653"/><rect x="23" y="45" width="63" height="31" rx="4" fill="#fff"/><path d="M29 69l17-17m-6 17 17-17m9 17 13-13" stroke="#cbe8ee" stroke-width="5"/><path d="M44 38h21M16 52H9v10m84-10h7v10"/><circle cx="30" cy="88" r="5" fill="#fff"/><circle cx="78" cy="88" r="5" fill="#fff"/><path d="M47 92h15"/></g><path d="M15 19h12m-6-6v12m152 20h10m-5-5v10" stroke="#3bb89d"/></svg>
+<p>写真で待つ場所を案内したり、人口や坂道を<br>もとに乗り場の配置を比べたりできます。</p>
+<button type="button" class="nh-primary" data-nw-profile="nakama"><span><strong>中間市の乗り場</strong><small>確認・案内作成・配置の検証</small></span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<div class="nh-other"><button type="button" class="nh-minor" data-nw-profile="regional"><span><strong>他地域の交通を調べる</strong><small>公開データで交通事情を確認</small></span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button type="button" class="nh-minor" id="nw-add-region"><span><strong>新しい地域を追加する</strong><small>データを取り込み調査や案内に活用</small></span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</article></div>
+<p class="nh-welcome nh-inner"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3.3a4 4 0 0 1 0 7.4M18 14a5 5 0 0 1 5 5v2"/></svg>どなたでも、すべての機能をお試しいただけます。</p>
+</div>
+<footer><div class="nh-inner"><span>のりば設計室　｜　福岡県中間市「のるーと中間」</span><div><button type="button" data-info="story"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 16v-5m0-4v.2"/></svg>開発のきっかけ</button><button type="button" data-info="source"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>データの出典</button></div></div></footer>
+<dialog aria-labelledby="nw-info-title"><h2 id="nw-info-title"></h2><p></p><a href="./SOURCE_NOTICES.html" target="_blank" rel="noopener">各資料の出典・利用条件を開く ↗</a><button>閉じる</button></dialog>`;
+    for(const button of all('[data-nw-profile]',home)){
+      button.onclick=()=>openProfile(button.dataset.nwProfile);
     }
-    const importCard=make('article',{class:'nw-entry-card'}),importList=make('ul');
-    for(const label of ['人口・道路・停留所を取り込む','調査か乗り場作成かを選ぶ','追加した地域の作業を再開する'])importList.append(make('li',{},label));
-    const importButton=make('button',{type:'button',id:'nw-add-region',class:'nw-primary'},'新しい地域を追加する →');importButton.onclick=()=>global.NoribaRegionEntry.show();
-    importCard.append(make('span',{class:'nw-entry-number'},'04'),make('h2',{},'新しい地域を追加する'),make('p',{},'地域の資料を取り込み、調査や乗り場づくりに使う。保存した地域の作業も開けます。'),importList,importButton);cards.append(importCard);
+    home.querySelector('#nw-add-region').onclick=()=>global.NoribaRegionEntry.show();
+    const sizes=all('[data-size]',home);
+    for(const button of sizes)button.onclick=()=>{
+      home.classList.toggle('nh-large',button.dataset.size==='1');
+      for(const option of sizes)option.setAttribute('aria-pressed',String(button===option));
+    };
+    const details={
+      help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で地域の資料を見て、自分の配置案を考えてみましょう。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
+      story:'車を手放したあとも買い物や通院を続けるには、どんな案内が必要でしょうか。近所の方に話を聞くと、乗り場の場所が分かりにくいという声がありました。\n\nそこで、中間市の「のるーと中間」の乗り場全213地点を訪ね、実際にどこで待つのかを伝えるために写真を撮りました。地域の子どもたちと公共交通の担当者が同じ資料を使って、これからの交通を考えられるようにしています。',
+      source:'中間市「のるーと中間」の現地調査で登録した乗り場213地点、写真427枚、動画リンク93地点を掲載しています。トップの写真は126番「底井野小学校横」です。写真は撮影時の様子です。\n\n人口や地形、公共交通の資料は地域によって異なります。出典と利用条件は下記で確認できます。\n\nのりば設計室　公開版 '+api.version
+    };
+    const dialog=home.querySelector('dialog');
+    for(const button of all('[data-info]',home))button.onclick=()=>{
+      dialog.querySelector('h2').textContent=button.textContent.trim();
+      dialog.querySelector('p').textContent=details[button.dataset.info];
+      dialog.querySelector('a').hidden=button.dataset.info!=='source';
+      dialog.showModal();
+    };
+    dialog.querySelector('button').onclick=()=>dialog.close();
+
     const saved=make('div',{class:'nw-entry-saved'});
     const localResume=make('div',{class:'nw-local-resume',id:'nw-local-resume'});
     const localRestore=make('button',{type:'button',id:'nw-restore-local-work'},'前回の作業を開く');
@@ -56,12 +101,12 @@
         if(file.size>50000000)throw new Error('作業ファイルは50MB以内で選んでください。');
         const json=JSON.parse(await file.text()),zips=Array.from(projects.files||[]);
         const result=await api.workspaceSessions.restoreSnapshot(json,zips.length?{prepare:()=>api.municipalityImport.prepareRestoreProjects(zips)}:{});
-        message(result?.ok?'入口別の作業を復元しました。追加地域は④から、その他は対応する入口から再開できます。':result?.reason||'復元できませんでした。',!result?.ok);
+        message(result?.ok?'入口別の作業を復元しました。追加地域は「新しい地域を追加する」から、その他は対応する入口から再開できます。':result?.reason||'復元できませんでした。',!result?.ok);
         if(result?.ok){upload.value='';projects.value='';global.NoribaRegionEntry.refresh();}
       }catch(e){message(e.message,true);}finally{changing=false;el.removeAttribute('inert');}
     };
     archiveBody.append(download,uploadLabel,projectsLabel,restore,make('p',{},'復元は新しく開いた作業開始前の画面で行います。追加地域を含む場合は、入口別JSONと必要な地域ZIPを一緒に選んでください。ZIPの配置案ではなく、JSONに保存した入口ごとの作業を復元します。以前の3つの入口のJSONも使用できます。写真・待つ範囲はそれぞれの保存ファイルを使ってください。'));archive.append(archiveBody);
-    saved.append(archive,make('p',{id:'nw-entry-status',role:'status','aria-live':'polite'}));el.append(top,intro,localResume,cards,saved);doc.body.append(el);
+    saved.append(archive,make('p',{id:'nw-entry-status',role:'status','aria-live':'polite'}));el.append(home,saved);home.querySelector(".nh-content").before(localResume);doc.body.append(el);
   }
   function createShell(){
     const main=$('planner-main');
@@ -130,7 +175,6 @@
     doc.body.dataset.nwCapture=String(capture);
     if(capture){clearFilters();global.NoribaFieldTasks?.setTask(null);$('workspace-viewport').hidden=false;$('nw-functions').hidden=true;$('nw-custom').hidden=true;$('nw-embedded').hidden=true;return;}
     doc.body.dataset.nwMobile=String(isMobile());doc.body.dataset.nwCategories=String(categoryOverview);doc.body.dataset.nwEntrance=String(entrance);doc.body.dataset.nwProfile=profile?.id||'';doc.body.dataset.nwTask=task?.id||'';doc.body.dataset.nwMap=String(task?.kind==='map');doc.body.dataset.nwMapMode=task?.mapMode||'';
-    for(const p of config.entranceProfiles){const b=doc.querySelector('#nw-entrance button[data-nw-profile="'+p.id+'"]');setText(b,isMobile()?(p.id==='nakama'?'中間市の作業を選ぶ →':p.id==='regional'?'調査の作業を選ぶ →':'学習の作業を選ぶ →'):p.startLabel+' →');}
     $('nw-entrance').hidden=!entrance;
     $('nw-functions').hidden=entrance||!!task||categoryOverview;
     $('nw-mobile-categories').hidden=entrance||!categoryOverview;
@@ -160,14 +204,14 @@
     const p=config.getProfile(id);if(!ready||!p)return {ok:false,reason:'入口を確認してください。'};
     if(id==='local'&&!options.onboarding&&!api.municipalityImport.listRegions().length)return global.NoribaRegionEntry.show('local');
     const guard=checkReady();if(!guard.ok){message(guard.reason,true);return guard;}
-    changing=true;for(const b of all('#nw-entrance button[data-nw-profile]'))b.disabled=true;message('作業を準備しています。');
+    changing=true;for(const b of all('#nw-entrance button[data-nw-profile], #nw-add-region'))b.disabled=true;message('作業を準備しています。');
     try{
       const result=await api.workspaceSessions.switchProfile(id);
       if(!result?.ok){message(result?.reason||'入口を切り替えられませんでした。',true);return result||{ok:false};}
       profile=p;entrance=false;category=p.categories[0];task=null;categoryOverview=false;setMobileTools(false);changing=false;global.NoribaRegionEntry?.hide();
       updateNav();if(options.skipCategory){showContent();return {ok:true,profile:id};}const r=isMobile()?showCategories():openCategory(category.id);message('');return r;
     }catch(e){message(e.message,true);return {ok:false,reason:e.message};}
-    finally{changing=false;for(const b of all('#nw-entrance button[data-nw-profile]'))b.disabled=false;}
+    finally{changing=false;for(const b of all('#nw-entrance button[data-nw-profile], #nw-add-region'))b.disabled=false;}
   }
   function openCategory(id,options={}){
     if(!profile)return {ok:false,reason:'入口を選んでください。'};
@@ -230,7 +274,7 @@
   }
   function showEntrance(){
     const guard=checkReady();if(!guard.ok){message(guard.reason,true);return guard;}
-    entrance=true;setMobileTools(false);global.NoribaRegionEntry?.hide();showContent();$('nw-entrance-title').setAttribute('tabindex','-1');$('nw-entrance-title').focus({preventScroll:true});return {ok:true};
+    entrance=true;setMobileTools(false);global.NoribaRegionEntry?.hide();showContent();$('nw-entrance').scrollTop=0;$('nw-entrance-title').focus({preventScroll:true});return {ok:true};
   }
   async function openWaitingForStop(target){
     if(!['nakama','local'].includes(profile?.id))return {ok:false,reason:'乗り場の作業を選んでください。'};
