@@ -25,6 +25,42 @@
     }catch(error){message(error.message,true);return {ok:false,reason:error.message};}
     finally{changing=false;$('nw-entrance').removeAttribute('inert');}
   }
+// Keep the course in its own document. Reopening from the entrance retains this tab's notes.
+  let classroom;
+  function showCourse(push=false){
+    if(!classroom){
+      classroom=make('dialog',{id:'nw-classroom','aria-label':'10年後の中間市を考える 全６回'});
+      const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.33.0'});
+      const status=make('div',{role:'status'},'授業の準備をしています。');
+      const leave=make('button',{type:'button'},'入口に戻る');
+      const close=()=>{if(global.history.state?.grade6)global.history.back();else{classroom.close();global.history.replaceState(null,'','./')}};
+      leave.onclick=close;
+      classroom.oncancel=e=>{e.preventDefault();close()};
+      frame.onload=()=>{
+        if(frame.contentDocument?.getElementById('stage')?.firstElementChild){
+          status.hidden=true;leave.hidden=true;
+        }else{status.textContent='授業を開けませんでした。通信を確認し、再読み込みしてください。'}
+      };
+      global.addEventListener('message',e=>{
+        if(e.origin!==global.location.origin||e.source!==frame.contentWindow||!classroom.open)return;
+        if(e.data==='course-home')close();
+        if(e.data==='course-explore'){
+          classroom.close();
+          global.history.replaceState(null,'','./');
+          openProfile('learning');
+        }
+      });
+      classroom.append(frame,status,leave);doc.body.append(classroom);
+      global.addEventListener('popstate',()=>{
+        if(global.history.state?.grade6&&entrance)showCourse();
+        else if(classroom.open)classroom.close();
+      });
+    }
+    if(!classroom.open){
+      if(push)global.history.pushState({grade6:true},'','?workspace=learning');
+      classroom.showModal();
+    }
+  }
   function createEntrance(){
     const el=make('section',{id:'nw-entrance','aria-labelledby':'nw-entrance-title'});
     const home=make('div',{id:'nw-home'});
@@ -43,11 +79,11 @@
 </div></section>
 <div class="nh-inner nh-groups">
 <article class="nh-kids">
-<div class="nh-recommend"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>小学生におすすめ</div><h2>地域の交通を学ぶ</h2>
+<div class="nh-recommend"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>小学６年生向け・全６回</div><h2>地域の交通を学ぶ</h2>
 <svg class="nh-draw" viewBox="0 0 200 151" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#183e52" stroke-width="3"><circle cx="104" cy="76" r="68" fill="#fff4d9" stroke="none"/><path fill="#f4ca60" stroke="none" d="M14 101h170l-20 26H44Z"/><circle cx="150" cy="37" r="14" fill="#ffca53" stroke="none"/><path d="M23 71l34-25 28 21 31-24 41 27" stroke="#7ec6ae" stroke-width="8"/><path d="M46 95V55l22-15 22 15v42" fill="#fff"/><path d="M38 59l30-22 29 22" stroke-width="6" stroke="#ed9952"/><path d="M57 67h3m15 0h3M55 80h4m16 0h4"/><circle cx="68" cy="53" r="6" fill="white" stroke-width="2"/><path d="M68 49v4h3" stroke-width="1.8"/>
 <path d="M15 87q45-11 78 8 32-21 79-9l-10 45q-43-9-69 6-26-14-67-5Z" fill="#f2ac3c"/><path d="M22 80q40-11 71 9 27-20 71-11l-11 44q-33-6-60 9-36-15-62-8Z" fill="#fff"/><path d="M93 89v41M44 94l29 5m-26 7 24 4m38-12 26-7m-25 18 17-4" stroke="#8fadae" stroke-width="2.5"/><path d="M93 89v41"/>
 <g transform="rotate(33 149 72)"><path fill="#ffd051" d="M140 27h17v74l-8 20-9-20Z"/><path d="M140 40h17V29q0-7-9-7t-8 7Z" fill="#f28e61"/><path d="M140 48h17M140 101h17l-8 20Z" fill="#ffeed5"/><path d="M146 115h6l-3 6Z" fill="#183e52"/><path d="M149 53v41" stroke="#e99736"/></g><path d="M19 39h12m-6-6v12m153 15h10m-5-5v10" stroke="#e4a021"/></svg>
-<p>どこに乗り場があると、だれが助かるかな？<br>地図や写真を見ながら、みんなが<br>暮らしやすいまちを考えよう。</p>
+<p>10年後の中間市はどうなるかな？<br>人口の変化や地図、写真から、<br>出かけやすいまちを考えよう。</p>
 <button type="button" class="nh-primary" data-nw-profile="learning"><strong>学習を始める</strong><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </article>
 <article><div class="nh-recommend"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18q1 0 1 2v10q0 1-2 1H4q-2 0-2-1V9q0-2 1-2ZM8 7V4h8v3M2 12q10 4 20 0M12 13v3"/></svg>自治体・交通担当者におすすめ</div><h2>地域の交通を調べる・考える</h2>
@@ -62,7 +98,7 @@
 <footer><div class="nh-inner"><span>のりば設計室　｜　福岡県中間市「のるーと中間」</span><div><button type="button" data-info="story"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 16v-5m0-4v.2"/></svg>開発のきっかけ</button><button type="button" data-info="source"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>データの出典</button></div></div></footer>
 <dialog aria-labelledby="nw-info-title"><h2 id="nw-info-title"></h2><p></p><a href="./SOURCE_NOTICES.html" target="_blank" rel="noopener">各資料の出典・利用条件を開く ↗</a><button>閉じる</button></dialog>`;
     for(const button of all('[data-nw-profile]',home)){
-      button.onclick=()=>openProfile(button.dataset.nwProfile);
+      button.onclick=()=>button.dataset.nwProfile==='learning'?showCourse(true):openProfile(button.dataset.nwProfile);
     }
     home.querySelector('#nw-add-region').onclick=()=>global.NoribaRegionEntry.show();
     const sizes=all('[data-size]',home);
@@ -71,7 +107,7 @@
       for(const option of sizes)option.setAttribute('aria-pressed',String(button===option));
     };
     const details={
-      help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で地域の資料を見て、自分の配置案を考えてみましょう。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
+      help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で10年後の中間市を考える全６回の授業を開きます。右上で回を選べます。自分で配置案を試すときは「自由研究」を選びます。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
       story:'車を手放したあとも買い物や通院を続けるには、どんな案内が必要でしょうか。近所の方に話を聞くと、乗り場の場所が分かりにくいという声がありました。\n\nそこで、中間市の「のるーと中間」の乗り場全213地点を訪ね、実際にどこで待つのかを伝えるために写真を撮りました。地域の子どもたちと公共交通の担当者が同じ資料を使って、これからの交通を考えられるようにしています。',
       source:'中間市「のるーと中間」の現地調査で登録した乗り場213地点、写真427枚、動画リンク93地点を掲載しています。トップの写真は126番「底井野小学校横」です。写真は撮影時の様子です。\n\n人口や地形、公共交通の資料は地域によって異なります。出典と利用条件は下記で確認できます。\n\nのりば設計室　公開版 '+api.version
     };
@@ -311,7 +347,7 @@
     const mobile=$('mobile-entry');if(mobile?.open)mobile.close();
     profile=config.getProfile('regional');category=profile.categories[0];showContent();
     global.NoribaFacilities?.init(api,{host:$('nw-facility-host')}).catch(e=>message('施設データを読み込めませんでした：'+e.message,true));
-    if(config.getProfile(requested))await openProfile(requested);
+    if(requested==='learning')showCourse();else if(config.getProfile(requested))await openProfile(requested);
     global.addEventListener('resize',()=>{if(ready){const wasMobile=doc.body.dataset.nwMobile==='true';if(wasMobile&&!isMobile()&&categoryOverview&&!entrance)openCategory(profile.categories[0].id,{forceChooser:true});else showContent();}});
     global.NoribaStartup?.complete();
     return true;

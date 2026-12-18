@@ -23,5 +23,5 @@ test('landing photo matches the caption and the home assets have a fresh cache k
   assert(fs.existsSync(path.join(__dirname,'..',photo)));
   assert(read('workspace-shell.css').includes(photo));
   const index=read('index.html');
-  for(const f of ['workspace-shell.js','workspace-shell.css','workspace-region-entry.js'])assert(index.includes(f+'?v=8.32.6'));
+  for(const f of ['workspace-shell.js','workspace-shell.css','workspace-region-entry.js'])assert(index.includes(f+'?v=8.33.0'));
 });

@@ -475,3 +475,10 @@ body[data-nw-region-entry="true"] #nw-local-resume {display:none}
 #nw-home dialog p {font-size:16px;color:inherit}
 #nw-home dialog button {min-height:42px}
 #nw-home dialog a[hidden] {display:none}
+
+#nw-classroom{box-sizing:border-box;position:fixed;inset:0;margin:0;border:none;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#f4f8fc;color:#183451;overflow:hidden}
+#nw-classroom::backdrop{background:#f4f8fc}
+#nw-classroom>iframe{width:100%;height:100%;border:0;display:block}
+#nw-classroom>[role=status],#nw-classroom>button{position:absolute;top:36%;left:50%;transform:translateX(-50%);background:white;border:1px solid #b2cadf;padding:13px;border-radius:10px}
+#nw-classroom>button{top:56%}
+body:has(#nw-classroom[open]){overflow:hidden!important}
