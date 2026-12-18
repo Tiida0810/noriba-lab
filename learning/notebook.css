@@ -1,0 +1,49 @@
+#book[hidden],#app[hidden],#book [hidden]{display:none!important}
+body.inBook{overflow:auto!important;background:#f1f6fc}
+#book{min-height:100dvh;color:#183451;font:17px/1.62 Meiryo,"Yu Gothic",sans-serif}
+#book *{box-sizing:border-box}
+#book .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 5vw;background:white;border-bottom:1px solid #d2e0eb}
+#book .logo{margin-right:auto;font-size:21px}#book .logo svg{width:38px}
+#book button,#book input{font:inherit;font-size:16px;font-weight:bold;white-space:normal;line-height:1.42;border-radius:12px;min-height:46px;padding:11px 17px;border:1px solid #bccfe5;background:white;color:#15447e}
+#book button:enabled:hover,#manage:enabled:hover{border-color:#235abb;background:#e4efff}
+#book button.mainBtn,#manage{background:#1753bb;color:white;border:1px solid transparent}
+#book button.mainBtn:hover,#manage:enabled:hover{background:#113f98}
+#book button.teal{background:#087468;color:#fff}#book button.teal:hover{background:#03594e}
+#book .wrapBook{max-width:1110px;margin:auto;padding:clamp(20px,5vh,58px) 28px 30px}
+#book h1{font-size:clamp(25px,2.65vw,36px);line-height:1.4;margin:6px 0 9px}
+#book p{margin:6px 0;color:#405b78}#book .meta{font-size:15px;color:#1655a4;font-weight:bold;letter-spacing:.04em}
+#book .gridBook{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 18px}
+#book .tile{background:white;padding:clamp(19px,2.3vw,31px);border:1px solid #ccdaec;border-radius:20px;box-shadow:0 5px 16px #254b8310;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#book .tile h2{margin:0;font-size:24px}#book .tile p{margin:0 0 9px}
+#book .tile .mainBtn{margin-top:auto;font-size:18px}
+#book .iconBook{width:56px;height:56px;border-radius:18px;background:#e2eeff;color:#1853bb;padding:11px}
+#book .iconBook.right{background:#d9f5ed;color:#086457}
+#book .tile+.tile .mainBtn{background:#087468}
+#book .notice{background:#fff2c9;color:#67460b;padding:12px 17px;border-radius:12px;font-size:16px}
+#book .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+#book .panelBook{padding:25px;border-radius:18px;background:#fff;border:1px solid #ccd9eb;margin:18px 0}
+#book .progressGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#book .progressGrid button{display:block;text-align:left;padding:14px 17px;line-height:1.7}
+#book .progressGrid .current{border:2px solid #245cc2;background:#e8f1ff}
+#book .progressGrid strong{display:block;color:#122e52;font-size:19px}
+#book .progressGrid span{float:right;font-size:14px;padding:1px 9px;background:#edf1f6;color:#536880;border-radius:8px}
+#book .progressGrid .done{background:#dbf5ed;color:#02634b}#book .progressGrid .started{background:#ffedbb;color:#684208}
+#book progress{width:100%;height:15px;accent-color:#077268}
+#book label{display:block;margin:12px 0;font-weight:bold}#book input{display:block;margin-top:6px;max-width:100%;width:370px}
+#book button.danger{color:#992d27}#book .message{color:#9b3316;font-weight:bold;overflow-wrap:anywhere}#book button:disabled{opacity:.55}
+#manage{padding:10px 15px;font-size:17px;border-radius:11px;min-height:46px}
+#where{font-size:15px}#where.warn{color:#9c300b}
+@media screen and (max-width:980px),screen and (max-height:555px){
+ #app footer{gap:7px}#manage{font-size:15px;padding:9px;flex:auto}#where{font-size:14px}#app footer .source-link{font-size:13px}
+}
+@media(max-width:760px){
+ #book .wrapBook{padding:20px 15px}#book .gridBook{grid-template-columns:1fr;gap:12px;margin-top:16px}#book .progressGrid{grid-template-columns:1fr 1fr;gap:7px}
+ #book .progressGrid strong{font-size:16px}#book .progressGrid button{padding:10px;font-size:14px}#book .progressGrid span{font-size:12px;padding:1px 5px}
+ #book .tile{padding:16px;gap:5px;display:grid;grid-template-columns:47px 1fr;align-items:center}
+ #book .tile p,#book .tile button{grid-column:1/-1}#book .tile h2{font-size:20px}
+ #book .iconBook{width:41px;height:41px;padding:7px;border-radius:12px}
+ #book .top{padding:9px 12px;gap:5px}#book button{font-size:15px;padding:10px}#book .logo{font-size:16px;gap:5px}#book .logo svg{width:28px}
+ #book p{font-size:15px}#book .panelBook{padding:14px}#book .actions button{flex:1 1 145px}
+}
+@media print{#manage{display:none!important}}
+#book h1:focus{outline:none}#book .iconBook.right{margin:0;align-self:flex-start;float:none}#book #msgBook.good{color:#116451}#book .tile p{overflow-wrap:anywhere}

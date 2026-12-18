@@ -178,7 +178,7 @@ function buttons(){
  $('next').disabled=n===6&&((s===1&&notes[5].slice(0,3).some(v=>!v.trim()))||(s===2&&!notes[5][4].trim()));
  $('next').innerHTML=last?'発表シートを印刷':(s===3?'第'+(n+1)+'回へ':lessons[n-1][s+2])+arrow;
  q('.print7').hidden=last;
- $('where').textContent=(n===6&&s===1?'３つの欄を書いてから進もう。':n===6&&s===2?'見直したことを書いて進もう。':'小６　／　全６回　　')+'閉じると入力は消えます。残すときは印刷しよう。'
+ Notebook.update();
 }
 function draw(){
  const pos=document.querySelector('.mapWin')?.scrollLeft;
@@ -192,10 +192,9 @@ $('back').innerHTML=back+'もどる';$('back').onclick=()=>{if(s===0){n--;s=3}el
 function topOfPage(){window.scrollTo(0,0);$('stage').focus({preventScroll:true})}
 function size(){if(matchMedia('(max-width:980px),(max-height:555px)').matches){$('app').style.transform='';document.body.style.overflow='auto';return}const f=Math.min(1,innerWidth/1360,innerHeight/800);$('app').style.transform='translateX('+Math.max(0,(Math.min(innerWidth,1360)-1360*f)/2)+'px) scale('+f+')';document.body.style.overflow='hidden'}
 const embedded=window.parent!==window;
-$('exit').onclick=()=>{if(embedded)window.parent.postMessage('course-home',location.origin);else location.assign('../')};
+$('exit').onclick=()=>{if(embedded)window.parent.postMessage('course-home',location.origin);else if(Notebook.leave())location.assign('../')};
 $('explore').hidden=!embedded;
 $('explore').onclick=()=>window.parent.postMessage('course-explore',location.origin);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&embedded)$('exit').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&embedded&&!e.isComposing)$('exit').click()});
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.alt='写真を開けませんでした。通信を確認してください。'},true);
 document.querySelector('footer').insertAdjacentHTML('beforeend','<a class="source-link" href="./sources.html" target="_blank" rel="noopener">出典</a>');
-window.onresize=size;size();draw();

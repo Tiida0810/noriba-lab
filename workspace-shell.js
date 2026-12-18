@@ -25,26 +25,27 @@
     }catch(error){message(error.message,true);return {ok:false,reason:error.message};}
     finally{changing=false;$('nw-entrance').removeAttribute('inert');}
   }
-// Keep the course in its own document. Reopening from the entrance retains this tab's notes.
+// Keep the course in its own document. Close the student session before returning to the entrance.
   let classroom;
   function showCourse(push=false){
     if(!classroom){
       classroom=make('dialog',{id:'nw-classroom','aria-label':'10年後の中間市を考える 全６回'});
-      const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.33.0'});
+      const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.34.0'});
       const status=make('div',{role:'status'},'授業の準備をしています。');
       const leave=make('button',{type:'button'},'入口に戻る');
-      const close=()=>{if(global.history.state?.grade6)global.history.back();else{classroom.close();global.history.replaceState(null,'','./')}};
+      const leaveCourse=()=>frame.contentWindow?.endSchoolSession?.()!==false;
+      const close=()=>{if(!leaveCourse())return;if(global.history.state?.grade6)global.history.back();else{classroom.close();global.history.replaceState(null,'','./')}};
       leave.onclick=close;
       classroom.oncancel=e=>{e.preventDefault();close()};
       frame.onload=()=>{
-        if(frame.contentDocument?.getElementById('stage')?.firstElementChild){
+        if(frame.contentDocument?.getElementById('firstBook')){
           status.hidden=true;leave.hidden=true;
         }else{status.textContent='授業を開けませんでした。通信を確認し、再読み込みしてください。'}
       };
       global.addEventListener('message',e=>{
         if(e.origin!==global.location.origin||e.source!==frame.contentWindow||!classroom.open)return;
         if(e.data==='course-home')close();
-        if(e.data==='course-explore'){
+        if(e.data==='course-explore'&&leaveCourse()){
           classroom.close();
           global.history.replaceState(null,'','./');
           openProfile('learning');
@@ -53,7 +54,7 @@
       classroom.append(frame,status,leave);doc.body.append(classroom);
       global.addEventListener('popstate',()=>{
         if(global.history.state?.grade6&&entrance)showCourse();
-        else if(classroom.open)classroom.close();
+        else if(classroom.open){if(leaveCourse())classroom.close();else global.history.pushState({grade6:true},'','?workspace=learning');}
       });
     }
     if(!classroom.open){
@@ -107,7 +108,7 @@
       for(const option of sizes)option.setAttribute('aria-pressed',String(button===option));
     };
     const details={
-      help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で10年後の中間市を考える全６回の授業を開きます。右上で回を選べます。自分で配置案を試すときは「自由研究」を選びます。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
+      help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で10年後の中間市を考える全６回の授業を開きます。最初から始めるか、保存したノートの続きから始めるかを選べます。「保存・進み具合」で学習ファイルと全６回のPDFを保存できます。自分で配置案を試すときは「自由研究」を選びます。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
       story:'車を手放したあとも買い物や通院を続けるには、どんな案内が必要でしょうか。近所の方に話を聞くと、乗り場の場所が分かりにくいという声がありました。\n\nそこで、中間市の「のるーと中間」の乗り場全213地点を訪ね、実際にどこで待つのかを伝えるために写真を撮りました。地域の子どもたちと公共交通の担当者が同じ資料を使って、これからの交通を考えられるようにしています。',
       source:'中間市「のるーと中間」の現地調査で登録した乗り場213地点、写真427枚、動画リンク93地点を掲載しています。トップの写真は126番「底井野小学校横」です。写真は撮影時の様子です。\n\n人口や地形、公共交通の資料は地域によって異なります。出典と利用条件は下記で確認できます。\n\nのりば設計室　公開版 '+api.version
     };

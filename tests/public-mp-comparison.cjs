@@ -87,7 +87,7 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.33.0'"));assert(html.includes('公開版8.33.0'));
+  assert(checked>=10);assert(html.includes("version:'8.34.0'"));assert(html.includes('公開版8.34.0'));
   assert(html.includes('./landmark-guide.js?v=8.32.5'),'updated landmark APIs must bypass the old cached script');
 });
 
