@@ -156,7 +156,7 @@ test('scenario distances only use the active scenario coordinates, never the rea
 });
 test('reviewed photo files exist and guide bindings were integrated exactly once', () => {
   for(const stop of guide.validate(source).stops) for(const photo of stop.photos) assert(fs.existsSync(__dirname+'/../'+photo.url));
-  const html=fs.readFileSync(__dirname+'/../index.html','utf8'); assert.equal((html.match(/id="landmark-guide"/g)||[]).length,1); assert.equal((html.match(/data-landmark-open/g)||[]).length,2); assert(html.includes('window.LandmarkGuide.init(window.PlannerUI)')); assert(html.includes('window.LandmarkGuide.draw({map,xy,region:m})'));
+  const html=fs.readFileSync(__dirname+'/../index.html','utf8'); assert.equal((html.match(/id="landmark-guide"/g)||[]).length,1); assert.equal((html.match(/data-landmark-open/g)||[]).length,2); assert(html.includes('window.LandmarkGuide.init(window.PlannerUI)')); assert(html.includes('window.LandmarkGuide.draw({map,xy,region:m,search})'));
 });
 test('facility relocation note is rendered; refresh removes withdrawn photos and failure does not restore them', async()=>{
   const first={schemaVersion:1,stops:[{id:'625',name:'病院周辺',lat:33,lon:130,photos:[{url:'public-data/photos/625.jpg',caption:'待機場所の写真'}],videos:[]}],facilities:[{id:'hospital',name:'なかま病院',lat:33,lon:130,pointStatus:'representative',candidateMpIds:['625'],note:'新棟に移転済み。旧棟の入口とは区別。'}]};

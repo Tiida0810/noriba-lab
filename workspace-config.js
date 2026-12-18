@@ -112,7 +112,7 @@
         t('N5-review','配置と比較条件を点検する','review','#review-panel,.sensitivity-panel')
       ]),
       c('N6','案内の作成・出力',[
-        t('N6-html','写真・動画付きの地図HTMLを作る','field','#field-registry-panel',{focus:'#fr-map-html'}),
+        t('N6-html','写真・動画付きの地図HTMLを作る','field','#field-registry-panel',{focus:'#pfe-source'}),
         t('N6-photo','写真と待つ範囲の案内を作る','field','#field-registry-panel',{focus:'#fr-guide'}),
         t('N6-numbered','番号付き案内図を作る','field','#field-registry-panel',{focus:'#fr-schematic-generate'}),
         t('N6-report','比較の説明資料を出力する','files','#dashboard-file-toolbar,.print-panel')

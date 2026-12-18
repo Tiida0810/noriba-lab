@@ -364,22 +364,31 @@
     }
     const f = facility(), {map, xy, region} = lastDraw;
     if(ui&&ui.host)ui.host.style.setProperty('--nf-map-height',canvas.getBoundingClientRect().height+'px');
-    const selected = isLocal() && stop();
-    overlay.hidden = !active || !data || !region || region.key !== (data.regionKey || 'nakama') || !isPoint(f) && !isPoint(selected) && !(isLocal() && data.stops.some(isPoint));
+    const view=lastDraw.search||{facilities:true,stops:true};
+    const selected = view.stops && isLocal() && stop();
+    const all=view.facilities && view.allFacilities;
+    overlay.hidden = !active || !data || !region || region.key !== (data.regionKey || 'nakama') || !all && !(view.facilities && isPoint(f)) && !isPoint(selected) && !(view.stops && isLocal() && data.stops.some(isPoint));
     if (overlay.hidden) return;
     const box = canvas.getBoundingClientRect(), parent = canvas.parentElement.getBoundingClientRect();
     Object.assign(overlay.style, {left: box.left - parent.left - canvas.parentElement.clientLeft + 'px', top: box.top - parent.top - canvas.parentElement.clientTop + 'px', width: box.width + 'px', height: box.height + 'px'});
     regionalPoints.replaceChildren();
-    if(isLocal())for(const s of data.stops){
+    if(view.stops&&isLocal())for(const s of data.stops){
       if(!isPoint(s)||s.excludeFromNearby)continue;
       const pos=xy(s);if(!Array.isArray(pos)||!pos.every(Number.isFinite)||pos[0]<0||pos[1]<0||pos[0]>map.width||pos[1]>map.height)continue;
       const label='MP '+displayId(s)+' '+s.name+(s.service?' ／ '+s.service:'');
       const dot=button('',()=>{selectStop(s.id,!!facility());ui.panel.open=true;},{class:'nf-regional-stop'+(s.id===selectedStopId?' nf-regional-stop-selected':''),'data-nf-map-stop':s.id,'aria-label':label,title:label});
-      dot.style.left=pos[0]*box.width/map.width+'px';dot.style.top=pos[1]*box.height/map.height+'px';regionalPoints.append(dot);
+      dot.style.left=pos[0]*box.width/map.width+'px';dot.style.top=pos[1]*box.height/map.height+'px';if(view.labels){dot.classList.add('search-number');dot.textContent=displayId(s);}
+      regionalPoints.append(dot);
     }
     stopMarker.hidden = !isPoint(selected) || selected.excludeFromNearby;
     if(!stopMarker.hidden){const pos=xy(selected);stopMarker.hidden=!Array.isArray(pos)||!pos.every(Number.isFinite)||pos[0]<0||pos[1]<0||pos[0]>map.width||pos[1]>map.height;if(!stopMarker.hidden){stopMarker.textContent='選択中 MP '+displayId(selected)+' '+selected.name;stopMarker.style.left=pos[0]*box.width/map.width+'px';stopMarker.style.top=pos[1]*box.height/map.height+'px';}}
-    marker.hidden = !isPoint(f);
+    if(all)for(const item of data.facilities){
+      if(!isPoint(item)||item===f)continue;
+      const pos=xy(item);if(!Array.isArray(pos)||!pos.every(Number.isFinite)||pos[0]<0||pos[1]<0||pos[0]>map.width||pos[1]>map.height)continue;
+      const pin=button(facilitySymbol(item)||'◆',()=>{ui.panel.open=true;selectFacility(item.id);},{class:'nf-overview-pin','aria-label':'施設 '+item.name,title:item.name});
+      pin.style.left=pos[0]*box.width/map.width+'px';pin.style.top=pos[1]*box.height/map.height+'px';regionalPoints.append(pin);
+    }
+    marker.hidden = !view.facilities || !isPoint(f);
     if(marker.hidden) return;
     const position = xy(f);
     marker.hidden = !Array.isArray(position) || !position.every(Number.isFinite) || map.width <= 0 || map.height <= 0 || position[0] < 0 || position[1] < 0 || position[0] > map.width || position[1] > map.height;

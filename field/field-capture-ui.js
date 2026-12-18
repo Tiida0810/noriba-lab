@@ -104,8 +104,12 @@
     $('backup-before-restore').addEventListener('click',action(()=>{exportBackup();restoreBackup=true;}));$('confirm-restore').addEventListener('click',action(confirmRestore));$('cancel-restore').addEventListener('click',cancelRestore);
     $('reload-store').addEventListener('click',action(async()=>{if(dirty&&!global.confirm('入力中の内容を控えに保存したことを確認し、保存済みの一覧を読み直しますか？'))return;cancelReads();saving=true;updateLocks();try{bundle=await store.load();activeId=null;dirty=false;fillFields({});$('recovery').hidden=true;renderCounts();renderLists();notify('保存済みの一覧を読み直しました。');}finally{saving=false;updateLocks();}}));
     global.addEventListener('beforeunload',event=>{if(dirty||reads||saving){event.preventDefault();event.returnValue='';}});
+    if(global.location?.hash==='#handoff')setView('transfer');
     fillFields({});saving=true;updateLocks();try{store=global.FieldCaptureStore.create();bundle=await store.load();renderCounts();renderLists();const latest=bundle.entries.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];if(latest&&!regionContext)fillFields({municipality:latest.fields.municipality,service:latest.fields.service});notify(bundle.entries.length?'保存した '+bundle.entries.length+'件の記録を読み込みました。':'写真や気づきを残し、仮登録してください。');await loadCatalog();}catch(error){$('recovery').hidden=false;notify(error.message,true);}finally{saving=false;updateLocks();}
   }
-  global.FieldCaptureUI=Object.freeze({version:'1.2.0',init,refreshCatalog:refreshRegionalCatalog});
+  function openView(next){
+    if(next==='capture'||next==='transfer')setView(next);
+  }
+  global.FieldCaptureUI=Object.freeze({version:'1.2.1',init,refreshCatalog:refreshRegionalCatalog,openView});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{init().catch(error=>notify(error.message,true));},{once:true});else init().catch(error=>notify(error.message,true));
 })(typeof window!=='undefined'?window:globalThis);

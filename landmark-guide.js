@@ -331,7 +331,7 @@
     const box = canvas.getBoundingClientRect(), parentBox = canvas.parentElement.getBoundingClientRect();
     Object.assign(overlay.style, { left: box.left - parentBox.left - canvas.parentElement.clientLeft + 'px', top: box.top - parentBox.top - canvas.parentElement.clientTop + 'px', width: box.width + 'px', height: box.height + 'px' });
     const chosen = new Set(list(currentFacility() && currentFacility().candidateMpIds)), visible = new Set();
-    if (enabled && region.key === 'nakama') for (const stop of data.stops) {
+    if ((lastDraw.search ? lastDraw.search.stops : enabled) && region.key === 'nakama') for (const stop of data.stops) {
       if (!point(stop) || stop.excludeFromNearby) continue;
       const pos = xy(stop); if (!Array.isArray(pos) || !pos.every(Number.isFinite) || pos[0] < 0 || pos[1] < 0 || pos[0] > map.width || pos[1] > map.height) continue;
       let marker = markers.get(stop.id);
@@ -339,7 +339,9 @@
       const selected = selectedStop === stop.id, highlighted = chosen.has(stop.id) || selected;
       marker.classList.toggle('lg-marker-selected', highlighted);
       marker.classList.toggle('lg-marker-active', selected);
-      marker.textContent = selected ? '選択中 MP ' + stop.id : highlighted ? '実MP ' + stop.id : '';
+      const label=lastDraw.search?.labels&&!highlighted;
+      marker.classList.toggle('search-number',!!label);
+      marker.textContent = selected ? '選択中 MP ' + stop.id : highlighted ? '実MP ' + stop.id : label ? stop.id : '';
       marker.setAttribute('aria-pressed', String(selected));
       marker.setAttribute('aria-label', (selected ? '選択中 MP ' : '実MP ') + stop.id + ' ' + stop.name + 'の現地資料');
       marker.title = '実MP ' + stop.id + ' ' + stop.name; marker.hidden = false;

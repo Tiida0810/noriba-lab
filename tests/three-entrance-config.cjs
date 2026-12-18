@@ -51,6 +51,7 @@ test('embedded files exist in the app and cannot escape the local application',(
 
 test('critical photo, waiting-area, real-position comparison and save handoffs stay reachable',()=>{
   assert.equal(config.getTask('N1-search').facilities,true);
+  for(const id of ['N6-html','D6-html'])assert.equal(config.getTask(id).focus,'#pfe-source');
   assert.match(config.getTask('N3-waiting').href,/^field\/waiting\.html/);
   assert.equal(config.getTask('N4-baseline').custom,'real-baseline');
   assert.match(config.getTask('N8-handoff').href,/^field\/index\.html/);

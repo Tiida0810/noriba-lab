@@ -187,9 +187,18 @@
     const banner=doc.querySelector('.lg-comparison-banner');if(banner&&!host.contains(banner))host.append(banner);
   }
   function frameURL(item){
-    if(!item.href||profile?.id!=='local')return item.href;
-    const url=new URL(item.href,global.location.href);url.searchParams.set('region',api.getRegionSummary().key);
+    // Memo and transfer are two views of the same regional record store.
+    // Reuse one frame so unsaved fields and the latest registrations stay in sync.
+    const href=item.href?.replace(/#handoff$/,'');
+    if(!href||profile?.id!=='local')return href;
+    const url=new URL(href,global.location.href);url.searchParams.set('region',api.getRegionSummary().key);
     return url.href;
+  }
+  function showMemoView(frame){
+    if(!task?.href?.startsWith('field/index.html')||frame!==frames.get(frameURL(task)))return;
+    frame.title=task.label;
+    const view=task.href.endsWith('#handoff')?'transfer':'capture';
+    frame.contentWindow?.FieldCaptureUI?.openView?.(view);
   }
   function openTask(id){
     if(!profile)return {ok:false,reason:'入口を選んでください。'};
@@ -201,12 +210,16 @@
     category=group;task=next;categoryOverview=false;setMobileTools(false);updateNav();message('');
     const href=frameURL(next);
     if(href&&!frames.has(href)){
-      const frame=make('iframe',{'data-nw-frame':href,title:next.label,src:href,loading:'eager'});frame.addEventListener('load',()=>global.NoribaEmbeddedNavigation?.bind(frame,{shell:publicApi,profile:()=>profile?.id}));frames.set(href,frame);$('nw-embedded').append(frame);
+      const frame=make('iframe',{'data-nw-frame':href,title:next.label,src:href,loading:'eager'});frame.addEventListener('load',()=>{
+        global.NoribaEmbeddedNavigation?.bind(frame,{shell:publicApi,profile:()=>profile?.id});
+        showMemoView(frame);
+      });frames.set(href,frame);$('nw-embedded').append(frame);
     }
     if(next.custom==='real-baseline')ensureBaseline();
     if(next.facilities)api.expansion.action('setMode',{mode:'inspect'});
     if(next.kind==='map')api.workspace.setMapPanel(isMobile()?'closed':next.side||'closed',{focus:false});
     showContent();
+    if(href)showMemoView(frames.get(href));
     if(profile.id==='local'&&href){
       const child=frames.get(href)?.contentWindow,childApi=next.id==='D3-waiting'?child?.WaitingAreaUI:child?.FieldCaptureUI;
       if(childApi?.refreshCatalog)Promise.resolve(childApi.refreshCatalog({preserveDraft:true})).catch(error=>message('地点一覧を更新できませんでした：'+error.message,true));
