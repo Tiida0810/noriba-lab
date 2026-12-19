@@ -4017,7 +4017,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4064,7 +4065,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
         }
       ],
       "excludeFromNearby": false,
@@ -4111,7 +4113,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -4158,7 +4161,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
         }
       ],
       "excludeFromNearby": false,
@@ -4205,7 +4209,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -4252,7 +4257,8 @@
         {
           "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
           "title": "地域別動画｜扇ヶ浦周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "01:22"
         }
       ],
       "excludeFromNearby": false,
@@ -4731,7 +4737,8 @@
         {
           "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
           "title": "地域別動画｜中尾周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4874,7 +4881,8 @@
         {
           "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
           "title": "地域別動画｜中尾周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
         }
       ],
       "excludeFromNearby": false,
@@ -4921,7 +4929,8 @@
         {
           "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
           "title": "地域別動画｜中尾周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -4968,7 +4977,8 @@
         {
           "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
           "title": "地域別動画｜中尾周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
         }
       ],
       "excludeFromNearby": false,
@@ -5015,7 +5025,8 @@
         {
           "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
           "title": "地域別動画｜中尾周辺",
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -10812,7 +10823,8 @@
     "officialMpService": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
     "survey": "自主調査・受領原素材照合台帳（11月29日以前、12月1日15地点、12月5日29地点受領。12月7日に追加29地点を照合）",
     "videoChannel": "https://www.youtube.com/@nakama-odekake-guide",
-    "elevation": "https://maps.gsi.go.jp/development/elevation_s.html"
+    "elevation": "https://maps.gsi.go.jp/development/elevation_s.html",
+    "videoChapters": "地域別動画の説明欄（202地点）と、扇ヶ浦・中尾のナレーション台本および制作映像（11地点）。開始時刻は秒未満を切り捨て。"
   },
   "currentPositionReview": {
     "checkedAt": "2026-12-07",

@@ -240,7 +240,7 @@ test('Published catalog covers every MP with a short and a regional guide, with 
     assert.ok(short.title.includes(stop.id+' '+stop.name));
     assert.match(short.url,/^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/);
     assert.match(wide.url,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
-    if (wide.chapter) assert.match(wide.chapter,/^\d{1,3}:[0-5]\d$/);
+    assert.match(wide.chapter,/^\d{1,3}:[0-5]\d$/);
     shorts.add(short.url);areas.add(wide.url);
     assert.doesNotMatch(stop.note||'',/公開動画リンクは未収録/);
   }
@@ -250,4 +250,17 @@ test('Published catalog covers every MP with a short and a regional guide, with 
   const park=data.stops.find(s=>s.id==='429');
   assert.match(park.videos[1].title,/大辻・七重町/);assert.equal(park.lat,33.806297);assert.equal(park.lon,130.724969);
   assert.equal(park.locationDiscrepancy,undefined);assert.doesNotMatch(JSON.stringify(park),/位置相違/);
+});
+
+test('Every MP links to its own scene, including the eleven stops timed from the production footage',()=>{
+  const stops=guide.validate(source).stops;
+  const keys=stops.map(s=>s.videos[1].url+'@'+s.videos[1].chapter);
+  assert.equal(new Set(keys).size,213);
+  for(const [video,ids] of [['CdLTud87Dao',['507','508','509','510','511','512']],['hvHxGNUWmJ0',['522','525','526','527','528']]]){
+    ids.forEach((id,i)=>{
+      const wide=stops.find(s=>s.id===id).videos[1];
+      assert.equal(wide.url,'https://www.youtube.com/watch?v='+video);
+      assert.equal(wide.chapter,['00:10','00:24','00:39','00:53','01:08','01:22'][i],id);
+    });
+  }
 });
