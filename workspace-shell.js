@@ -76,7 +76,7 @@
 <h1 id="nw-entrance-title" tabindex="-1">今の暮らしを支え、<br><b>未来のまち</b>を考える。</h1>
 <div class="nh-photo" role="img" aria-label="底井野小学校横の乗り場の現地写真"><div class="nh-caption"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>中間市　126　底井野小学校横</div></div>
 <p class="nh-story">「乗り場がどこにあるか分からない」。住民の声を受け、<br>中間市の乗り場<strong>全213地点</strong>を訪ねました。現地写真と<br>公共交通のオープンデータを地図にまとめています。</p>
-<div class="nh-stats"><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>現地調査 <b>213</b>地点</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>写真 <b>427</b>枚</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>動画 <b>93</b>地点</span></div>
+<div class="nh-stats"><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>現地調査 <b>213</b>地点</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>写真 <b>427</b>枚</span><span><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>動画 <b>259</b>本</span></div>
 </div></section>
 <div class="nh-inner nh-groups">
 <article class="nh-kids">
@@ -110,7 +110,7 @@
     const details={
       help:'どちらの入口も年齢や所属にかかわらず選べます。\n\n「学習を始める」で10年後の中間市を考える全６回の授業を開きます。最初から始めるか、保存したノートの続きから始めるかを選べます。「保存・進み具合」で学習ファイルと全６回のPDFを保存できます。自分で配置案を試すときは「自由研究」を選びます。「中間市の乗り場」では実際の写真や位置を確認し、配置案を比べられます。\n\n他のまちの交通を調べるときは「他地域の交通を調べる」、ご自身の地域の資料を取り込むときや保存した地域の作業を再開するときは「新しい地域を追加する」を選びます。\n\n作業中は「入口に戻る」から別の目的を選べます。スマホでは左上の戻るボタンで順に入口に戻れます。',
       story:'車を手放したあとも買い物や通院を続けるには、どんな案内が必要でしょうか。近所の方に話を聞くと、乗り場の場所が分かりにくいという声がありました。\n\nそこで、中間市の「のるーと中間」の乗り場全213地点を訪ね、実際にどこで待つのかを伝えるために写真を撮りました。地域の子どもたちと公共交通の担当者が同じ資料を使って、これからの交通を考えられるようにしています。',
-      source:'中間市「のるーと中間」の現地調査で登録した乗り場213地点、写真427枚、動画リンク93地点を掲載しています。トップの写真は126番「底井野小学校横」です。写真は撮影時の様子です。\n\n人口や地形、公共交通の資料は地域によって異なります。出典と利用条件は下記で確認できます。\n\nのりば設計室　公開版 '+api.version
+      source:'中間市「のるーと中間」の現地調査で登録した乗り場213地点、写真427枚、動画259本（各乗り場のショート213本、地域別動画45本、LINE予約の案内1本）を掲載しています。トップの写真は126番「底井野小学校横」です。写真は撮影時の様子です。\n\n人口や地形、公共交通の資料は地域によって異なります。出典と利用条件は下記で確認できます。\n\nのりば設計室　公開版 '+api.version
     };
     const dialog=home.querySelector('dialog');
     for(const button of all('[data-info]',home))button.onclick=()=>{

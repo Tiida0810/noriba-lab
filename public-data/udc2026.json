@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-20",
   "totalPlanned": 213,
-  "sourceNote": "中間市の実MP213地点を自主調査の受領台帳・原素材と照合。計算上の初期213仮配置とは別です。既存184地点に2026年12月5日受領の401〜429の29地点を追加し、写真は213地点427枚。公開済み動画リンクは93地点（11月29日の公開状況記録）で、原本動画の所持・制作完了とは別です。写真の撮影日を受領日や動画日時から推定していません。429には市提供地図と現地看板の位置相違の現地報告があり、市の確認済み訂正や移設とは扱いません。",
+  "sourceNote": "中間市の実MP213地点を自主調査の受領台帳・原素材と照合。計算上の初期213仮配置とは別です。現地写真427枚。2026年12月20日に公開チャンネルで全213地点のショート213本、地域別動画45本、LINE予約の案内1本を確認しました。各地域の動画は複数の乗り場で共通です。写真の撮影日を受領日や動画日時から推定していません。",
   "stops": [
     {
       "id": "101",
@@ -31,7 +31,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/FRvIl3O-ag8",
+          "title": "ショート｜101 下大隈公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U2vbI3QO488",
+          "title": "地域別動画｜垣生・下大隈周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.1,
@@ -67,7 +79,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/fNjtYQnR9wk",
+          "title": "ショート｜102 下大隈JRガード横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zdT9ZFUd21Q",
+          "title": "地域別動画｜底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.7,
@@ -103,7 +127,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/TdPjrdU2Tgc",
+          "title": "ショート｜103 瀬戸",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1FXM0W8S3R4",
+          "title": "地域別動画｜瀬戸・上底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.3,
@@ -139,7 +175,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/FiZQH8f_9hg",
+          "title": "ショート｜104 中間中学校",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U2vbI3QO488",
+          "title": "地域別動画｜垣生・下大隈周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 13.6,
@@ -175,7 +223,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/NfeCotCsuZk",
+          "title": "ショート｜105 砂山公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7tv6sVk-Dv8",
+          "title": "地域別動画｜底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.6,
@@ -211,7 +271,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/WrogEMA3ucQ",
+          "title": "ショート｜106 砂山ゆかい農園前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7tv6sVk-Dv8",
+          "title": "地域別動画｜底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.2,
@@ -247,7 +319,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/UV9XsfK28Eo",
+          "title": "ショート｜107 砂山7組",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pL9XtrthiUg",
+          "title": "地域別動画｜中底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.0,
@@ -283,7 +367,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/pKQsCpMR7XI",
+          "title": "ショート｜108 中底井野公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pL9XtrthiUg",
+          "title": "地域別動画｜中底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.0,
@@ -319,7 +415,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/KjbiNOlY2nc",
+          "title": "ショート｜109 中底井野3組（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pL9XtrthiUg",
+          "title": "地域別動画｜中底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.9,
@@ -355,7 +463,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Ru8Cdigijrg",
+          "title": "ショート｜110 中底井野3組（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pL9XtrthiUg",
+          "title": "地域別動画｜中底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.8,
@@ -391,7 +511,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/urUy4MuJ7hA",
+          "title": "ショート｜111 中底井野集会所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=pL9XtrthiUg",
+          "title": "地域別動画｜中底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.1,
@@ -427,7 +559,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/DHmXnckD-7w",
+          "title": "ショート｜112 砂山口（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7tv6sVk-Dv8",
+          "title": "地域別動画｜底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.3,
@@ -463,7 +607,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/nw5X8qpqLEo",
+          "title": "ショート｜113 砂山口（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7tv6sVk-Dv8",
+          "title": "地域別動画｜底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.1,
@@ -499,7 +655,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/S0yMQpTtRzo",
+          "title": "ショート｜114 地域交流センターさくら館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c-L7UKQ8UgE",
+          "title": "地域別動画｜さくら館周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.4,
@@ -535,7 +703,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/yaIN54n8ALg",
+          "title": "ショート｜115 垣生町さくら館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=c-L7UKQ8UgE",
+          "title": "地域別動画｜さくら館周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.3,
@@ -571,7 +751,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/0wqAiBx8t1c",
+          "title": "ショート｜116 JR筑前垣生駅",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U2vbI3QO488",
+          "title": "地域別動画｜垣生・下大隈周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 9.9,
@@ -607,7 +799,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/JRyLGG3SV3A",
+          "title": "ショート｜117 垣生町入口（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U2vbI3QO488",
+          "title": "地域別動画｜垣生・下大隈周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 8.2,
@@ -643,7 +847,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/OlGKhEC7NBA",
+          "title": "ショート｜118 垣生町入口（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U2vbI3QO488",
+          "title": "地域別動画｜垣生・下大隈周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 8.2,
@@ -679,7 +895,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/fsPoI0aOiRY",
+          "title": "ショート｜119 底井野校区まちづくり協議会事務所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=7tv6sVk-Dv8",
+          "title": "地域別動画｜底井野・砂山周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 6.5,
@@ -715,7 +943,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/kocc5TczXr4",
+          "title": "ショート｜120 底井野郵便局",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zdT9ZFUd21Q",
+          "title": "地域別動画｜底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.3,
@@ -751,7 +991,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/49LVX8StfZU",
+          "title": "ショート｜121 上底井野15組（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zdT9ZFUd21Q",
+          "title": "地域別動画｜底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.9,
@@ -787,7 +1039,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/MCKP8OZiG0Y",
+          "title": "ショート｜122 上底井野15組（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zdT9ZFUd21Q",
+          "title": "地域別動画｜底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.9,
@@ -823,7 +1087,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/9iPU-rMr_Dc",
+          "title": "ショート｜123 上底井野7組入口（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1FXM0W8S3R4",
+          "title": "地域別動画｜瀬戸・上底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.2,
@@ -859,7 +1135,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/fmRhSq7yd20",
+          "title": "ショート｜124 上底井野7組入口（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1FXM0W8S3R4",
+          "title": "地域別動画｜瀬戸・上底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.3,
@@ -895,7 +1183,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/lIB1oq6kbcE",
+          "title": "ショート｜125 上底井野公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1FXM0W8S3R4",
+          "title": "地域別動画｜瀬戸・上底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.6,
@@ -931,7 +1231,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/mW0gRhcsn4c",
+          "title": "ショート｜126 底井野小学校横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zdT9ZFUd21Q",
+          "title": "地域別動画｜底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.7,
@@ -967,7 +1279,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/fQJ_Rn5TbYs",
+          "title": "ショート｜127 シルバー人材センター",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1FXM0W8S3R4",
+          "title": "地域別動画｜瀬戸・上底井野周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.8,
@@ -1003,7 +1327,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Pbt_suPHyAU",
+          "title": "ショート｜128 垣生砂山",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=zuoGVa86uEM",
+          "title": "地域別動画｜垣生砂山",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.8,
@@ -1039,7 +1375,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/CN8mzrVO5IY",
+          "title": "ショート｜201 岩瀬西町二区第4公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:37"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.9,
@@ -1075,7 +1423,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/uXscxI70niE",
+          "title": "ショート｜202 岩瀬西町信号前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.1,
@@ -1111,7 +1471,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/GjHXk6wDB2g",
+          "title": "ショート｜203 岩瀬西町（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.0,
@@ -1147,7 +1519,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/xUJDta1HDZE",
+          "title": "ショート｜204 岩瀬西町（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.9,
@@ -1183,7 +1567,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/EFs5p3MQpg4",
+          "title": "ショート｜205 岩瀬西町一区公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:22"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "2026年11月1日に須賀神社駐車場へ移設。11月29日受領の写真・座標資料を採用。市の移設告知 https://www.city.nakama.lg.jp/soshiki/19/21398.html と受領記録の場所説明を照合。",
       "elevationM": 2.9,
@@ -1219,7 +1615,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-S9dpaRCjZc",
+          "title": "ショート｜206 大膳橋（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.8,
@@ -1255,7 +1663,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-6opoK7ffOc",
+          "title": "ショート｜207 大膳橋（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=-1l_vfRs0iw",
+          "title": "地域別動画｜大膳橋・岩瀬西町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 6.4,
@@ -1294,9 +1714,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/GYp8TGZgj2E",
-          "title": "MP211の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜211 栄町公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gqcLbd_XDv8",
+          "title": "地域別動画｜昭和町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -1337,9 +1762,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7uAQdAxeN6Q",
-          "title": "MP212の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜212 中間駅西口（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x6o71qiFeKo",
+          "title": "地域別動画｜JR中間駅周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -1380,9 +1810,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/i5rUjbP2zLM",
-          "title": "MP213の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜213 中間駅西口（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x6o71qiFeKo",
+          "title": "地域別動画｜JR中間駅周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -1423,9 +1858,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/sp0dVN1H0sU",
-          "title": "MP214の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜214 JR中間駅前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x6o71qiFeKo",
+          "title": "地域別動画｜JR中間駅周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -1463,7 +1903,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/iKmGu1swaJM",
+          "title": "ショート｜215 御館町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3nAJtECple8",
+          "title": "地域別動画｜中央・御館町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.5,
@@ -1499,7 +1951,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/55s7ktPyFfg",
+          "title": "ショート｜216 中央二丁目（御館町）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3nAJtECple8",
+          "title": "地域別動画｜中央・御館町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.3,
@@ -1538,9 +2002,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/NCdOSgizGjg",
-          "title": "MP217の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜217 昭和町（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gqcLbd_XDv8",
+          "title": "地域別動画｜昭和町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -1581,9 +2050,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/6M0qcv9mz0c",
-          "title": "MP218の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜218 昭和町（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gqcLbd_XDv8",
+          "title": "地域別動画｜昭和町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -1624,9 +2098,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/uW8hfvXvtp8",
-          "title": "MP219の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜219 昭和町イベント広場",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=gqcLbd_XDv8",
+          "title": "地域別動画｜昭和町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -1667,9 +2146,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7m3UKT5Q9mI",
-          "title": "MP229の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜229 仲町一丁目（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ctU3DjE4s2k",
+          "title": "地域別動画｜仲町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -1710,9 +2194,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dS5JPGuyNHg",
-          "title": "MP230の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜230 仲町一丁目（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ctU3DjE4s2k",
+          "title": "地域別動画｜仲町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -1753,9 +2242,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/vjjMD8Jzok0",
-          "title": "MP231の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜231 仲町三丁目（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ctU3DjE4s2k",
+          "title": "地域別動画｜仲町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -1796,9 +2290,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/UAaTQOqJcTo",
-          "title": "MP232の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜232 仲町三丁目（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ctU3DjE4s2k",
+          "title": "地域別動画｜仲町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -1839,9 +2338,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/0wGYwV5udCo",
-          "title": "MP233の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜233 太陽の広場",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ctU3DjE4s2k",
+          "title": "地域別動画｜仲町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:10"
         }
       ],
       "excludeFromNearby": false,
@@ -1882,9 +2386,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Z5IGBFQ-cQ0",
-          "title": "MP234の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜234 鳥森（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EWIp6t_JSPw",
+          "title": "地域別動画｜鳥森周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -1925,9 +2434,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/NQiHDBtlGV8",
-          "title": "MP235の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜235 鳥森（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EWIp6t_JSPw",
+          "title": "地域別動画｜鳥森周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -1968,9 +2482,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/1XyDixT22eE",
-          "title": "MP236の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜236 鳥森公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EWIp6t_JSPw",
+          "title": "地域別動画｜鳥森周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -2011,9 +2530,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/v-lj8_Gk1uU",
-          "title": "MP237の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜237 中央二丁目（鳥森）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=EWIp6t_JSPw",
+          "title": "地域別動画｜鳥森周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -2051,7 +2575,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/yUIGTlqnnSg",
+          "title": "ショート｜301 岩瀬東町（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vh7wtfB05rg",
+          "title": "地域別動画｜岩瀬・寿団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.6,
@@ -2087,7 +2623,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/BqdoB6YlBJs",
+          "title": "ショート｜302 岩瀬東町（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vh7wtfB05rg",
+          "title": "地域別動画｜岩瀬・寿団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 2.6,
@@ -2123,7 +2671,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/jP-PTn-cGuk",
+          "title": "ショート｜303 岩瀬東町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vh7wtfB05rg",
+          "title": "地域別動画｜岩瀬・寿団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.3,
@@ -2159,7 +2719,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/3XyJ6wvH0hg",
+          "title": "ショート｜304 寿町（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.8,
@@ -2195,7 +2767,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7kAO97HWlAw",
+          "title": "ショート｜305 寿町（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:22"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.5,
@@ -2231,7 +2815,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/riQxcVONb8k",
+          "title": "ショート｜306 人権センター",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Eu6b9rm59Cs",
+          "title": "地域別動画｜ハーモニーホール・蓮花寺・岩瀬周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.1,
@@ -2267,7 +2863,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/bwAxEQHwJ2c",
+          "title": "ショート｜307 寿団地集会所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vh7wtfB05rg",
+          "title": "地域別動画｜岩瀬・寿団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.2,
@@ -2303,7 +2911,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/eymqbEwLAzM",
+          "title": "ショート｜308 岩瀬南町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Eu6b9rm59Cs",
+          "title": "地域別動画｜ハーモニーホール・蓮花寺・岩瀬周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 7.3,
@@ -2339,7 +2959,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/0_lGMvi4x9U",
+          "title": "ショート｜309 岩瀬北町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Vh7wtfB05rg",
+          "title": "地域別動画｜岩瀬・寿団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.1,
@@ -2375,7 +3007,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/2AO2zzVUnto",
+          "title": "ショート｜310 岩瀬北町公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.1,
@@ -2411,7 +3055,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/7QliKJf04p0",
+          "title": "ショート｜311 中間ハーモニーホール（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Eu6b9rm59Cs",
+          "title": "地域別動画｜ハーモニーホール・蓮花寺・岩瀬周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.4,
@@ -2447,7 +3103,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/0T6QAI6Axrc",
+          "title": "ショート｜312 中間ハーモニーホール（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Eu6b9rm59Cs",
+          "title": "地域別動画｜ハーモニーホール・蓮花寺・岩瀬周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.4,
@@ -2483,7 +3151,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/tCmUnzdnM9k",
+          "title": "ショート｜313 蓮花寺三丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.2,
@@ -2519,7 +3199,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ODdzLKIJzXQ",
+          "title": "ショート｜314 下蓮花寺公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Eu6b9rm59Cs",
+          "title": "地域別動画｜ハーモニーホール・蓮花寺・岩瀬周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.6,
@@ -2555,7 +3247,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/mXS01qCpOdI",
+          "title": "ショート｜315 中間北小学校そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 9.4,
@@ -2591,7 +3295,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/_GwcPtHSgZE",
+          "title": "ショート｜316 自由ヶ丘公民館横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ofIriUTbN08",
+          "title": "地域別動画｜岩瀬・蓮花寺・寿町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 20.8,
@@ -2627,7 +3343,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Tu8FSIga8eE",
+          "title": "ショート｜317 高見公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3nAJtECple8",
+          "title": "地域別動画｜中央・御館町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 14.8,
@@ -2663,7 +3391,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/bUWl6Jxjkto",
+          "title": "ショート｜318 中牟田公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e-DfMDfvais",
+          "title": "地域別動画｜宮林・中牟田・切畑周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 6.9,
@@ -2699,7 +3439,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/E57zhJi9uCU",
+          "title": "ショート｜319 中牟田公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e-DfMDfvais",
+          "title": "地域別動画｜宮林・中牟田・切畑周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 6.0,
@@ -2735,7 +3487,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/53ieVI--OyM",
+          "title": "ショート｜320 切畑公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e-DfMDfvais",
+          "title": "地域別動画｜宮林・中牟田・切畑周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 8.7,
@@ -2771,7 +3535,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/xtqS0-Zdr2Y",
+          "title": "ショート｜321 宮林（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e-DfMDfvais",
+          "title": "地域別動画｜宮林・中牟田・切畑周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.6,
@@ -2807,7 +3583,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/bnD0VbOOmP8",
+          "title": "ショート｜322 宮林（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e-DfMDfvais",
+          "title": "地域別動画｜宮林・中牟田・切畑周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.4,
@@ -2843,7 +3631,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/U0jCxbYXY2s",
+          "title": "ショート｜323 曙公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3nAJtECple8",
+          "title": "地域別動画｜中央・御館町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 9.5,
@@ -2879,7 +3679,19 @@
           "role": "sign"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/2EN0pg1wlBQ",
+          "title": "ショート｜324 白天公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3nAJtECple8",
+          "title": "地域別動画｜中央・御館町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 11.6,
@@ -2911,9 +3723,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dGUaQBoeEsw",
-          "title": "MP501の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜501 新手（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -2954,9 +3771,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/m7cd1GOJZo0",
-          "title": "MP502の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜502 新手（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -2997,9 +3819,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/B5QTGIyuoS4",
-          "title": "MP503の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜503 ジョイパルなかま庭球場",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -3040,9 +3867,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/YW7JQVRqU1k",
-          "title": "MP504の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜504 新手小公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -3083,9 +3915,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/T_Yat6jPQBk",
-          "title": "MP505の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜505 中間二丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -3126,9 +3963,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/-5wMtuzt9HU",
-          "title": "MP506の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜506 中間三丁目（新手）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:23"
         }
       ],
       "excludeFromNearby": false,
@@ -3166,7 +4008,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/K3VkvhmxDRk",
+          "title": "ショート｜507 扇ヶ浦一丁目5番",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 14.1,
@@ -3202,7 +4055,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/C3rOkBRbULY",
+          "title": "ショート｜508 扇ヶ浦一区公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 9.2,
@@ -3238,7 +4102,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/x71XQFkRR8c",
+          "title": "ショート｜509 扇ヶ浦一区公民館横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 13.5,
@@ -3274,7 +4149,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/2OCkA8LBgls",
+          "title": "ショート｜510 扇ヶ浦二丁目12番",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 24.6,
@@ -3310,7 +4196,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/TGowuN5Z3Fo",
+          "title": "ショート｜511 扇ヶ浦二区第2公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.0,
@@ -3346,7 +4243,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-eAySlUTNHE",
+          "title": "ショート｜512 扇ヶ浦二区公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=CdLTud87Dao",
+          "title": "地域別動画｜扇ヶ浦周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 7.8,
@@ -3385,9 +4293,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/iruhXeiXlqk",
-          "title": "MP513の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜513 イオンなかま店",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RRcCxdIfXtY",
+          "title": "地域別動画｜イオン・通谷一丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -3428,9 +4341,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/6EZnDBYtjAs",
-          "title": "MP514の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜514 犬王（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wcRQNTkMAEo",
+          "title": "地域別動画｜犬王・市立病院前周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -3471,9 +4389,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/YoNyk_jGQAg",
-          "title": "MP515の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜515 犬王（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wcRQNTkMAEo",
+          "title": "地域別動画｜犬王・市立病院前周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -3514,9 +4437,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/45GzWikSZ7c",
-          "title": "MP516の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜516 中間市立病院前（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wcRQNTkMAEo",
+          "title": "地域別動画｜犬王・市立病院前周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -3557,9 +4485,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/HP1aP60mK90",
-          "title": "MP517の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜517 中間市立病院前（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=wcRQNTkMAEo",
+          "title": "地域別動画｜犬王・市立病院前周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -3590,7 +4523,19 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/6vy23BKCzi4",
+          "title": "ショート｜518 中間市役所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dSHAO8GkibE",
+          "title": "地域別動画｜中間市役所・レガネット中間",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 8.8,
@@ -3636,9 +4581,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/S0zx6ff3J4k",
-          "title": "MP519の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜519 徳若（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=IAh3asHSj3g",
+          "title": "地域別動画｜本町・徳若周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -3679,9 +4629,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Jzj8MKHtDbk",
-          "title": "MP520の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜520 徳若（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=IAh3asHSj3g",
+          "title": "地域別動画｜本町・徳若周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -3719,7 +4674,19 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/PzRNHH1npGY",
+          "title": "ショート｜521 レガネット中間",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=dSHAO8GkibE",
+          "title": "地域別動画｜中間市役所・レガネット中間",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 5.6,
@@ -3755,7 +4722,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dT4PgvnNBzE",
+          "title": "ショート｜522 中尾第1公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
+          "title": "地域別動画｜中尾周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 3.9,
@@ -3794,9 +4772,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/lAx3-AybL5E",
-          "title": "MP523の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜523 中間三丁目（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:37"
         }
       ],
       "excludeFromNearby": false,
@@ -3837,9 +4820,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/m1AVqOueHFU",
-          "title": "MP524の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜524 中間三丁目（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5qrM0Wvw4ow",
+          "title": "地域別動画｜中間・新手周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:52"
         }
       ],
       "excludeFromNearby": false,
@@ -3877,7 +4865,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/SGmKOgPPDYg",
+          "title": "ショート｜525 中尾三丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
+          "title": "地域別動画｜中尾周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 9.3,
@@ -3913,7 +4912,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/HUIJNXTVH7w",
+          "title": "ショート｜526 中尾第2公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
+          "title": "地域別動画｜中尾周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 7.6,
@@ -3949,7 +4959,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/qPeQUmc_cEo",
+          "title": "ショート｜527 中尾第3公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
+          "title": "地域別動画｜中尾周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 4.3,
@@ -3985,7 +5006,18 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dgCxgSZDxSU",
+          "title": "ショート｜528 中尾二丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=hvHxGNUWmJ0",
+          "title": "地域別動画｜中尾周辺",
+          "checkedAt": "2026-12-20"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 8.8,
@@ -4024,9 +5056,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZUCuGpdVJkc",
-          "title": "MP529の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜529 本町公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=IAh3asHSj3g",
+          "title": "地域別動画｜本町・徳若周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -4067,9 +5104,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/upsFRM-A5vA",
-          "title": "MP530の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜530 中央一丁目（本町）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=IAh3asHSj3g",
+          "title": "地域別動画｜本町・徳若周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4110,9 +5152,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/1oMJCIMCvm0",
-          "title": "MP531の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜531 松ヶ岡一区公民館前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nl-4SkSGVEY",
+          "title": "地域別動画｜松ヶ岡周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4153,9 +5200,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/4sN3m1kB4Fc",
-          "title": "MP532の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜532 松ヶ岡二区公民館横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=nl-4SkSGVEY",
+          "title": "地域別動画｜松ヶ岡周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -4196,9 +5248,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/vT2b0G1C9QY",
-          "title": "MP533の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜533 遠賀川水源地ポンプ室",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6-C1Oj9DmL0",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4239,9 +5296,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/M2CnnMwkWa0",
-          "title": "MP534の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜534 土手ノ内一区第2公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6-C1Oj9DmL0",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -4282,9 +5344,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/yjSGV8rvEwA",
-          "title": "MP535の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜535 土手ノ内一区公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6-C1Oj9DmL0",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -4318,9 +5385,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/MwqYpGU4UvE",
-          "title": "MP536の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜536 土手ノ内二区第1公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ukEMDTdTN8s",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4354,9 +5426,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/mPBiWhm6aww",
-          "title": "MP537の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜537 土手ノ内二区第2公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ukEMDTdTN8s",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -4390,9 +5467,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/SmvoKo25Sog",
-          "title": "MP538の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜538 土手ノ内二区公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ukEMDTdTN8s",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -4433,9 +5515,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/l6XPKV83JU8",
-          "title": "MP539の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜539 土手の内郵便局",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ukEMDTdTN8s",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -4476,9 +5563,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/q1uGT_uiYSs",
-          "title": "MP540の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜540 土手ノ内三区お地蔵公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6-C1Oj9DmL0",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:55"
         }
       ],
       "excludeFromNearby": false,
@@ -4519,9 +5611,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/dgpbbG3XMLQ",
-          "title": "MP541の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜541 土手ノ内三丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=6-C1Oj9DmL0",
+          "title": "地域別動画｜土手ノ内周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4562,9 +5659,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Z5hbAJ-M9l0",
-          "title": "MP601の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜601 朝霧公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -4605,9 +5707,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/JL6TN5mwaxA",
-          "title": "MP602の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜602 朝霧公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:23"
         }
       ],
       "excludeFromNearby": false,
@@ -4648,9 +5755,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/bLnOaI1_ECI",
-          "title": "MP603の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜603 朝霧",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:09"
         }
       ],
       "excludeFromNearby": false,
@@ -4691,9 +5803,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/DLpZV6UPl9k",
-          "title": "MP604の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜604 中間高校下（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -4734,9 +5851,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/9Qu2doJuOp0",
-          "title": "MP605の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜605 中間高校下（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -4784,9 +5906,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZIjC3JhnqMc",
-          "title": "MP606の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜606 朝霧四丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=djWF6w6RSvk",
+          "title": "地域別動画｜朝霧周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:40"
         }
       ],
       "excludeFromNearby": false,
@@ -4834,9 +5961,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/pCqa9XUUSVI",
-          "title": "MP607の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜607 桜台一丁目入口",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:22"
         }
       ],
       "excludeFromNearby": false,
@@ -4884,9 +6016,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/K_TKHgylmVc",
-          "title": "MP608の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜608 桜台一丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:47"
         }
       ],
       "excludeFromNearby": false,
@@ -4941,9 +6078,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/g6_l7yIquls",
-          "title": "MP609の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜609 桜台一丁目20番",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:12"
         }
       ],
       "excludeFromNearby": false,
@@ -4984,9 +6126,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/r03Muvfwy6Y",
-          "title": "MP610の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜610 桜台二丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:33"
         }
       ],
       "excludeFromNearby": false,
@@ -5027,9 +6174,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/ZxAkD1R3Rmk",
-          "title": "MP611の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜611 桜台公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:58"
         }
       ],
       "excludeFromNearby": false,
@@ -5070,9 +6222,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/OvMoYEYlAtw",
-          "title": "MP612の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜612 通谷五区第1公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "02:17"
         }
       ],
       "excludeFromNearby": false,
@@ -5113,9 +6270,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/AueHqn_xA40",
-          "title": "MP613の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜613 セブンイレブン中間通谷店",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=3qikox0P6bU",
+          "title": "地域別動画｜桜台周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "02:40"
         }
       ],
       "excludeFromNearby": false,
@@ -5156,9 +6318,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/Yk5ouOU-cfY",
-          "title": "MP614の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜614 太賀通り一丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -5192,9 +6359,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/HT_NBdSOwFo",
-          "title": "MP615の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜615 太賀中央通り二丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:27"
         }
       ],
       "excludeFromNearby": false,
@@ -5235,9 +6407,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/o_D7cvIapUg",
-          "title": "MP616の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜616 太賀通り二丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:46"
         }
       ],
       "excludeFromNearby": false,
@@ -5271,9 +6448,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/WEpp4ocQTyU",
-          "title": "MP617の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜617 太賀中央通り三丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:03"
         }
       ],
       "excludeFromNearby": false,
@@ -5314,9 +6496,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/cvYjbRvZBf8",
-          "title": "MP618の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜618 太賀二区公民館前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:25"
         }
       ],
       "excludeFromNearby": false,
@@ -5357,9 +6544,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/IIYF08L5ik4",
-          "title": "MP619の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜619 太賀三区公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:46"
         }
       ],
       "excludeFromNearby": false,
@@ -5400,9 +6592,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/fM3uzC3KkF8",
-          "title": "MP620の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜620 太賀四丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8NmhHe30mwY",
+          "title": "地域別動画｜太賀周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "02:06"
         }
       ],
       "excludeFromNearby": false,
@@ -5443,9 +6640,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/GN9KeiJ4laM",
-          "title": "MP621の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜621 通谷一区公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RRcCxdIfXtY",
+          "title": "地域別動画｜イオン・通谷一丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -5486,9 +6688,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/25IPHJLv-hU",
-          "title": "MP622の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜622 通谷一丁目公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RRcCxdIfXtY",
+          "title": "地域別動画｜イオン・通谷一丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -5529,9 +6736,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/zB_YNk3_lO0",
-          "title": "MP623の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜623 通谷一丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RRcCxdIfXtY",
+          "title": "地域別動画｜イオン・通谷一丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -5572,9 +6784,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/aDLKHy72VVw",
-          "title": "MP624の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜624 通谷一丁目24番",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RRcCxdIfXtY",
+          "title": "地域別動画｜イオン・通谷一丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -5615,9 +6832,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7vvJkd0B5k4",
-          "title": "MP625の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜625 通谷団地口（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cfhzGKmhF5k",
+          "title": "地域別動画｜通谷駅・ハピネス周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -5658,9 +6880,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/9gL82T_2UIo",
-          "title": "MP626の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜626 通谷団地口（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cfhzGKmhF5k",
+          "title": "地域別動画｜通谷駅・ハピネス周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -5701,9 +6928,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/F8eFMA_AVN4",
-          "title": "MP627の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜627 通谷電停（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cfhzGKmhF5k",
+          "title": "地域別動画｜通谷駅・ハピネス周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -5751,9 +6983,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/CrPR3oamIRk",
-          "title": "MP628の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜628 通谷電停（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cfhzGKmhF5k",
+          "title": "地域別動画｜通谷駅・ハピネス周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -5794,9 +7031,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/tziHbxCAmKI",
-          "title": "MP629の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜629 ハピネスなかま",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cfhzGKmhF5k",
+          "title": "地域別動画｜通谷駅・ハピネス周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -5837,9 +7079,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/79l78LBHOXU",
-          "title": "MP630の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜630 通谷二区公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R9h4VjVzll4",
+          "title": "地域別動画｜通谷二丁目・星ヶ丘団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -5880,9 +7127,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/-ItaIR874ns",
-          "title": "MP631の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜631 通谷給水塔そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERSoXeJolDg",
+          "title": "地域別動画｜鍋山・通谷給水塔そば周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -5923,9 +7175,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/XDsiIZxSxw0",
-          "title": "MP632の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜632 通谷二区公園そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R9h4VjVzll4",
+          "title": "地域別動画｜通谷二丁目・星ヶ丘団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -5966,9 +7223,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/lJ00RxW08to",
-          "title": "MP633の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜633 通谷二区（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R9h4VjVzll4",
+          "title": "地域別動画｜通谷二丁目・星ヶ丘団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -6009,9 +7271,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/2R8zcj5CtUE",
-          "title": "MP634の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜634 通谷二区（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R9h4VjVzll4",
+          "title": "地域別動画｜通谷二丁目・星ヶ丘団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -6052,9 +7319,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/45lVKnttii8",
-          "title": "MP635の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜635 通谷三区公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q4V4npsb12A",
+          "title": "地域別動画｜星ヶ丘・塔野・通谷周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -6095,9 +7367,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/u45s2yJ3orI",
-          "title": "MP636の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜636 通谷四丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q4V4npsb12A",
+          "title": "地域別動画｜星ヶ丘・塔野・通谷周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -6138,9 +7415,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/HP7XZcM13Qg",
-          "title": "MP637の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜637 中間南小学校前（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l_-fEI-FFEE",
+          "title": "地域別動画｜中間南小学校・通谷四区周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -6181,9 +7463,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/SYidWRv39zg",
-          "title": "MP638の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜638 中間南小学校前（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l_-fEI-FFEE",
+          "title": "地域別動画｜中間南小学校・通谷四区周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -6224,9 +7511,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/pTnlSgqz4R8",
-          "title": "MP639の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜639 塔野口（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q4V4npsb12A",
+          "title": "地域別動画｜星ヶ丘・塔野・通谷周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -6267,9 +7559,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/DsxUlKO46Ds",
-          "title": "MP640の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜640 塔野口（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q4V4npsb12A",
+          "title": "地域別動画｜星ヶ丘・塔野・通谷周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -6310,9 +7607,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/2ENhkgw1kt8",
-          "title": "MP641の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜641 中間南小学校",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l_-fEI-FFEE",
+          "title": "地域別動画｜中間南小学校・通谷四区周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -6353,9 +7655,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/8gJxLjdYQ7k",
-          "title": "MP642の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜642 通谷四区第1公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l_-fEI-FFEE",
+          "title": "地域別動画｜中間南小学校・通谷四区周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -6396,9 +7703,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/e1zhYelFUxk",
-          "title": "MP643の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜643 通谷四区第4公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=l_-fEI-FFEE",
+          "title": "地域別動画｜中間南小学校・通谷四区周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -6436,7 +7748,19 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/kcJEbM31_Yw",
+          "title": "ショート｜644 通谷五丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PtL5iXeSQqE",
+          "title": "地域別動画｜通谷五・六丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 41.5,
@@ -6472,7 +7796,19 @@
           "role": "photo"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/v9nY32cMLaU",
+          "title": "ショート｜645 通谷六丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=PtL5iXeSQqE",
+          "title": "地域別動画｜通谷五・六丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:27"
+        }
+      ],
       "excludeFromNearby": false,
       "note": "",
       "elevationM": 26.4,
@@ -6511,9 +7847,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/bfnrD3cJ6zg",
-          "title": "MP646の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜646 星ヶ丘公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q4V4npsb12A",
+          "title": "地域別動画｜星ヶ丘・塔野・通谷周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -6554,9 +7895,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/8XASUi7KrCQ",
-          "title": "MP647の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜647 星ヶ丘団地",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=R9h4VjVzll4",
+          "title": "地域別動画｜通谷二丁目・星ヶ丘団地周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
         }
       ],
       "excludeFromNearby": false,
@@ -6597,9 +7943,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/wiDNhnEti6U",
-          "title": "MP648の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜648 鍋山商店街前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERSoXeJolDg",
+          "title": "地域別動画｜鍋山・通谷給水塔そば周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
         }
       ],
       "excludeFromNearby": false,
@@ -6640,9 +7991,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/7cfs1sELMqU",
-          "title": "MP649の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜649 鍋山",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERSoXeJolDg",
+          "title": "地域別動画｜鍋山・通谷給水塔そば周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:25"
         }
       ],
       "excludeFromNearby": false,
@@ -6683,9 +8039,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/h_7WTBnuw2Y",
-          "title": "MP650の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜650 鍋山公民館下",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERSoXeJolDg",
+          "title": "地域別動画｜鍋山・通谷給水塔そば周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
         }
       ],
       "excludeFromNearby": false,
@@ -6726,9 +8087,14 @@
       "videos": [
         {
           "url": "https://www.youtube.com/shorts/_kXEZ8DTqbU",
-          "title": "MP651の公開動画",
-          "publishedAt": "",
-          "checkedAt": "2026-11-29"
+          "title": "ショート｜651 脾胃坂児童公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=ERSoXeJolDg",
+          "title": "地域別動画｜鍋山・通谷給水塔そば周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:54"
         }
       ],
       "excludeFromNearby": false,
@@ -6766,9 +8132,21 @@
           "url": "public-data/photos/208-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/3FAcHqz5wQk",
+          "title": "ショート｜208 川端公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1QFrh7Qq8RY",
+          "title": "地域別動画｜長津・川端・中鶴中央周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.6,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6802,9 +8180,21 @@
           "url": "public-data/photos/209-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/iqqvenof4b8",
+          "title": "ショート｜209 長津二丁目（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1QFrh7Qq8RY",
+          "title": "地域別動画｜長津・川端・中鶴中央周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6838,9 +8228,21 @@
           "url": "public-data/photos/210-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/RgQIzIJ1r5w",
+          "title": "ショート｜210 長津二丁目（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1QFrh7Qq8RY",
+          "title": "地域別動画｜長津・川端・中鶴中央周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.1,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6881,9 +8283,21 @@
           "url": "public-data/photos/220-03.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/SnKh5XA9lmg",
+          "title": "ショート｜220 中鶴団地",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1QFrh7Qq8RY",
+          "title": "地域別動画｜長津・川端・中鶴中央周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 4.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6917,9 +8331,21 @@
           "url": "public-data/photos/221-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/AzzjP_nVzBk",
+          "title": "ショート｜221 浄花町公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=akYntTwPpGg",
+          "title": "地域別動画｜浄花町・中鶴三区・屋島周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6953,9 +8379,21 @@
           "url": "public-data/photos/222-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/1CytUgUVuWI",
+          "title": "ショート｜222 浄花町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=akYntTwPpGg",
+          "title": "地域別動画｜浄花町・中鶴三区・屋島周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -6989,9 +8427,21 @@
           "url": "public-data/photos/223-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/M2CvdBsXwSY",
+          "title": "ショート｜223 中鶴北部（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FNcmO6FIlzs",
+          "title": "地域別動画｜中鶴北部・四丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7025,9 +8475,21 @@
           "url": "public-data/photos/224-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Eo7PpJTWLgM",
+          "title": "ショート｜224 中鶴北部（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FNcmO6FIlzs",
+          "title": "地域別動画｜中鶴北部・四丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7061,9 +8523,21 @@
           "url": "public-data/photos/225-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/-RARIV25ObU",
+          "title": "ショート｜225 中鶴四丁目（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FNcmO6FIlzs",
+          "title": "地域別動画｜中鶴北部・四丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7097,9 +8571,21 @@
           "url": "public-data/photos/226-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/_uHXiin3Fx8",
+          "title": "ショート｜226 中鶴四丁目（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FNcmO6FIlzs",
+          "title": "地域別動画｜中鶴北部・四丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7133,9 +8619,21 @@
           "url": "public-data/photos/227-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dutANKwiZj4",
+          "title": "ショート｜227 中鶴二丁目中央集会所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=1QFrh7Qq8RY",
+          "title": "地域別動画｜長津・川端・中鶴中央周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.1,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7169,9 +8667,21 @@
           "url": "public-data/photos/228-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Pjsh5EyPENM",
+          "title": "ショート｜228 中鶴三区集会所",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=akYntTwPpGg",
+          "title": "地域別動画｜浄花町・中鶴三区・屋島周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 6.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7205,9 +8715,21 @@
           "url": "public-data/photos/238-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ZX6seMVbyA4",
+          "title": "ショート｜238 中間小学校",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=akYntTwPpGg",
+          "title": "地域別動画｜浄花町・中鶴三区・屋島周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 3.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7241,9 +8763,21 @@
           "url": "public-data/photos/239-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/t90t5puSXOE",
+          "title": "ショート｜239 屋島公民館そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=akYntTwPpGg",
+          "title": "地域別動画｜浄花町・中鶴三区・屋島周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7277,9 +8811,21 @@
           "url": "public-data/photos/240-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/EKNzgekADvE",
+          "title": "ショート｜240 伊佐座取水場横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=FNcmO6FIlzs",
+          "title": "地域別動画｜中鶴北部・四丁目周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 2.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7313,9 +8859,21 @@
           "url": "public-data/photos/401-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ssPwpwBz6B0",
+          "title": "ショート｜401 中間西小学校",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SRoo4lov1IM",
+          "title": "地域別動画｜弥生・中間西小学校周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 15.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7349,9 +8907,21 @@
           "url": "public-data/photos/402-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/spniGtAuwT0",
+          "title": "ショート｜402 深坂一丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=K7cy174u7vA",
+          "title": "地域別動画｜池田・深坂周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 7.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7385,9 +8955,21 @@
           "url": "public-data/photos/403-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/OVMBC4f9JyA",
+          "title": "ショート｜403 大辻（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AEtZbFpN3X0",
+          "title": "地域別動画｜大辻・弥生周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 7.5,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7421,9 +9003,21 @@
           "url": "public-data/photos/404-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/XvEbdBlE1VA",
+          "title": "ショート｜404 大辻（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AEtZbFpN3X0",
+          "title": "地域別動画｜大辻・弥生周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 6.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7457,9 +9051,21 @@
           "url": "public-data/photos/405-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/cI0faCVL_6o",
+          "title": "ショート｜405 大辻公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qp7xaxYLwXA",
+          "title": "地域別動画｜大辻・七重町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 7.6,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7493,9 +9099,21 @@
           "url": "public-data/photos/406-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/8baBfsIwk-4",
+          "title": "ショート｜406 大辻町（黒川そば）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qp7xaxYLwXA",
+          "title": "地域別動画｜大辻・七重町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 9.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7529,9 +9147,21 @@
           "url": "public-data/photos/407-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/JDZtWTe0spk",
+          "title": "ショート｜407 深坂公民館裏",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SRoo4lov1IM",
+          "title": "地域別動画｜弥生・中間西小学校周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 9.6,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7565,9 +9195,21 @@
           "url": "public-data/photos/408-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/lDA9Ju42zmA",
+          "title": "ショート｜408 深坂口（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=K7cy174u7vA",
+          "title": "地域別動画｜池田・深坂周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 9.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7601,9 +9243,21 @@
           "url": "public-data/photos/409-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/OaTZ42VESfU",
+          "title": "ショート｜409 深坂口（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=K7cy174u7vA",
+          "title": "地域別動画｜池田・深坂周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 9.2,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7637,9 +9291,21 @@
           "url": "public-data/photos/410-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/n1QGZxgpmjw",
+          "title": "ショート｜410 深坂掲示板前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=K7cy174u7vA",
+          "title": "地域別動画｜池田・深坂周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 17.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7673,9 +9339,21 @@
           "url": "public-data/photos/411-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/HwVJ8TQVdy8",
+          "title": "ショート｜411 池田町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=K7cy174u7vA",
+          "title": "地域別動画｜池田・深坂周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 16.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7709,9 +9387,21 @@
           "url": "public-data/photos/412-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/4rJq5p-RiEU",
+          "title": "ショート｜412 池田町（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qfnGfvLVJnc",
+          "title": "地域別動画｜池田・小田ヶ浦北側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 18.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7745,9 +9435,21 @@
           "url": "public-data/photos/413-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/NWMsdEitSK4",
+          "title": "ショート｜413 池田町（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qfnGfvLVJnc",
+          "title": "地域別動画｜池田・小田ヶ浦北側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 19.7,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7781,9 +9483,21 @@
           "url": "public-data/photos/414-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/UCoAaiG5R9c",
+          "title": "ショート｜414 中間東中学校そば",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qfnGfvLVJnc",
+          "title": "地域別動画｜池田・小田ヶ浦北側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 27.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7817,9 +9531,21 @@
           "url": "public-data/photos/415-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/ylfbVr89vvo",
+          "title": "ショート｜415 弥生一丁目",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AEtZbFpN3X0",
+          "title": "地域別動画｜大辻・弥生周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 9.1,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7853,9 +9579,21 @@
           "url": "public-data/photos/416-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/aupsyWiYO-Y",
+          "title": "ショート｜416 弥生町公民館横",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=AEtZbFpN3X0",
+          "title": "地域別動画｜大辻・弥生周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 6.9,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7889,9 +9627,21 @@
           "url": "public-data/photos/417-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/dX4BBTObIS8",
+          "title": "ショート｜417 弥生（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SRoo4lov1IM",
+          "title": "地域別動画｜弥生・中間西小学校周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 17.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7925,9 +9675,21 @@
           "url": "public-data/photos/418-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/jo4q4Drf-eA",
+          "title": "ショート｜418 弥生（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SRoo4lov1IM",
+          "title": "地域別動画｜弥生・中間西小学校周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 18.8,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7961,9 +9723,21 @@
           "url": "public-data/photos/419-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/i8wKXDowEZM",
+          "title": "ショート｜419 小田ヶ浦東公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dhc2EFVBtBg",
+          "title": "地域別動画｜小田ヶ浦西側・南側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 22.1,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -7997,9 +9771,21 @@
           "url": "public-data/photos/420-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/5YxhNEU6zS8",
+          "title": "ショート｜420 小田ヶ浦西公園",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SRoo4lov1IM",
+          "title": "地域別動画｜弥生・中間西小学校周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:10"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 17.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8033,9 +9819,21 @@
           "url": "public-data/photos/421-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/59UY60PzZo4",
+          "title": "ショート｜421 南小田ヶ浦（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dhc2EFVBtBg",
+          "title": "地域別動画｜小田ヶ浦西側・南側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 26.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8069,9 +9867,21 @@
           "url": "public-data/photos/422-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/Vw-5XwXtuW8",
+          "title": "ショート｜422 南小田ヶ浦（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dhc2EFVBtBg",
+          "title": "地域別動画｜小田ヶ浦西側・南側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 26.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8105,9 +9915,21 @@
           "url": "public-data/photos/423-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/QjXFMWQLhhQ",
+          "title": "ショート｜423 西小田ヶ浦（北向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dhc2EFVBtBg",
+          "title": "地域別動画｜小田ヶ浦西側・南側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 17.7,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8141,9 +9963,21 @@
           "url": "public-data/photos/424-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/oS7NStNgwZw",
+          "title": "ショート｜424 西小田ヶ浦（南向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Dhc2EFVBtBg",
+          "title": "地域別動画｜小田ヶ浦西側・南側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 17.6,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8177,9 +10011,21 @@
           "url": "public-data/photos/425-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/SkkGZ9o5SLA",
+          "title": "ショート｜425 小田ヶ浦（東向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qfnGfvLVJnc",
+          "title": "地域別動画｜池田・小田ヶ浦北側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 19.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8213,9 +10059,21 @@
           "url": "public-data/photos/426-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/8q5Os7Vv0HU",
+          "title": "ショート｜426 小田ヶ浦（西向き）",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qfnGfvLVJnc",
+          "title": "地域別動画｜池田・小田ヶ浦北側周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "01:08"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 19.4,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8249,9 +10107,21 @@
           "url": "public-data/photos/427-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/FhYd7BPVvKw",
+          "title": "ショート｜427 七重町公民館",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qp7xaxYLwXA",
+          "title": "地域別動画｜大辻・七重町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:53"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 31.3,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8285,9 +10155,21 @@
           "url": "public-data/photos/428-02.jpg"
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/3Z4Z2Sz6EoY",
+          "title": "ショート｜428 七重町掲示板前",
+          "checkedAt": "2026-12-20"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qp7xaxYLwXA",
+          "title": "地域別動画｜大辻・七重町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:39"
+        }
+      ],
       "excludeFromNearby": false,
-      "note": "受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
+      "note": "受領日と写真の撮影日は別。",
       "elevationM": 41.1,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8300,7 +10182,7 @@
       "lat": 33.806297,
       "lon": 130.724969,
       "coordinateBasis": "受領位置画面の黒十字による地図中心座標（33.806297,130.724969）。青GPS点は画像に見られず、GPS測位確定値ではない。MOV埋込GPSは不採用。",
-      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）／429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。",
+      "positionStatus": "2026-12-05受領の位置画面・現地写真を照合（入口・徒歩経路・待機範囲・安全性の確認とは別）",
       "acquiredAt": "2026-12-05提出分",
       "photoDate": "",
       "photoAvailable": true,
@@ -8321,33 +10203,21 @@
           "url": "public-data/photos/429-02.jpg"
         }
       ],
-      "videos": [],
-      "excludeFromNearby": false,
-      "note": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 提出位置画面の黒十字による参考座標で、GPS測位確定ではありません。市側の精密座標・差の距離・方角・理由は未確定です。市の確認済み訂正・移設とは扱いません。 受領日と写真の撮影日は別。原本動画は所持、公開動画リンクは未収録。",
-      "positionReviewRequired": true,
-      "locationDiscrepancy": {
-        "point_number": 429,
-        "status": "user_reported_map_location_discrepancy",
-        "reported_on": "2026-12-05",
-        "user_report": "この場所は中間市の提供している地図の場所と異なるためわかるようにしてください",
-        "display_note": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。",
-        "submitted_position": {
-          "latitude": 33.806297,
-          "longitude": 130.724969
+      "videos": [
+        {
+          "url": "https://www.youtube.com/shorts/xHSLBxSwbp8",
+          "title": "ショート｜429 七重第1公園",
+          "checkedAt": "2026-12-20"
         },
-        "submitted_position_source": "1-写真1.jpgの地図中心座標",
-        "coordinate_note": "提出位置画面の黒十字の座標。画像に青いGPS点はなく、GPS現在地測位を確認した値ではありません。",
-        "landmark_note": "現地の目印は、公園の金網フェンスに固定された青い429「七重第1公園」の看板。背後に大きな落葉樹と赤・緑の遊具があります。",
-        "official_map_url": "https://www.city.nakama.lg.jp/uploaded/attachment/14210.pdf",
-        "official_page_url": "https://www.city.nakama.lg.jp/soshiki/19/20311.html",
-        "official_comparison_note": "市提供の乗降場所一覧を参照。相違はユーザーの現地報告として記録し、市による確認済み訂正や移設とは断定しません。元図の番号位置は保持。市側の精密座標・ずれの距離・方角は未確定です。",
-        "official_map_coordinates": null,
-        "offset_distance_m": null,
-        "offset_direction": null,
-        "original_map_marker_preserved": true,
-        "production_note": "第5組の429ショート、横長の429区間、台本、投稿文に位置相違の注意・提出位置・現地写真を含める。"
-      },
-      "positionNote": "429 七重第1公園：市提供地図と現地看板の位置相違あり（現地報告）。 市側の精密座標・差の距離・方角・理由は未確定。移動・移設が確認された記録ではありません。",
+        {
+          "url": "https://www.youtube.com/watch?v=qp7xaxYLwXA",
+          "title": "地域別動画｜大辻・七重町周辺",
+          "checkedAt": "2026-12-20",
+          "chapter": "00:24"
+        }
+      ],
+      "excludeFromNearby": false,
+      "note": "目印は公園の金網フェンスにある青い「429 七重第1公園」の看板です。",
       "elevationM": 35.2,
       "elevationSource": "DEM1A",
       "elevationBasis": "受領した地理院地図の座標画面に併記された標高（DEM1A）。画像の緯度経度と登録座標を照合。地形の参考標高であり現地測量値ではありません。",
@@ -8955,10 +10825,12 @@
       "https://www.city.nakama.lg.jp/uploaded/attachment/14210.pdf",
       "https://www.city.nakama.lg.jp/soshiki/19/21398.html"
     ],
-    "note": "既存公式番号・名称台帳213地点と受領213地点が一致。未収録番号は0件。追加29地点も提出位置画面由来であり、公式確定座標・測量値へ置き換えたものではありません。429は市提供地図との位置相違の現地報告を保持。市側の精密座標・差の距離・方角・理由は未確定で、確認済み移設・訂正とは扱いません。",
+    "note": "既存公式番号・名称台帳213地点と受領213地点が一致。未収録番号は0件。追加29地点も提出位置画面由来であり、公式確定座標・測量値へ置き換えたものではありません。MP429は調査者が地図上の位置を再確認したため、位置相違の注記を解除。受領座標は変更していません。",
     "officialListCheckedAt": "2026-11-30",
-    "positionDiscrepancyMpIds": [
-      "429"
-    ]
+    "positionDiscrepancyMpIds": []
+  },
+  "reservationGuide": {
+    "url": "https://www.youtube.com/shorts/ElvGrn9FUkM",
+    "title": "LINE予約のやり方（初回登録から乗り場確認まで）"
   }
 }

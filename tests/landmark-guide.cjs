@@ -60,7 +60,7 @@ test('a replacement error after mutation keeps a usable session recovery snapsho
 test('published data: 213 unique real MPs; candidate references remain distinct', () => {
   const data = guide.validate(source);
   assert.equal(data.stops.length, 213); assert.equal(new Set(data.stops.map(s => s.id)).size, 213);
-  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 213); assert.equal(data.stops.reduce((count,s) => count+s.photos.length,0),427); assert.equal(data.stops.filter(s => s.videos.length).length, 93);
+  assert.equal(data.facilities.length, 20); assert.equal(data.stops.filter(s => s.photos.length).length, 213); assert.equal(data.stops.reduce((count,s) => count+s.photos.length,0),427); assert.equal(data.stops.filter(s => s.videos.length).length, 213);
 });
 test('missing or string coordinates never become zero coordinates', () => {
   assert.equal(guide.point({lat:null,lon:null}), false); assert.equal(guide.point({lat:'33',lon:'130'}), false);
@@ -111,25 +111,25 @@ test('the fifteen newly received MPs include corrected coordinates and all 31 ph
   }
 });
 
-test('all 29 newly received IDs retain finite source positions and their own 58 photographs without implying published videos', () => {
+test('all 29 newly received IDs retain finite source positions and their own 58 photographs and both verified video links', () => {
   const data=guide.validate(source), ids=Array.from({length:29},(_,i)=>String(401+i));
   const rows=ids.map(id=>data.stops.find(stop=>stop.id===id));
   assert.equal(data.stops.length,213);assert.equal(new Set(data.stops.map(stop=>stop.id)).size,213);
   assert.equal(rows.reduce((n,row)=>n+row.photos.length,0),58);
   for(const [index,stop] of rows.entries()){
     assert(stop,ids[index]);assert(guide.point(stop),stop.id);assert.notEqual(stop.excludeFromNearby,true,stop.id);
-    assert.equal(stop.photos.length,2,stop.id);assert.deepEqual(stop.videos,[],stop.id);
+    assert.equal(stop.photos.length,2,stop.id);assert.equal(stop.videos.length,2,stop.id);
     assert.equal(stop.photoDate,'',stop.id);
     for(const photo of stop.photos){assert(guide.safeURL(photo.url,'photo',stop.id),photo.url);assert(fs.existsSync(__dirname+'/../'+photo.url),photo.url);assert.equal(photo.photographedAt,'',photo.url);}
   }
   const last=rows.at(-1),previous=rows.at(-2);
-  assert.equal(last.id,'429');assert.equal(last.positionReviewRequired,true);assert.ok(last.positionNote.length>0);
+  assert.equal(last.id,'429');assert.equal(last.positionReviewRequired,undefined);assert.equal(last.positionNote,undefined);
   assert.notEqual(last.locationReviewRequired,true);assert.notEqual(previous.positionReviewRequired,true);
-  assert.notEqual(previous.positionNote,last.positionNote);
+  assert.equal(previous.positionNote,undefined);
 });
 
-test('MP429-specific position note stays on its own candidate and detail, not MP428',async()=>{
-  const actual=source.stops.find(stop=>stop.id==='429'), previous=source.stops.find(stop=>stop.id==='428');
+test('Synthetic MP429-specific position note stays on its own candidate and detail, not MP428',async()=>{
+  const actual={...source.stops.find(stop=>stop.id==='429'),positionNote:'テスト用の位置注記',note:'テスト用の位置注記'}, previous=source.stops.find(stop=>stop.id==='428');
   assert(actual?.positionNote);const fixture={...source,stops:[actual,previous],facilities:[{id:'review429',name:'位置注意の検証施設',lat:actual.lat,lon:actual.lon,candidateMpIds:['429','428']}]};
   const h=uiHarness([fixture]);await h.guide.init(h.planner);
   const cards=h.nodes.filter(node=>node.attrs.class==='lg-stop-card');
@@ -229,4 +229,25 @@ test('map selection distinguishes one active MP from facility candidates and cle
   assert(marker('513').classList.contains('lg-marker-active'));assert.equal(marker('628').classList.contains('lg-marker-active'),false);
   h.guide.draw({...context,region:{key:'umi'}});assert(fixture.stops.every(s=>marker(s.id).hidden));
   h.guide.draw(context);assert(fixture.stops.every(s=>!marker(s.id).hidden));
+});
+
+test('Published catalog covers every MP with a short and a regional guide, with LINE counted separately',()=>{
+  const data=guide.validate(source), shorts=new Set(), areas=new Set();
+  assert.equal(data.stops.length,213);
+  for(const stop of data.stops){
+    assert.equal(stop.videos.length,2);
+    const [short,wide]=stop.videos;
+    assert.ok(short.title.includes(stop.id+' '+stop.name));
+    assert.match(short.url,/^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/);
+    assert.match(wide.url,/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+    if (wide.chapter) assert.match(wide.chapter,/^\d{1,3}:[0-5]\d$/);
+    shorts.add(short.url);areas.add(wide.url);
+    assert.doesNotMatch(stop.note||'',/公開動画リンクは未収録/);
+  }
+  assert.equal(shorts.size,213);assert.equal(areas.size,45);
+  assert.ok(guide.safeURL(data.reservationGuide.url,'video'));assert.ok(!shorts.has(data.reservationGuide.url));
+  for(const id of ['215','216','317','323','324'])assert.equal(data.stops.find(s=>s.id===id).videos[1].url,'https://www.youtube.com/watch?v=3nAJtECple8');
+  const park=data.stops.find(s=>s.id==='429');
+  assert.match(park.videos[1].title,/大辻・七重町/);assert.equal(park.lat,33.806297);assert.equal(park.lon,130.724969);
+  assert.equal(park.locationDiscrepancy,undefined);assert.doesNotMatch(JSON.stringify(park),/位置相違/);
 });

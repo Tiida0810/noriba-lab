@@ -208,7 +208,7 @@
   function updateSummary() {
     const f = facility(), s = stop();
     ui.summaryLabel.textContent = f ? f.name : s ? 'MP ' + displayId(s) + ' ' + s.name : isLocal() && !data.facilities.length ? '乗り場から探す' : '施設から探す';
-    if(global.innerWidth<=900&&(f||s))ui.summaryLabel.textContent+=' ／ '+(f?'候補を見る':'写真を見る');
+    if(global.innerWidth<=900&&(f||s))ui.summaryLabel.textContent+=' ／ '+(f?'候補を見る':isLocal()?'写真を見る':'写真・動画を見る');
     ui.summary.classList.toggle('nf-has-selection', !!(f || s));
     ui.clear.hidden = !(f || s);
   }
@@ -287,7 +287,7 @@
       card.append(image);
     }
     const actions = element('div', {class: 'nf-card-actions'});
-    const photos = button('写真 ' + rows(s.photos).length + '枚を見る', () => openPhoto(s.id, photos), {'data-nf-photo': s.id});
+    const photos = button('写真 ' + rows(s.photos).length + (isLocal() || !rows(s.videos).length ? '枚を見る' : '枚・動画を見る'), () => openPhoto(s.id, photos), {'data-nf-photo': s.id});
     if (rows(s.photos).length || !isLocal()) actions.append(photos);
     else card.append(note('対応する登録写真はありません。現地資料の登録・更新から追加できます。'));
     if (isPoint(s) && !s.excludeFromNearby) actions.append(button('地図で見る', () => selectStop(s.id, !!facility()), {'data-nf-locate-stop': s.id}));

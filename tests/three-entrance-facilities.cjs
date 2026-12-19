@@ -97,7 +97,7 @@ test('known school selection moves the map and opens only its corresponding MP p
 test('MP search and selection keep 429 position cautions out of the following 428 record',async()=>{
   const h=await harness();h.api.setActive(true);await h.find('data-nf-mode','stops').fire('click');
   h.get('nf-search').value='４２９';await h.get('nf-search').fire('input');await h.find('data-nf-stop','429').fire('click');
-  assert.equal(h.api.getState().selectedStopId,'429');const caution=catalog.stops.find(stop=>stop.id==='429').positionNote;assert(h.get('nf-selection').textContent.includes(caution));
+  assert.equal(h.api.getState().selectedStopId,'429');const caution='位置相違';assert(!h.get('nf-selection').textContent.includes(caution));assert(h.get('nf-selection').textContent.includes('動画を見る'));
   h.get('nf-search').value='428';await h.get('nf-search').fire('input');await h.find('data-nf-stop','428').fire('click');
   assert.equal(h.api.getState().selectedStopId,'428');assert.equal(h.get('nf-selection').textContent.includes(caution),false);
 });

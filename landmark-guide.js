@@ -221,6 +221,26 @@
   }
   function media(stop, host) {
     if (stop.excludeFromNearby) host.append(note('位置の再確認が必要なため、近隣候補の距離計算と地図への表示から除外しています。'));
+    if (stop.videos.length) {
+      const section = el('section', { class: 'lg-videos', 'aria-label': '乗り場の動画' });
+      section.append(el('h3', {}, '動画で確認する'), note('YouTubeを別の画面で開きます。通信が必要です。'));
+      for (const video of stop.videos) {
+        const a = link(text(video.title) || 'MP ' + stop.id + ' の公開動画を見る', video.url, 'video');
+        if (!a) continue;
+        section.append(a);
+        if (/^\d{1,3}:[0-5]\d$/.test(video.chapter || '')) {
+          const [minutes, seconds] = video.chapter.split(':').map(Number);
+          const url = new URL(safeURL(video.url, 'video'));
+          url.searchParams.set('t', (minutes * 60 + seconds) + 's');
+          section.append(link('この乗り場から再生（' + video.chapter + '）', url.href, 'video'));
+        }
+      }
+      if (data.reservationGuide) {
+        const guide = link('LINE予約のやり方を見る', data.reservationGuide.url, 'video');
+        if (guide) section.append(guide);
+      }
+      host.append(section);
+    } else host.append(note('このMPの公開動画リンクは未収録です。'));
     if (!stop.photos.length) host.append(note('このMPの写真は応募版に未収録です。'));
     for (const photo of stop.photos) {
       const figure = el('figure', { class: 'lg-photo' });
@@ -228,8 +248,7 @@
       image.addEventListener('error', () => { image.hidden = true; figure.append(note('写真を読み込めませんでした。接続を確認して開き直してください。')); }, { once: true });
       figure.append(image, el('figcaption', {}, (text(photo.caption) || '現地の状況') + ' ／ 撮影日：' + (text(photo.photographedAt) || '未確認'))); host.append(figure);
     }
-    for (const video of stop.videos) { const a = link(text(video.title) || 'MP ' + stop.id + ' の公開動画を見る', video.url, 'video'); if (a) host.append(a); }
-    if (!stop.videos.length) host.append(note('このMPの公開動画リンクは未収録です。'));
+
     host.append(note('写真・動画は撮影時点の記録です。待つ場所の現在の状況、進入できる入口、横断箇所は別に確認してください。'));
     const dl = el('dl', { class: 'lg-facts' });
     for (const [key, value] of [['位置の確認', text(stop.positionStatus) || '未確認'], ['座標の根拠', text(stop.coordinateBasis) || '未記録'], ['参考座標', point(stop) ? stop.lat.toFixed(6) + ', ' + stop.lon.toFixed(6) : '未収録'], ['取得記録', text(stop.acquiredAt) || '未記録'], ['写真原本', stop.photoAvailable ? '所持（応募版の写真収録とは別集計）' : '未確認'], ['動画原本', stop.videoAvailable ? '所持（公開動画リンクとは別集計）' : '未確認']]) dl.append(el('dt', {}, key), el('dd', {}, value));

@@ -101,7 +101,9 @@ test('保存元サービス名は中間市の既知2表記だけを許可し、�
   const old=record();assert.equal(M.parse(JSON.stringify(old)).photo.sourceService,undefined);assert.equal(M.toCapture(old).entries[0].fields.service,'のるーとなかま');
 });
 
-test('MP429の位置相違報告はJSONとPC現地メモへ保持し、428の写真・記録へ移さない',()=>{
+test('試験用MP429の位置相違報告はJSONとPC現地メモへ保持し、428の写真・記録へ移さない',()=>{
+  const stops=JSON.parse(JSON.stringify(M.catalog(require('../public-data/udc2026.json'))));
+  Object.assign(stops.find(stop=>stop.id==='429'),{positionNote:'テスト用の位置注記',positionReviewRequired:true});
   const selected=stops.find(stop=>stop.id==='429'),previous=stops.find(stop=>stop.id==='428');
   assert.equal(selected.positionReviewRequired,true);assert.ok(selected.positionNote);
   assert.equal(selected.locationReviewRequired,undefined);assert.equal(previous.positionNote,undefined);assert.equal(previous.positionReviewRequired,undefined);

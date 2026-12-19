@@ -49,6 +49,19 @@ test('download differentiates automatic whole-area fit from intentionally saved 
  assert.equal(automatic.autoFit,true);assert.equal(explicit.autoFit,false);assertFills(harness(automatic).api.getMapModel());const model=harness(explicit).api.getMapModel();assert.equal(model.zoom,16);assert.ok(Math.abs(model.center.lon-view.center.lon)<1e-10);assert.ok(Math.abs(model.center.lat-view.center.lat)<1e-10);
 });
 test('export contains one map, labeled controls, print-safe detail and all original public photos',async()=>{
- const result=context.MPFieldMapExport.build(await workspacePromise);assert.equal(result.summary.records,213);assert.equal(result.summary.embeddedPhotos,427);assert.equal(result.summary.externalVideos,93);assert.equal((result.html.match(/id="fm-map"/g)||[]).length,1);for(const text of ['＋ 拡大','− 縮小','全地点を表示','地図を広く見る','背景地図・凡例・地図の移動','乗り場一覧から選ぶ'])assert.ok(result.html.includes(text));assert.match(result.html,/@media print/);
+ const result=context.MPFieldMapExport.build(await workspacePromise);assert.equal(result.summary.records,213);assert.equal(result.summary.embeddedPhotos,427);assert.equal(result.summary.externalVideos,213);assert.equal((result.html.match(/id="fm-map"/g)||[]).length,1);for(const text of ['＋ 拡大','− 縮小','全地点を表示','地図を広く見る','背景地図・凡例・地図の移動','乗り場一覧から選ぶ'])assert.ok(result.html.includes(text));assert.match(result.html,/@media print/);
  for(const match of result.html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(!match[0].includes('type="application/json"'))new vm.Script(match[1]);
+});
+
+test('public map offers the current short, area guide and LINE link without automatic YouTube requests',async()=>{
+ const result=await P.build(catalog,{builder:context.MPFieldMapExport,baseURL:'https://tiida0810.github.io/noriba-lab/',registry:C,loadPhoto:async photo=>'data:image/png;base64,'+Buffer.from(photo.url).toString('base64')});
+ const payload=parse(result), {api,get}=harness(payload);
+ assert.equal(payload.publicVideos.length,213);
+ for(const row of payload.workspace.records){
+   const [short,wide]=catalog.stops.find(s=>s.id===row.mpId).videos;
+   assert.ok(api.select(row.key));
+   const detail=get('fm-detail').innerHTML;
+   assert.ok(detail.includes(short.url.split('/').pop()) && detail.includes(wide.url) && detail.includes(catalog.reservationGuide.url.split('/').pop()),row.mpId);
+   assert.doesNotMatch(detail,/<iframe/i);
+ }
 });

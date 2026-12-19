@@ -59,8 +59,9 @@ test('newly acquired MPs enter every 213-point comparison with original coordina
   assert.deepEqual(prior.scenarios[0].activeStopIds,['NZ001','NZ002']);
 });
 
-test('MP429 source-position caution survives all three comparisons and JSON restore without contaminating MP428',()=>{
-  const before=beforeWork(),work=guide.comparisonWork(before,bundle),note=bundle.stops.find(stop=>stop.id==='429').positionNote;
+test('Synthetic MP429 source-position caution survives all three comparisons and JSON restore without contaminating MP428',()=>{
+  const note='検証用注記', fixture=JSON.parse(JSON.stringify(bundle));fixture.stops.find(s=>s.id==='429').positionNote=note;
+  const before=beforeWork(),work=guide.comparisonWork(before,fixture);
   assert.ok(note);assert.match(work.notice,/213地点/);assert.doesNotMatch(work.notice,/部分的な配置比較/);
   const restored=restoreHarness().restore(JSON.parse(JSON.stringify(work)));
   for(const snapshot of [work,restored])for(const plan of snapshot.scenarios){
@@ -87,8 +88,8 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.35.0'"));assert(html.includes('公開版8.35.0'));
-  assert(html.includes('./landmark-guide.js?v=8.32.5'),'updated landmark APIs must bypass the old cached script');
+  assert(checked>=10);assert(html.includes("version:'8.36.0'"));assert(html.includes('公開版8.36.0'));
+  assert(html.includes('./landmark-guide.js?v=8.36.0'),'updated landmark APIs must bypass the old cached script');
 });
 
 

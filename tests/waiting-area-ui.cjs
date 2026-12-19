@@ -127,10 +127,11 @@ test('catalog summary counts all 213 registered stops without claiming current o
   assert.equal(UI.catalogSummary(data,stops),summary);
 });
 
-test('429の注意は保存・再読込で残り、428へ選び直すと混入しない',async()=>{
-  const {storage,editor}=session();const value=record('429');value.description='操作確認用の範囲';
+test('試験用429の注意は保存・再読込で残り、428へ選び直すと混入しない',async()=>{
+  const stops=clone(M.catalog(require('../public-data/udc2026.json')));Object.assign(stops.find(s=>s.id==='429'),{positionNote:'試験用の位置注記',positionReviewRequired:true});
+  const {storage,editor}=session({stops});const value=record('429');value.description='操作確認用の範囲';
   await editor.importFrom(async()=>JSON.stringify(value));await editor.save();
-  const fresh=session({store:storage}).editor;await fresh.select('429');
+  const fresh=session({store:storage,stops}).editor;await fresh.select('429');
   assert.equal(fresh.snapshot().record.stop.positionNote,stops.find(stop=>stop.id==='429').positionNote);assert.equal(fresh.snapshot().record.stop.positionReviewRequired,true);
   await fresh.select('428');assert.equal(fresh.snapshot().record.stop.positionNote,undefined);assert.equal(fresh.snapshot().record.stop.positionReviewRequired,undefined);assert.equal(fresh.snapshot().record.photo,null);
   assert.equal(storage.rows.get('429').record.description,'操作確認用の範囲');

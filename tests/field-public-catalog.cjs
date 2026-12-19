@@ -50,8 +50,9 @@ test('現地メモに共通入口と待つ範囲の導線があり、CSPは同�
   const page=fs.readFileSync(path.join(__dirname,'../field/index.html'),'utf8');assert.match(page,/href="waiting.html"/);assert.match(page,/href="\.\.\/\?entry=mobile"/);assert.match(page,/connect-src 'self'/);assert.doesNotMatch(page,/connect-src \*/);
 });
 
-test('公開429の位置注意を一覧JSON往復と選択後のメモへ残し、428には加えない',async()=>{
-  const catalog=S.fromPublicData(raw),restored=S.parse(S.stringify(catalog)),note=raw.stops.find(stop=>stop.id==='429').positionNote;
+test('試験用429の位置注意を一覧JSON往復と選択後のメモへ残し、428には加えない',async()=>{
+  const fixture=clone(raw),note='試験用の位置注記';Object.assign(fixture.stops.find(stop=>stop.id==='429'),{positionNote:note,positionReviewRequired:true});
+  const catalog=S.fromPublicData(fixture),restored=S.parse(S.stringify(catalog));
   assert.ok(note);assert.equal(restored.entries.find(row=>row.mpId==='429').positionNote,note);assert.equal(restored.entries.find(row=>row.mpId==='428').positionNote,undefined);
   const fields=S.createCaptureFields(restored.entries.find(row=>row.mpId==='429'));
   assert.equal(fields.notes,note);assert.equal(fields.locationReviewRequired,undefined);assert.equal(fields.confirmation,'unconfirmed');assert.equal(S.createCaptureFields(restored.entries.find(row=>row.mpId==='428')).notes,'');

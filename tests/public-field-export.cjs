@@ -9,24 +9,24 @@ const options = overrides => ({ baseURL: BASE, registry: C, loadPhoto: async pho
 const response = (body, extra = {}) => ({ ok: true, status: 200, redirected: false, url: BASE + 'public-data/udc2026.json', headers: new Headers(), arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(body)).buffer, ...extra });
 const env = fetch => ({ fetch, setTimeout, clearTimeout });
 
-test('公開登録213地点・427写真・93動画を変えずに読み取り、MP220の3枚も保つ', async () => {
+test('公開登録213地点・427写真・426件の動画リンクを変えずに読み取り、MP220の3枚も保つ', async () => {
   const before = JSON.stringify(source), validated = P.validateCatalog(source, { baseURL: BASE });
-  assert.deepEqual(P.catalogSummary(validated), { records: 213, photos: 427, videoStops: 93, videos: 93 });
+  assert.deepEqual(P.catalogSummary(validated), { records: 213, photos: 427, videoStops: 213, videos: 426 });
   assert.equal(validated.stops.find(s => s.id === '220').photos.length, 3);
   const seen = [], result = await P.prepareWorkspace(source, options({ onProgress: (done, total) => seen.push([done, total]) }));
   assert.equal(result.workspace.records.length, 213);
   assert.equal(result.workspace.records.reduce((n, r) => n + (r.photo ? 1 : 0) + r.additionalPhotos.length, 0), 427);
-  assert.equal(result.workspace.records.filter(r => r.video).length, 93);
+  assert.equal(result.workspace.records.filter(r => r.video).length, 213);
   assert.deepEqual(seen.at(-1), [427, 427]);
   assert.equal(JSON.stringify(source), before);
 });
 
-test('追加29MPを写真付きHTML向け台帳へ変換し、429の報告を428へ混ぜず移設済み扱いにしない',async()=>{
+test('追加29MPを写真付きHTML向け台帳へ変換し、429の再確認後に古い相違表示を出さない',async()=>{
   const raw={...source,stops:source.stops.filter(stop=>Number(stop.id)>=401&&Number(stop.id)<=429)},result=await P.prepareWorkspace(raw,options());
   assert.equal(result.workspace.records.length,29);assert.equal(result.workspace.records.reduce((count,row)=>count+(row.photo?1:0)+row.additionalPhotos.length,0),58);
-  for(const row of result.workspace.records){assert.equal(row.video,null);assert.equal(row.observedAt,'');assert.equal(row.locationReviewRequired,false);}
+  for(const row of result.workspace.records){assert.ok(row.video);assert.ok(row.notes.includes("地域別動画"));assert.equal(row.observedAt,'');assert.equal(row.locationReviewRequired,false);}
   const note=raw.stops.find(stop=>stop.id==='429').positionNote,last=result.workspace.records.find(row=>row.mpId==='429'),previous=result.workspace.records.find(row=>row.mpId==='428');
-  assert.ok(note);assert.ok(last.notes.includes(note));assert.ok(!previous.notes.includes(note));
+  assert.equal(note,undefined);assert.doesNotMatch(last.notes+previous.notes,/位置相違|未収録/);
   assert.equal(last.lat,raw.stops.find(stop=>stop.id==='429').lat);assert.equal(last.lon,raw.stops.find(stop=>stop.id==='429').lon);
 });
 

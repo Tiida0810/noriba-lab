@@ -43,6 +43,10 @@
     for(const stop of raw.stops)if(stop&&stop.elevationM!=null&&(typeof stop.elevationM!=='number'||!Number.isFinite(stop.elevationM)||stop.elevationM< -500||stop.elevationM>10000))throw Error('実MPの標高を確認してください。');
     const result = clone(raw), ids = new Set(), base = baseURL(options.baseURL);
     result.sourceNote = text(result.sourceNote, '公開資料の出典', 5000);
+    if (result.reservationGuide) {
+      result.reservationGuide.url = videoURL(result.reservationGuide.url);
+      text(result.reservationGuide.title, '予約案内の説明', 240);
+    }
     for (const stop of result.stops) {
       if (!stop || typeof stop.id !== 'string' || !/^\d{3}$/.test(stop.id) || ids.has(stop.id)) throw Error('公開資料のMP番号を確認してください。');
       ids.add(stop.id); text(stop.name, '乗り場名', 240, true);
@@ -86,7 +90,7 @@
     const review = stop.locationReviewRequired === true || stop.excludeFromNearby === true;
     const notes = [stop.positionStatus, stop.note, stop.acquiredAt ? '受領資料：' + stop.acquiredAt : '', review ? '位置の再確認が必要な資料です。参考位置として表示しています。' : '', PHOTO_NOTE];
     if(stop.elevationM!=null)notes.push('参考標高 '+stop.elevationM+'m／'+(stop.elevationSource||'出典未記載')+'／'+(stop.elevationBasis||'登録座標に対応する参考値。測量値ではありません。'));
-    if (stop.videos.length > 1) notes.push('関連動画（通信あり）：\n' + stop.videos.map(v => (v.title || v.caption || '公開動画') + '\n' + v.url).join('\n'));
+    if (stop.videos.length > 1) notes.push('関連動画（通信あり）：\n' + stop.videos.slice(1).map(v => (v.title || v.caption || '公開動画') + '\n' + v.url).join('\n'));
     return { municipality: '中間市', service: 'のるーとなかま', mpId: stop.id, name: stop.name, lat: stop.lat == null ? null : stop.lat, lon: stop.lon == null ? null : stop.lon, elevationM: stop.elevationM == null ? null : stop.elevationM, address: stop.address || '', observedAt: stop.photoDate || '', coordinateBasis: [stop.coordinateBasis || '',stop.elevationM==null?'':'参考標高 '+stop.elevationM+'m／'+(stop.elevationSource||'出典未記載')+'／'+(stop.elevationBasis||'登録座標に対応する参考値。測量値ではありません。')].filter(Boolean).join('／').slice(0,1000), confirmation: review ? 'unconfirmed' : stop.confirmation || 'document', locationReviewRequired: review, notes: notes.filter(Boolean).join('\n'), photo: photos[0] || null, additionalPhotos: photos.slice(1), video: stop.videos[0] ? { url: stop.videos[0].url, name: stop.videos[0].title || stop.videos[0].caption || '公開動画（通信あり）', mime: 'video/youtube' } : null };
   }
   async function prepareWorkspace(raw, options = {}) {
@@ -211,7 +215,13 @@
   async function build(raw, options = {}) {
     const prepared = await prepareWorkspace(raw, options), builder = options.builder || global.MPFieldMapExport;
     checkAbort(options.signal); if (!builder || typeof builder.build !== 'function') throw Error('写真付き地図の出力部品を読み込めませんでした。');
-    const result = builder.build(prepared.workspace, { title: '中間市 登録済みのりばの写真付き地図', scopeLabel: '公開案内の登録分 ' + prepared.summary.records + '地点 ／ ' + PHOTO_NOTE + ' YouTube・オンライン背景は通信が必要です。', initialOnline: false });
+    // Keep the editable registry's one-video format. Extra links belong to the public map only.
+    const publicVideos = prepared.catalog.stops.map(stop => ({
+      mpId: stop.id, links: stop.videos.slice(1).map(v => ({ id: new URL(v.url).searchParams.get('v'), title: v.title || v.caption || '地域別動画' }))
+    }));
+    const guide = prepared.catalog.reservationGuide;
+    const reservationGuide = guide && { id: new URL(guide.url).searchParams.get('v'), title: guide.title };
+    const result = builder.build(prepared.workspace, { publicVideos, reservationGuide, title: '中間市 登録済みのりばの写真付き地図', scopeLabel: '公開案内の登録分 ' + prepared.summary.records + '地点 ／ ' + PHOTO_NOTE + ' YouTube・オンライン背景は通信が必要です。', initialOnline: false });
     if (!result || typeof result.html !== 'string' || bytes(result.html) > LIMITS.htmlBytes) throw Error('写真付きHTMLが128MiBを超えています。出力する地点を絞ってください。');
     return { ...result, sourceSummary: prepared.summary };
   }
