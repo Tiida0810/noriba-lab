@@ -1,0 +1,43 @@
+#econ-controls,#econ-compare{color:#16324a;min-width:0;line-height:1.55}
+#econ-controls [hidden],#econ-controls[hidden],#econ-compare[hidden]{display:none!important}
+#econ-body{padding:9px;background:#f8fafc;border:1px solid #cedae3;border-radius:8px}
+#map-search-toggles #econ-body label:not(:has(input)),#econ-compare label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:7px;grid-template-columns:minmax(0,1fr)}
+#econ-controls select,#econ-compare select{min-width:0;max-width:100%;width:100%;height:38px;border:1px solid #91acbb;border-radius:6px;background:white;color:#173953;padding:4px}
+#econ-summary{font-size:13px;margin:8px 0;color:#16324a;border-left:3px solid #742582;padding:5px 8px;background:#f0ecf6;font-variant-numeric:tabular-nums}
+#econ-compare{border-top:1px solid #ccd9e5;margin:18px 0 4px;padding:16px 0 0}
+#econ-compare h3{margin:0;font-size:18px}
+#econ-compare .econ-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(138px,1fr);gap:12px;max-width:640px}
+#econ-compare .econ-scroll{max-width:100%;overflow:auto;margin:8px 0 12px}
+#econ-compare table{width:100%;min-width:640px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#econ-compare caption{font-weight:bold;text-align:left;margin:4px 0}
+#econ-compare td,#econ-compare th{padding:9px;text-align:right;border-bottom:1px solid #d8e2eb;white-space:nowrap}
+#econ-compare th{background:#eaf2f7}
+#econ-compare tr>:first-child{position:sticky;left:0;text-align:left}
+#econ-compare small,#econ-compare .econ-source{font-size:13px;color:#455b70}
+#econ-compare a{color:#1e507d}
+@media(max-width:560px){#econ-compare .econ-controls{grid-template-columns:1fr;gap:4px}#econ-controls select{font-size:16px}}
+#econ-note:not([hidden]){display:grid;gap:2px;position:absolute;z-index:8;right:9px;top:32px;padding:10px 34px 10px 12px;max-width:min(355px,53%);border:1px solid #bbcddb;border-left:4px solid #15588c;border-radius:8px;background:#fffffff7;color:#16324a;font-size:13px;line-height:1.5;box-shadow:0 2px 7px #1234;pointer-events:none}
+#econ-note button{pointer-events:auto;position:absolute;right:0;top:0;background:transparent;border:none;font-size:18px;color:#204867;min-width:30px;min-height:30px;padding:0}
+#econ-note span:last-of-type{font-size:12px}
+@media(max-width:710px){#econ-note:not([hidden]){top:55px;left:6px;right:6px;max-width:none;font-size:11px;padding:4px 32px 4px 8px;line-height:1.3}#econ-note span:last-of-type{font-size:11px}}
+#map-search-toggles #econ-alpha-label{display:flex;align-items:center;font-size:13px;gap:8px}
+#map-search-toggles #econ-alpha{flex:1;min-width:0;width:70px;accent-color:#165e9f}
+.econ-total{padding:9px 12px;background:#e7f2f3;border-left:3px solid #08766b;color:#153c47}
+
+#econ-near{padding:10px 8px;margin:8px 0 14px;background:#fff;border:1px solid #a6c1cf;border-radius:8px;font-size:13px}
+#econ-near>strong{display:block;color:#124673;font-size:14px;margin-bottom:6px}
+#econ-near button{font-size:12px;margin:6px 0;width:100%;padding:5px 3px}
+#econ-near summary{cursor:pointer;font-weight:600;color:#124673;padding:5px 0}
+#econ-near small{display:block;font-size:12px;line-height:1.55;color:#415565}
+#econ-estimate div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;border-left:3px solid #004795;margin:5px 0;padding:4px 7px;background:#edf5ff}
+#econ-estimate div+div{background:#f4effa;border-left:dashed 3px #503077}
+#econ-breakdown{max-width:100%;overflow:auto}
+#econ-breakdown table{font-variant-numeric:tabular-nums;font-size:11px;width:100%;border-collapse:collapse;color:#15364d}
+#econ-breakdown caption{text-align:left;padding:5px 0}
+#econ-breakdown td,#econ-breakdown th{text-align:right;white-space:nowrap;border-bottom:1px solid #cbd6dd;padding:5px 2px}
+#econ-breakdown tr>:first-child{text-align:left}
+
+#econ-contrast:not([hidden]){border-top:1px solid #cad7df;margin-top:3px;padding-top:3px;line-height:1.45;font-variant-numeric:tabular-nums}
+#econ-contrast i{display:inline-block;vertical-align:middle;margin-right:6px;border:1px solid #344a57;width:14px;height:11px}
+#econ-contrast small{display:block;font-size:12px;color:#553b24;max-width:23em}
+@media(max-width:710px){#econ-note:not([hidden]){top:64px}#econ-contrast small{font-size:11px;max-width:none}#econ-contrast:not([hidden]){line-height:1.3}}

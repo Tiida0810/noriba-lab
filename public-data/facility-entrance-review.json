@@ -278,26 +278,76 @@
       "checkedAt": "2026-12-15",
       "summary": "入口・校門の位置関係は写真だけでは特定できていません。",
       "officialStatus": "本館・別館の正面玄関を公式図で確認／座標未確定",
-      "officialFinding": "公式駐車場図は本館・別館それぞれの正面玄関を遠賀川側に図示。既存の施設代表点候補に約221mの不一致があり、距離評価を保留。入口座標は未確定。",
+      "officialFinding": "市の案内図では本館・別館の正面玄関は遠賀川側。住所を照合し、国立情報学研究所の市役所代表点を採用。玄関座標は未確定。",
       "sourceUrls": [
         "https://www.city.nakama.lg.jp/soshiki/8/1420.html",
-        "https://www.city.nakama.lg.jp/uploaded/image/1435.jpg"
+        "https://www.city.nakama.lg.jp/uploaded/image/1435.jpg",
+        "https://geoshape.ex.nii.ac.jp/city/resource/40215A1968.html"
       ],
       "calculationSnapshot": {
         "id": "lm:dcf34da5e311c9f5",
         "name": "中間市役所",
-        "lat": null,
-        "lon": null,
-        "z": null,
-        "locationStatus": "位置根拠不一致/代表点のみ・評価保留",
+        "lat": 33.816699,
+        "lon": 130.709026,
+        "z": 9.9,
+        "locationStatus": "市役所代表点（国立情報学研究所）・入口未確認",
         "entranceVerified": false,
-        "status": "coordinate_missing",
-        "straight": null,
-        "toMp": null,
-        "fromMp": null,
-        "weighted10": null
+        "status": "reachable",
+        "straight": {
+          "id": "518",
+          "projectedM": 45.02752057939831
+        },
+        "toMp": {
+          "status": "reachable",
+          "reasonCode": "reference_route_within_limit",
+          "reason": "存在する参照経路で条件内。実通路・横断・乗降面は別確認",
+          "nearestStopId": "518",
+          "roadNearestStopId": "518",
+          "straightStopId": "518",
+          "distanceM": 163.44660855177415,
+          "roadDistanceM": 163.44660855177415,
+          "uphillM": 1.4494394447124779,
+          "costM": 163.44660855177415,
+          "connectorM": 33.621847020064365,
+          "networkCompleteness": "unknown",
+          "physicalReachabilityVerified": false,
+          "straightM": 45.02752057939831
+        },
+        "fromMp": {
+          "status": "reachable",
+          "reasonCode": "reference_route_within_limit",
+          "reason": "存在する参照経路で条件内。実通路・横断・乗降面は別確認",
+          "nearestStopId": "518",
+          "roadNearestStopId": "518",
+          "straightStopId": "518",
+          "distanceM": 163.44660855177415,
+          "roadDistanceM": 163.44660855177415,
+          "uphillM": 2.549439444712478,
+          "costM": 163.44660855177415,
+          "connectorM": 33.621847020064365,
+          "networkCompleteness": "unknown",
+          "physicalReachabilityVerified": false,
+          "straightM": 45.02752057939831
+        },
+        "weighted10": {
+          "status": "reachable",
+          "reasonCode": "reference_route_within_limit",
+          "reason": "存在する参照経路で条件内。実通路・横断・乗降面は別確認",
+          "nearestStopId": "518",
+          "roadNearestStopId": "518",
+          "straightStopId": "518",
+          "distanceM": 163.44660855177415,
+          "roadDistanceM": 163.44660855177415,
+          "uphillM": 1.4494394447124779,
+          "costM": 177.9410029988989,
+          "connectorM": 33.621847020064365,
+          "networkCompleteness": "unknown",
+          "physicalReachabilityVerified": false,
+          "straightM": 45.02752057939831
+        }
       },
-      "calculationBasis": "登録済みの施設代表点。入口座標の代用ではない。実MP213地点、MP接続30m・施設接続100m、上り重み0。直線はEPSG:6670。"
+      "calculationBasis": "登録済みの施設代表点。入口座標の代用ではない。実MP213地点、MP接続30m・施設接続100m、上り重み0。直線はEPSG:6670。",
+      "recalculatedAt": "2026-12-19"
     },
     {
       "facilityId": "jr_nakama",

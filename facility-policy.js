@@ -13,6 +13,8 @@
   const stationById=new Map(stations.flatMap(s=>s.ids.map(id=>[id,s])));
   function presentFacility(facility,region){
     if(!applies(region)||!facility)return facility;
+    // Resolve the former map-centre discrepancy only in the built-in Nakama catalogue.
+    if(facility.id==='lm:dcf34da5e311c9f5')return {...facility,...{"lat":33.816699,"lon":130.709026,"z":9.9,"locationStatus":"市役所代表点（国立情報学研究所）・入口未確認","evaluationHold":false,"referenceCoordinate":{"lat":33.816699,"lon":130.709026},"sourceKind":"NII_GEOSHAPE","sourceUrl":"https://geoshape.ex.nii.ac.jp/city/resource/40215A1968.html","physicalEntranceVerified":false,"elevationSource":{"source":"国土地理院 1m（レーザ）","nativeResolutionM":1,"url":"https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=130.709026&lat=33.816699&outtype=JSON","method":"代表点の標高API・2026-12-19","surfaceVerified":false}}};
     const station=stationById.get(String(facility.id));if(!station)return facility;
     const aliases=[...new Set([...(Array.isArray(facility.aliases)?facility.aliases:[]),facility.name,station.station,station.station+'駅',...(station.operator==='筑豊電気鉄道'?['ちくてつ '+station.station+'駅']:[])].filter(a=>typeof a==='string'&&a&&a!==station.name))];
     return {...facility,name:station.name,aliases,railwayOperator:station.operator,railwayLine:station.line};

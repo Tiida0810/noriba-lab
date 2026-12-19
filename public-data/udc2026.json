@@ -8415,22 +8415,23 @@
       "priority": true,
       "category": "公共",
       "address": "福岡県中間市中間一丁目1番1号",
-      "lat": null,
-      "lon": null,
-      "pointStatus": "unconfirmed",
-      "pointNote": "市公式マーカーとOSM代表点に約221mの差があるため距離評価保留。入口・徒歩経路未確認。",
+      "lat": 33.816699,
+      "lon": 130.709026,
+      "pointStatus": "representative",
+      "pointNote": "国立情報学研究所の中間市役所代表点。玄関・徒歩経路未確認。",
       "entranceStatus": "本館・別館の利用可能入口を未確認",
       "routeStatus": "未確認",
       "candidateMpIds": [
         "518"
       ],
       "sourceUrls": [
-        "https://www.city.nakama.lg.jp/soshiki/8/1420.html"
+        "https://www.city.nakama.lg.jp/soshiki/8/1420.html",
+        "https://geoshape.ex.nii.ac.jp/city/resource/40215A1968.html"
       ],
       "note": "公式アクセスページには旧コミュニティバス名称の記載があり、のるーとなかまの現行MP根拠には転用しない。",
-      "sourceRecordId": null,
-      "sourceDate": null,
-      "basis": "not_acquired"
+      "sourceRecordId": "nii:40215A1968",
+      "sourceDate": "2026-12-19",
+      "basis": "NII GeoShape city hall representative, entrance unverified"
     },
     {
       "id": "jr_nakama",

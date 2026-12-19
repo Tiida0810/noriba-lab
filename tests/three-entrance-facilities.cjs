@@ -39,9 +39,9 @@ async function harness(options={}) {
   return {api,host,settings,calls,nodes,get:id=>document.getElementById(id),find};
 }
 
-test('public catalog distinguishes 20 facilities, 18 known positions and 213 MP records without editing them',()=>{
+test('public catalog distinguishes 20 facilities, 19 known positions and 213 MP records without editing them',()=>{
   const before=JSON.stringify(catalog);
-  assert.equal(catalog.facilities.length,20);assert.equal(catalog.facilities.filter(model.isPoint).length,18);
+  assert.equal(catalog.facilities.length,20);assert.equal(catalog.facilities.filter(model.isPoint).length,19);
   assert.equal(catalog.stops.length,213);assert.equal(catalog.stops.reduce((n,stop)=>n+stop.photos.length,0),427);
   for(const value of [{lat:null,lon:null},{lat:'33.8',lon:130.7},{lat:91,lon:130},{lat:33,lon:Infinity},{}])assert.equal(model.isPoint(value),false);
   assert.equal(model.isPoint({lat:0,lon:0}),true);assert.equal(JSON.stringify(catalog),before);
@@ -64,17 +64,25 @@ test('fit bounds ignore missing or withdrawn positions and remain finite for a s
 
 test('facility UI loads known counts without auto-selecting or moving the map',async()=>{
   const h=await harness();const state=h.api.getState();
-  assert.equal(state.loaded,true);assert.equal(state.facilityCount,20);assert.equal(state.locatedFacilityCount,18);assert.equal(state.stopCount,213);assert.equal(state.photoCount,427);
+  assert.equal(state.loaded,true);assert.equal(state.facilityCount,20);assert.equal(state.locatedFacilityCount,19);assert.equal(state.stopCount,213);assert.equal(state.photoCount,427);
   assert.equal(h.host.hidden,true);assert.equal(state.selectedFacilityId,'');assert.equal(h.calls.some(call=>call.kind==='fitBounds'),false);
   h.api.setActive(true);assert.equal(h.host.hidden,false);assert(h.find('data-nf-facility','nakama_city_hall'));
 });
 
 test('a facility with unknown coordinates retains its named MP photos without invented distance or map focus',async()=>{
   const h=await harness();h.api.setActive(true);
-  await h.find('data-nf-facility','nakama_city_hall').fire('click');
-  assert.equal(h.api.getState().selectedFacilityId,'nakama_city_hall');
+  await h.find('data-nf-facility','reganet_nakama').fire('click');
+  assert.equal(h.api.getState().selectedFacilityId,'reganet_nakama');
   assert.match(h.get('nf-selection').textContent,/位置確認待ち/);assert.match(h.get('nf-selection').textContent,/未算出/);
-  assert(h.find('data-nf-photo','518'));assert.equal(h.calls.some(call=>call.kind==='fitBounds'),false);
+  assert(h.find('data-nf-photo','521'));assert.equal(h.calls.some(call=>call.kind==='fitBounds'),false);
+});
+
+test('city hall now focuses its representative point without claiming an entrance',async()=>{
+  const h=await harness();h.api.setActive(true);
+  await h.find('data-nf-facility','nakama_city_hall').fire('click');
+  const text=h.get('nf-selection').textContent;
+  assert.match(text,/45 m/);assert.match(text,/入口・校門の位置は未確認/);
+  assert(h.find('data-nf-photo','518'));assert(h.calls.some(call=>call.kind==='fitBounds'));
 });
 
 test('known school selection moves the map and opens only its corresponding MP photo',async()=>{
