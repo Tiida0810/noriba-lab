@@ -305,7 +305,7 @@
       const child=frames.get(href)?.contentWindow,childApi=next.id==='D3-waiting'?child?.WaitingAreaUI:child?.FieldCaptureUI;
       if(childApi?.refreshCatalog)Promise.resolve(childApi.refreshCatalog({preserveDraft:true})).catch(error=>message('地点一覧を更新できませんでした：'+error.message,true));
     }
-    if(next.kind==='map'){api.publicWaitingMap.refresh();global.dispatchEvent(new Event('resize'));}
+    if(next.kind==='map'){api.publicWaitingMap.refresh();global.dispatchEvent(new Event('resize'));if(!isMobile()){const panel=doc.querySelector('#learning-map-slot .map-panel');if(panel)panel.scrollTop=0;}}
     if(next.focus)global.setTimeout(()=>{const node=doc.querySelector(next.focus);if(node){for(let parent=node.parentElement;parent&&parent!==$('workspace-viewport');parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;node.scrollIntoView({block:'start',behavior:'auto'});}},80);
     $('workspace-screen-title').focus({preventScroll:true});return {ok:true,task:id};
   }

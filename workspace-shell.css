@@ -482,3 +482,25 @@ body[data-nw-region-entry="true"] #nw-local-resume {display:none}
 #nw-classroom>[role=status],#nw-classroom>button{position:absolute;top:36%;left:50%;transform:translateX(-50%);background:white;border:1px solid #b2cadf;padding:13px;border-radius:10px}
 #nw-classroom>button{top:56%}
 body:has(#nw-classroom[open]){overflow:hidden!important}
+
+/* Laptop screens keep a usable map; supporting controls scroll below it. */
+@media screen and (min-width:901px) {
+  body[data-nw-active="true"][data-nw-map="true"] #workspace-viewport #learning-map-slot .map-panel {
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    scrollbar-gutter:stable;
+    scroll-padding-block:8px;
+  }
+  body[data-nw-active="true"][data-nw-map="true"] #workspace-viewport #learning-map-slot .map-panel > * {
+    flex-shrink:0;
+  }
+  body[data-nw-active="true"][data-nw-map="true"] #workspace-viewport #learning-map-slot .map-wrap {
+    flex:0 0 clamp(360px,60dvh,760px)!important;
+    min-height:360px!important;
+  }
+  body[data-nw-active="true"][data-nw-map="true"] .workspace-map-footer {
+    max-height:none;
+    overflow:visible;
+  }
+}
