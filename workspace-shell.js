@@ -30,7 +30,7 @@
   function showCourse(push=false){
     if(!classroom){
       classroom=make('dialog',{id:'nw-classroom','aria-label':'10年後の中間市を考える 全６回'});
-      const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.34.0'});
+      const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.36.4'});
       const status=make('div',{role:'status'},'授業の準備をしています。');
       const leave=make('button',{type:'button'},'入口に戻る');
       const leaveCourse=()=>frame.contentWindow?.endSchoolSession?.()!==false;

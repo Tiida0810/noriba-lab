@@ -20,6 +20,7 @@ async function makeLearningPDF(doc){
   };
   await document.fonts.ready;
   for(let i=0;i<6;i++){
+    if(i===0){pageImages.push(...await makeFirstLessonPages(doc));continue;}
     const started=doc.steps[i]>=0;
     paint(0,0,1240,1754,'white');paint(0,0,1240,18,'#1451b5');
     text('のりば設計室　／　わたしのまちの交通探究ノート',80,90,29,'#1853a8',true);
@@ -63,7 +64,7 @@ async function makeLearningPDF(doc){
     if(stream){emit('stream\n');emit(stream);emit('\nendstream\n')}emit('endobj\n');
   }
   emit('%PDF-1.4\n');obj(1,'/Type /Catalog /Pages 2 0 R');
-  obj(2,'/Type /Pages /Count 6 /Kids ['+pageImages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']');
+  obj(2,'/Type /Pages /Count '+pageImages.length+' /Kids ['+pageImages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']');
   pageImages.forEach((img,i)=>{
     const p=3+i*3;
     obj(p,'/Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img '+(p+1)+' 0 R >> >> /Contents '+(p+2)+' 0 R');

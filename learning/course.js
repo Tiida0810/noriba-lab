@@ -47,7 +47,7 @@ function inset(t,p,poster=false){
 
 
 const lessons=[
-['10年後のわたし','想像する','地図で見る','見分ける','問いを立てる'],
+['ふだんのお出かけ','思い出す','行きと帰り','もしも','立場を変える'],
 ['人口はどう変わる？','10年を比べる','年齢で見る','予想を試す','記録する'],
 ['近さと歩きやすさ','円で試す','道をたどる','高さを読む','考え直す'],
 ['地域ごとの変化','人数を見る','割合を見る','未来を比べる','聞いてみたいこと'],
@@ -76,7 +76,7 @@ pick=(i,title,sub,fn='choose',active=choice[n],id=letters[i])=>'<button class="p
 tog=(on,title,fn)=>'<button class="tog7" aria-pressed="'+on+'" onclick="'+fn+'">'+title+'</button>',
 row=a=>'<div class="row7">'+a+'</div>', pic=(i,k=0)=>'<img alt="乗り場'+mpids[i]+' '+places[i]+' 撮影時の様子" src="'+photos[i][k]+'">', photo=(i,k=0)=>'<div class="picbox">'+pic(i,k)+'<div class="caption7"><b>'+mpids[i]+'</b>'+places[i]+'</div></div>',
 field=(i,title=prompts[n-1][i],height=100,limit=74)=>'<label class="q7">'+title+'<textarea id="f'+i+'" placeholder="自分の言葉で書こう。" maxlength="'+limit+'" style="height:'+height+'px" oninput="notes[n-1]['+i+']=this.value;buttons()">'+esc(notes[n-1][i])+'</textarea></label>',
-inknote=(i,j)=>esc(notes[i-1][j]||'（まだ書いていません）'),bus='<div style="height:145px;overflow:hidden;margin-top:10px">'+scene+'</div>',
+inknote=(i,j)=>esc((i===1&&j===2?(firstLesson.idea||notes[0][2]):notes[i-1][j])||'（まだ書いていません）'),bus='<div style="height:145px;overflow:hidden;margin-top:10px">'+scene+'</div>',
 detail=(i,j)=>inset(i,ps[i][j]),credits='<span class="credit7">地理院タイルを加工・© OpenStreetMap contributors・国土数値情報 N03</span>';
 function choose(i){choice[n===3&&s===0?2:n]=i;draw()}
 function edit(k,i){if(k===1)mark=i;if(k===2)radius=i;if(k===3)policy=i;if(k===4)proof=i;if(k===5)picked=i;draw()}
@@ -106,12 +106,7 @@ function maps(t){
 
 
 
-function one(){
- if(s===0)return wrap('10年後の中間市で、だれとどこに行きたい？','今は2026年。学校の行事に遊びに来るとしたら、どこで乗り物を待つかな。','中間市　／　現地写真',cols(cols(photo(0),photo(1)),panel(flag('未来の自分を想像しよう')+'<div class="futureYear"><span>2026年<br>小学６年生</span>→<span>2036年<br>21〜22歳</span></div><p>通学、仕事、買い物、久しぶりの帰省。車を使わずに行くなら、どんな案内がほしい？</p><div class="spacer"></div>'+field(0,undefined,114)+tip('写真は今の手がかりだよ。自分の家の場所や名前は書かずに考えよう。'),'soft'),'1.53fr 1fr'));
- if(s===1)return wrap('地図だけでも、待つ場所がわかるかな？','番号を切りかえて、地図の点と写真の目印を結びつけよう。','中間市　／　登録位置',maps(1));
- if(s===2)return wrap('写真に写っていること？　それとも予想？','同じ乗り場を少し離れて見ると、気づくことは変わるかな。','観察と予想',cols(photo(0,1),panel(flag('641　中間南小学校')+'<h2>写真からたしかに言えるのはどっち？</h2>'+pick(0,'木やフェンスが写っている。')+pick(1,'初めて来た人も全員、すぐにわかる。')+tip(choice[1]===0?'写っているものは指で示せるね。ほかの人がどう感じるかは、どうやって確かめよう？':'「全員」と言えるかな。初めての人に聞かないとわからないことを分けよう。')+'<div class="spacer"></div>'+field(1,undefined,87)),'0.79fr 1.21fr'));
- return notesPage('2036年の自分から、今の中間市に質問しよう。','２人でメモを見せ合い、「だれの、どんな困りごと？」を１文にしよう。','<h2>同じ学校、ちがう目印</h2><div class="pics" style="height:235px">'+pic(0)+pic(1)+'</div>'+pair('次の時間に調べられること','市の人口はどう変わる？　どんな移動が必要かな？')+tip('地図で調べられることと、人に聞くことを分けよう。'))
-}
+function one(){return LessonOne.render(s)}
 let group=4,guess=-1;
 const groupNames=['市全体','0〜14歳','15〜64歳','65歳以上'];
 function setGroup(g){group=g;draw()}
@@ -123,7 +118,7 @@ function trend(){return '<div class="badge8">中間市の推計　2025年 37,969
 function two(){
  if(s===0)return wrap('中間市の人口は、10年間でどう変わる？','「推計（すいけい）」は、これまでのデータから先のことを予想した数字だよ。','中間市　／　人口',cols(panel(flag('中間市の人口')+'<h2>2025年と2035年の推計を比べよう。</h2>'+chart()+tip('2020年は国勢調査で数えた人数。その後の３本は、2020年をもとにした予想だよ。')+small('出典　中間市「統計なかま」令和５年版　将来推計人口')),panel(flag('10年後の自分は2036年')+'<h2>なぜ、2035年の数字を見るの？</h2><p>この表は５年おき。2036年に近い2035年と、その10年前の2025年を使うよ。</p>'+pair('計算してみよう','37,969人 − 32,979人 ＝ 何人？')+'<div class="spacer"></div>'+field(0,undefined,105)+tip('2036年に何人住んでいるかは、まだわからないよ。'),'soft'),'1.15fr 1fr'));
  if(s===1)return wrap('人数が減ると、割合も同じように減る？','年齢のボタンを選ぼう。右の割合は、その年の中間市の全人口をもとにしているよ。','２つの年の推計',cols(panel('<h2>年齢ごとに人数を比べよう。</h2>'+row([2,3,4].map(k=>tog(group===k,groupNames[k-1],'setGroup('+k+')')).join(''))+'<div style="height:15px"></div>'+chart(group)+'<div class="diff8">'+groupNames[group-1]+'は '+num(city[1][group]-city[3][group])+'人 減る見こみ</div>'+small('棒の長さは選んだ年齢の２年分で比べてね。')+tip('市全体では4,990人、約13％減る見こみだよ。自分は10年後、どの年齢に入るかな？')),panel(flag('中間市全体にしめる割合')+'<div class="futureYear">'+[city[1],city[3]].map(a=>'<span>'+a[0]+'年<br><strong>'+((a[group]/a[1])*100).toFixed(1)+'%</strong></span>').join('→')+'</div>'+small('その年の'+groupNames[group-1]+'の人数 ÷ 市全体の人数 × 100')+tip('65歳以上を選ぼう。人数の変わり方と、割合の変わり方に注目しよう。')+'<div class="spacer"></div>'+field(1,undefined,100),'soft'),'1.1fr 1fr'));
- if(s===2)return wrap('人口が減ったら、乗り場も減らしていい？','どの考えなら、今ある資料を使って説明できるかな。選んで理由を話し合おう。','事実と予想',cols(panel(flag('市の人口の推計')+trend()+'<h2>今、言えることを１つ選ぼう。</h2>'+['乗り場の利用者も必ず約13％減る。','人口は減る見こみ。利用者の数はまだわからない。','どの地域も同じ割合で人口が減る。'].map((t,i)=>pick(i,t,'','tryGuess',guess)).join('')+tip(['乗った人の記録は、この人口の表にあるかな？','そうだね。乗った人の記録や、住む人の声も必要だね。','中間市全体の数字で、学校や駅の近くの変化もわかるかな？'][guess]||'同じ人数でも、車を使える人が減ったらどうだろう？')),panel(flag('第１回の問い')+'<h2>'+inknote(1,2)+'</h2>'+pair('もしも、の話','車を運転するのをやめた人が増えたら、買い物や通院のしかたはどう変わるかな？')+'<div class="spacer"></div>'+field(2,undefined,125),'soft'),'1.2fr 1fr'));
+ if(s===2)return wrap('人口が減ったら、乗り場も減らしていい？','どの考えなら、今ある資料を使って説明できるかな。選んで理由を話し合おう。','事実と予想',cols(panel(flag('市の人口の推計')+trend()+'<h2>今、言えることを１つ選ぼう。</h2>'+['乗り場の利用者も必ず約13％減る。','人口は減る見こみ。利用者の数はまだわからない。','どの地域も同じ割合で人口が減る。'].map((t,i)=>pick(i,t,'','tryGuess',guess)).join('')+tip(['乗った人の記録は、この人口の表にあるかな？','そうだね。乗った人の記録や、住む人の声も必要だね。','中間市全体の数字で、学校や駅の近くの変化もわかるかな？'][guess]||'同じ人数でも、車を使える人が減ったらどうだろう？')),panel(flag('第１回で考えたこと')+'<h2>'+inknote(1,2)+'</h2>'+pair('もしも、の話','車を運転するのをやめた人が増えたら、買い物や通院のしかたはどう変わるかな？')+'<div class="spacer"></div>'+field(2,undefined,125),'soft'),'1.2fr 1fr'));
  return notesPage('予想と、これから確かめたいことを分けよう。','市全体の人数から、一人ひとりの暮らしについてどこまで言えるかな。','<h2>中間市の10年間の推計</h2>'+pair('市全体　2025年 → 2035年','37,969人 → 32,979人（4,990人減）')+pair('65歳以上の人数','14,650人 → 12,696人（1,954人減）')+pair('65歳以上の割合','38.6％ → 38.5％')+tip('次は、乗り場までの距離や坂を調べよう。近いだけで出かけやすいのかな？'))
 }
 function tryGuess(i){guess=i;draw()}
@@ -167,7 +162,7 @@ function evidence(){
  return '<div class="evid">'+pic(picked)+'<div>'+flag('写真 '+mpids[picked])+'<h2>'+places[picked]+'</h2>'+small('撮影時の様子。図の場所と写真の関係を説明しよう。')+'</div></div>'+(proof===4?localEvidence():proof===2?'<h2>中間市の人口の推計</h2>'+chart(1).replaceAll('class="yrline"','class="yrline" style="margin:10px 0"')+small('2025年から2035年に約13％減る見こみ。中間市「統計なかま」'):detail(proof,choice[proof]))
 }
 function six(){
- if(s===0)return wrap('どの資料を使って伝えよう？','第１回の問いに戻ろう。図を選んで、左下の番号で写真も切りかえよう。','提案の準備',cols(panel('<h2>最初に立てた問い</h2><p>'+inknote(1,2)+'</p>'+[2,3,4,5].map(i=>pick(i,'第'+i+'回　'+lessons[i-1][0],i===4?age[choice[4]].name+'　／　マスの推計':i===2?'市全体　／　2025年 → 2035年':ps[i][choice[i]].name+'　／　'+summary(i,ps[i][choice[i]]),'selectProof',proof,''+i)).join('')+'<div class="spacer"></div>'+row([0,1,2,3,4,5].map(i=>tog(picked===i,mpids[i],'edit(5,'+i+')').replace('class="tog7"','class="tog7" style="padding:3px 10px"')).join('')),'crowd compact7'),panel(evidence(),'result7'),'1fr 1.15fr','poster7'));
+ if(s===0)return wrap('どの資料を使って伝えよう？','第１回で考えたことに戻ろう。図を選んで、左下の番号で写真も切りかえよう。','提案の準備',cols(panel('<h2>第１回で考えたこと</h2><p>'+inknote(1,2)+'</p>'+[2,3,4,5].map(i=>pick(i,'第'+i+'回　'+lessons[i-1][0],i===4?age[choice[4]].name+'　／　マスの推計':i===2?'市全体　／　2025年 → 2035年':ps[i][choice[i]].name+'　／　'+summary(i,ps[i][choice[i]]),'selectProof',proof,''+i)).join('')+'<div class="spacer"></div>'+row([0,1,2,3,4,5].map(i=>tog(picked===i,mpids[i],'edit(5,'+i+')').replace('class="tog7"','class="tog7" style="padding:3px 10px"')).join('')),'crowd compact7'),panel(evidence(),'result7'),'1fr 1.15fr','poster7'));
  if(s===1)return wrap('2036年の中間市に、どんな提案をする？','2025年から2035年に4,990人減る推計を手がかりに、どんな移動を守りたいか書こう。','下書き',cols(panel(evidence(),'result7'),panel(field(0,undefined,93,56)+field(1,undefined,110,72)+field(2,undefined,93,58)),'1fr 1.12fr','poster7'));
  if(s===2)return wrap('友達の質問で、提案をもう一度考えよう。','交代で説明し、聞く人は「ほかの見方はある？」と質問しよう。','２人で見直す',cols(panel(trend()+'<h2>わたしの下書き</h2>'+pair('提案',inknote(6,0))+pair('理由',inknote(6,1))+pair('次に確かめること',inknote(6,2)),'soft'),panel(flag('名前は書かないよ')+field(3,'友達からどんな質問があった？',106,52)+field(4,'何を付け加える？　変えないなら理由は？',130,58)+tip('「もどる」で下書きも直せるよ。最後に、付け加えたことをみんなに伝えよう。'))));
  return wrap('2036年の中間市へ、わたしの提案','写真と図を指しながら、考えが変わったところを話そう。','発表シート　／　６年生',cols(panel(evidence(),'result7'),panel(trend()+pair('１　だれのために、何をしたい？',inknote(6,0))+pair('２　写真と数字から考えた理由',inknote(6,1))+pair('３　次にどう確かめる？',inknote(6,2))+pair('４　質問を受けて考えたこと',inknote(6,4))+small('中間市の登録位置と調査写真を使った授業案。'+['','','将来の人数は予想です。','道路と標高による試算。実際の経路は未確認です。','約500mのマスの将来推計です。','国勢調査2020年。仮の２地点による試算です。'][proof])),'1fr 1.12fr','poster7'))
@@ -175,7 +170,7 @@ function six(){
 function selectProof(i){proof=i;picked=i===2?0:i===4?[4,2,3][choice[4]]:0;draw()}
 function buttons(){
  $('back').hidden=!(s||n>1);let last=n===6&&s===3;
- $('next').disabled=n===6&&((s===1&&notes[5].slice(0,3).some(v=>!v.trim()))||(s===2&&!notes[5][4].trim()));
+ $('next').disabled=(n===1&&!LessonOne.canContinue(s))||n===6&&((s===1&&notes[5].slice(0,3).some(v=>!v.trim()))||(s===2&&!notes[5][4].trim()));
  $('next').innerHTML=last?'発表シートを印刷':(s===3?'第'+(n+1)+'回へ':lessons[n-1][s+2])+arrow;
  q('.print7').hidden=last;
  Notebook.update();
@@ -183,7 +178,7 @@ function buttons(){
 function draw(){
  const pos=document.querySelector('.mapWin')?.scrollLeft;
  $('steps').innerHTML=lessons[n-1].slice(1).map((t,i)=>'<span class="step '+(i===s?'on':i<s?'done':'')+'"><b>'+(i<s?'✓':i+1)+'</b>'+t+'</span>').join('<span class="divider"></span>');
- $('lesson').value=n;$('stage').innerHTML=[one,two,three,four,five,six][n-1]();buttons();const win=document.querySelector('.mapWin');if(win)win.scrollLeft=pos??(win.scrollWidth-win.clientWidth)/2;
+ $('lesson').value=n;$('stage').innerHTML=[one,two,three,four,five,six][n-1]();LessonOne.bind();buttons();const win=document.querySelector('.mapWin');if(win)win.scrollLeft=pos??(win.scrollWidth-win.clientWidth)/2;
 }
 $('lesson').innerHTML=lessons.map((l,i)=>'<option value="'+(i+1)+'">第'+(i+1)+'回　'+l[0]+'</option>').join('');
 $('lesson').onchange=()=>{n=+$('lesson').value;s=0;scale=1;draw();topOfPage()};

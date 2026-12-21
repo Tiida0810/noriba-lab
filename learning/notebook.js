@@ -2,7 +2,7 @@
 const Notebook=(()=>{
   const keyName='noriba:learning:2036:v1',state=Grade6State,root=$('book'),host=$('app');
   let active=false,steps=[],reached=[],secret=null,salt='',prior=null,last='',pending=0,error='',busy=false,seq=0,saves=Promise.resolve();
-  const snapshot=()=>({ ...state.initial(),n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,steps,reached });
+  const snapshot=()=>({ ...state.initial(),n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached });
   const serialize=()=>JSON.stringify(snapshot());
   const changed=()=>active&&serialize()!==last;
   const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -43,7 +43,7 @@ const Notebook=(()=>{
     }).catch(()=>{error='自動保存できません。学習ファイルに保存してください。'}).finally(()=>{pending--;signal()});
   }
   function open(doc,local=false){
-    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,steps,reached}=doc);
+    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=doc);
     active=true;error='';ex=false;
     if(!local){secret=null;salt='';prior=null}
     last=doc.steps.some(v=>v>=0)?serialize():'';
@@ -56,7 +56,7 @@ const Notebook=(()=>{
   }
   function clear(){
     active=false;seq++;secret=null;prior=null;last='';salt='';error='';
-    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,steps,reached}=state.initial());
+    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=state.initial());
     $('stage').replaceChildren();$('steps').replaceChildren();$('lesson').value=1;
   }
   const icons=['<path d="M6 2h9l4 4v5M14 2v5h5M5 2H3v20h8M7 10h5M7 14h3M13 18l7-7 2 2-7 7-3 1z"/>','<path d="M3 6v6h6M3 12a9 9 0 1 1 2 6M12 7v5l4 2"/>'];
@@ -73,7 +73,7 @@ const Notebook=(()=>{
     clear();
     show('10年後の中間市を考えよう',
       '<p>地図や写真を見ながら、だれもが出かけやすいまちを考える授業です。</p><div class="gridBook">'+
-      '<div class="tile">'+icon(0)+'<h2>新しいノート</h2><p>第１回「10年後のわたし」から始めます。前のノートは上書きしません。</p>'+btn('firstBook','最初から始める　→','mainBtn')+'</div>'+
+      '<div class="tile">'+icon(0)+'<h2>新しいノート</h2><p>第１回「ふだんのお出かけ」から始めます。前のノートは上書きしません。</p>'+btn('firstBook','最初から始める　→','mainBtn')+'</div>'+
       '<div class="tile">'+icon(1)+'<h2>前のノート</h2><p>学習ファイルか、自分の端末に保存したノートを開きます。前の授業も見直せます。</p>'+btn('continueBook','続きから始める　→','mainBtn')+'</div></div>'+
       '<div class="notice"><b>みんなで使う端末では</b>　「学習ファイル」を自分の保存場所に入れて、次の授業で開こう。名前や住所は書かないでね。</div>');
     bind('firstBook',()=>methods(false));bind('continueBook',()=>methods(true));
