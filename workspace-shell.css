@@ -504,3 +504,10 @@ body:has(#nw-classroom[open]){overflow:hidden!important}
     overflow:visible;
   }
 }
+
+/* The current manual is available before choosing a work area. */
+#nw-home .nh-manual-link{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #087b70;border-radius:6px;color:#065c53;background:#effaf6;font:700 14px/1.5 "Yu Gothic UI",Meiryo,sans-serif;text-decoration:none;white-space:nowrap}
+#nw-home .nh-manual-link:hover{background:#d9f1e8}
+#nw-home .nh-manual-link:focus-visible{outline:3px solid #285b87;outline-offset:3px}
+@media(max-width:1000px){#nw-home nav{gap:12px}#nw-home .nh-manual-link{font-size:13px;padding:7px 9px}}
+@media(max-width:600px){#nw-home header .nh-inner{height:auto;min-height:58px;flex-wrap:wrap;gap:5px;padding-block:8px}#nw-home nav{width:100%;justify-content:flex-end;gap:16px}}

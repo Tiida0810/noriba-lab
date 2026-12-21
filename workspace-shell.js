@@ -67,7 +67,7 @@
     const home=make('div',{id:'nw-home'});
     // Static markup only. Session data and file input stay on the existing DOM path.
     home.innerHTML=`<header><div class="nh-inner"><div class="nh-brand"><svg aria-hidden="true" viewBox="0 0 44 46"><path fill="#007d71" d="M22 45C18 41 3 30 3 19a19 19 0 0 1 38 0c0 11-15 22-19 26"/><rect x="11" y="8" width="22" height="22" rx="5" fill="#fff"/><rect x="14" y="13" width="16" height="9" rx="2" fill="#007d71"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M15 29v2m14-2v2"/><path stroke="#007d71" stroke-width="1.6" stroke-linecap="round" d="M19 10.7h6"/><g fill="#f2a614"><circle cx="16" cy="26" r="2"/><circle cx="28" cy="26" r="2"/></g></svg>のりば設計室</div>
-<nav aria-label="入口の設定と使い方"><div class="nh-switch"><span>文字の大きさ</span><button type="button" aria-pressed="true" data-size="0">標準</button><button type="button" aria-pressed="false" data-size="1">大</button></div><button type="button" data-info="help"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3c-1 1-2 1-2 2.7m0 3v.1"/></svg>使い方</button></nav></div></header>
+<nav aria-label="入口の設定と使い方"><div class="nh-switch"><span>文字の大きさ</span><button type="button" aria-pressed="true" data-size="0">標準</button><button type="button" aria-pressed="false" data-size="1">大</button></div><a class="nh-manual-link" href="./docs/manual/" target="_blank" rel="noopener" aria-label="操作マニュアルを別タブで開く">操作マニュアル ↗</a><button type="button" data-info="help"><svg class="nh-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3c-1 1-2 1-2 2.7m0 3v.1"/></svg>使い方</button></nav></div></header>
 <div class="nh-content"><section class="nh-hero">
 <svg aria-hidden="true" class="nh-map" viewBox="0 0 700 400" preserveAspectRatio="none" fill="none" stroke="white" stroke-width="4"><path d="M280-20L470 450M380-20L540 400M-20 255L595 26M130 428L580 174M570 0L0 379M20 345L639 216M98 0L388 400M369 0L60 415M0 83L601 110M82 0L441 379M430-30L574 318M180-20L162 176L323 400M0 161L672 141M300 0L609 385"/><path stroke-width="13" d="M305 430L391 290L435 185L402 0M5 234L276 270L575 169M238-20L262 122L161 432"/></svg>
 <svg aria-hidden="true" class="nh-routes" viewBox="0 0 240 400" preserveAspectRatio="none" fill="none"><path d="M78 -12V60Q78 78 96 78H148Q169 78 169 100V215Q169 235 149 235H126Q104 235 104 257V312Q104 333 125 333H215" stroke="#87cfc1" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 9"/><g fill="#fff" stroke="#61bba9" stroke-width="4"><circle cx="78" cy="39" r="7"/><circle cx="169" cy="165" r="7"/><circle cx="104" cy="294" r="7"/></g></svg>
@@ -116,7 +116,7 @@
     for(const button of all('[data-info]',home))button.onclick=()=>{
       dialog.querySelector('h2').textContent=button.textContent.trim();
       dialog.querySelector('p').textContent=details[button.dataset.info];
-      dialog.querySelector('a').hidden=button.dataset.info!=='source';
+      const infoLink=dialog.querySelector('a');infoLink.hidden=!['source','help'].includes(button.dataset.info);infoLink.href=button.dataset.info==='help'?'./docs/manual/':'./SOURCE_NOTICES.html';infoLink.textContent=button.dataset.info==='help'?'操作マニュアルを開く ↗':'各資料の出典・利用条件を開く ↗';
       dialog.showModal();
     };
     dialog.querySelector('button').onclick=()=>dialog.close();

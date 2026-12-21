@@ -449,3 +449,6 @@ __pycache__/
 !public-data/photos/428-02.jpg
 !public-data/photos/429.jpg
 !public-data/photos/429-02.jpg
+
+# Reviewed application screenshots for the public manual.
+!docs/manual/images/*.jpg
