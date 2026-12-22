@@ -1,8 +1,9 @@
 'use strict';
 const Notebook=(()=>{
-  const keyName='noriba:learning:2036:v1',state=Grade6State,root=$('book'),host=$('app');
+  const modern=typeof WorkshopState!=='undefined';
+  const keyName=modern?'noriba:learning:2036:v3':'noriba:learning:2036:v1',state=modern?WorkshopState:Grade6State,root=$('book'),host=$('app');
   let active=false,steps=[],reached=[],secret=null,salt='',prior=null,last='',pending=0,error='',busy=false,seq=0,saves=Promise.resolve();
-  const snapshot=()=>({ ...state.initial(),n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached });
+  const snapshot=()=>modern?{...state.initial(),n,s,firstLesson,steps,reached,answers,route,region}:({ ...state.initial(),n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached });
   const serialize=()=>JSON.stringify(snapshot());
   const changed=()=>active&&serialize()!==last;
   const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -21,13 +22,13 @@ const Notebook=(()=>{
   }
   function signal(){
     if(!active)return;
-    $('where').textContent=(n===6&&$('next').disabled?'書き終わると進めます。 ':'')+status();
+    $('where').textContent=modern?status():(n===6&&$('next').disabled?'書き終わると進めます。 ':'')+status();
     $('where').classList.toggle('warn',!!error);
     if($('saveState'))$('saveState').textContent=status();
   }
   function update(){
     if(!active)return;
-    steps[n-1]=s;if(s===3)reached[n-1]=true;
+    steps[n-1]=s;if(s===lessons[n-1].length-2)reached[n-1]=true;
     const text=serialize();
     if(!secret||error||(!pending&&text===last)){signal();return}
     const token=++seq;
@@ -43,7 +44,8 @@ const Notebook=(()=>{
     }).catch(()=>{error='自動保存できません。学習ファイルに保存してください。'}).finally(()=>{pending--;signal()});
   }
   function open(doc,local=false){
-    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=doc);
+    if(modern)({n,s,firstLesson,steps,reached,answers,route,region}=doc);
+    else ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=doc);
     active=true;error='';ex=false;
     if(!local){secret=null;salt='';prior=null}
     last=doc.steps.some(v=>v>=0)?serialize():'';
@@ -56,7 +58,8 @@ const Notebook=(()=>{
   }
   function clear(){
     active=false;seq++;secret=null;prior=null;last='';salt='';error='';
-    ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=state.initial());
+    if(modern){closeReview();({n,s,firstLesson,steps,reached,answers,route,region}=state.initial())}
+    else ({n,s,scale,radius,mark,choice,notes,picked,proof,policy,group,guess,firstLesson,steps,reached}=state.initial());
     $('stage').replaceChildren();$('steps').replaceChildren();$('lesson').value=1;
   }
   const icons=['<path d="M6 2h9l4 4v5M14 2v5h5M5 2H3v20h8M7 10h5M7 14h3M13 18l7-7 2 2-7 7-3 1z"/>','<path d="M3 6v6h6M3 12a9 9 0 1 1 2 6M12 7v5l4 2"/>'];
@@ -64,6 +67,7 @@ const Notebook=(()=>{
   const btn=(id,label,cl='')=>'<button type="button" id="'+id+'" class="'+cl+'">'+label+'</button>';
   const bind=(id,f)=>{if($(id))$(id).onclick=f};
   function show(title,html){
+    if(modern){closeReview();$('sceneCSS').textContent=''}
     host.hidden=true;root.hidden=false;document.body.classList.add('inBook');document.body.style.overflow='auto';
     root.innerHTML='<div class="top">'+btn('homeBook','← 入口')+host.querySelector('.logo').outerHTML+(embedded?btn('exploreBook','自由研究'):'')+'</div><div class="wrapBook"><div class="meta">小学６年生　／　地域の交通を学ぶ　全６回</div><h1 tabindex="-1">'+title+'</h1>'+html+'<p class="message" id="msgBook" role="alert"></p></div>';
     bind('homeBook',()=>$('exit').click());bind('exploreBook',()=>$('explore').click());
@@ -76,6 +80,11 @@ const Notebook=(()=>{
       '<div class="tile">'+icon(0)+'<h2>新しいノート</h2><p>第１回「ふだんのお出かけ」から始めます。前のノートは上書きしません。</p>'+btn('firstBook','最初から始める　→','mainBtn')+'</div>'+
       '<div class="tile">'+icon(1)+'<h2>前のノート</h2><p>学習ファイルか、自分の端末に保存したノートを開きます。前の授業も見直せます。</p>'+btn('continueBook','続きから始める　→','mainBtn')+'</div></div>'+
       '<div class="notice"><b>みんなで使う端末では</b>　「学習ファイル」を自分の保存場所に入れて、次の授業で開こう。名前や住所は書かないでね。</div>');
+    if(modern)root.querySelector('.meta').textContent+='・全26画面';
+    const links=document.createElement('p');
+    links.className='courseLinks';
+    links.innerHTML=modern?'<a href="teacher.html" target="_blank" rel="noopener">教師用の授業案と評価基準</a>　<a href="sources.html" target="_blank" rel="noopener">資料と出典</a>　<a href="legacy.html" target="_blank" rel="noopener">旧版のノートを開く</a>':'旧版の授業です。　<a href="./index.html">新しい全26画面の授業へ</a>';
+    $('msgBook').before(links);
     bind('firstBook',()=>methods(false));bind('continueBook',()=>methods(true));
   }
   function methods(resuming){
@@ -86,12 +95,13 @@ const Notebook=(()=>{
       (resuming?'<input type="file" accept=".json,application/json" id="loadBook" hidden>'+btn('readBook','学習ファイルを開く','mainBtn'):btn('sharedBook','自動保存なしで始める','mainBtn'))+'</div>'+
       '<div class="tile">'+icon(1)+'<h2>自分専用の端末</h2><p>このブラウザーに自動保存します。次回は同じ端末・ブラウザーと合言葉が必要です。</p>'+
       (local?btn('privateBook',resuming?'合言葉で開く':'合言葉を決めて始める','mainBtn'):'<p class="notice">'+(!available?'この環境では自動保存を使えません。':resuming?'このブラウザーに保存したノートはありません。':'保存済みのノートがあります。前のノートを開き、ファイルに保存してから端末の記録を消すと、新しく自動保存できます。')+'</p>')+'</div></div>'+btn('bookBack','← もどる'));
+    if(modern&&resuming)$('msgBook').insertAdjacentHTML('beforebegin','<p>以前の授業のファイル・自動保存は <a href="legacy.html" target="_blank" rel="noopener">旧版のノート</a> から開けます。</p>');
     bind('bookBack',landing);bind('privateBook',()=>unlock(resuming));bind('sharedBook',()=>open(state.initial()));
     bind('readBook',()=>$('loadBook').click());
     if($('loadBook'))$('loadBook').onchange=async e=>{
       const f=e.target.files[0];e.target.value='';if(!f||busy)return;
       busy=true;
-      try{if(f.size>32768)throw Error('size');open(state.parse(await f.text()))}
+      try{if(f.size>(modern?131072:32768))throw Error('size');open(state.parse(await f.text()))}
       catch{if($('msgBook'))$('msgBook').textContent='このファイルは開けません。のりば設計室の学習ファイル（.json）を選んでください。'}
       finally{busy=false}
     };
@@ -122,7 +132,7 @@ const Notebook=(()=>{
   function progress(){
     const doc=snapshot(),states=lessons.map((_,i)=>state.status(doc,i)),count=states.filter(a=>a==='完了').length;
     show('わたしの学習ノート',
-      '<p>全６回のうち '+count+' 回が完了　／　最後の画面で必要な欄が埋まると「完了」になります。</p><progress max="6" value="'+count+'"></progress>'+
+      '<p>全６回のうち '+count+' 回が完了　／　最後の画面まで進み、必要な欄が埋まると「完了」になります。</p><progress max="6" value="'+count+'"></progress>'+
       '<div class="progressGrid">'+lessons.map((l,i)=>'<button id="chapter'+i+'" class="'+(n===i+1?'current':'')+'"><span class="'+(states[i]==='完了'?'done':states[i]==='未開始'?'':'started')+'">'+states[i]+'</span>第'+(i+1)+'回<strong>'+l[0]+'</strong></button>').join('')+'</div>'+
       '<div class="actions">'+btn('resumeBook','第'+n+'回「'+lessons[n-1][s+1]+'」から再開　→','mainBtn')+btn('saveBook','学習ファイルを保存','teal')+btn('pdfBook','全６回のノートをPDF保存')+'</div>'+
       '<p id="saveState" role="status"></p><p>次の授業では <b>学習ファイル（.json）</b> で続けられます。PDFは読むための記録です。ファイルには答えが入るので、自分だけが開く場所に保存しましょう。</p>'+

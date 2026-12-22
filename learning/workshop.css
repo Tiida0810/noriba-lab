@@ -1,0 +1,95 @@
+#stage{overflow:auto}
+#steps .step{border:0;white-space:normal;cursor:pointer}
+#steps .step.on{color:white;background:#154fae}
+#steps .step.on b{background:white;color:#154fae}
+#steps .step:hover:not(.on){background:#ddedff}
+#steps .step:focus-visible,#stage button:focus-visible,[data-zoom]:focus-visible{outline:3px solid #cd6610;outline-offset:1px}
+#review,#reviewDialog button{background:#e7f1ff;color:#103f84;padding:10px 14px;font-weight:bold;border:1px solid #a7c3e7;border-radius:11px}
+#review{font-size:16px}
+#reviewDialog{width:min(860px,95vw);max-height:88dvh;border:1px solid #c7d8ee;border-radius:18px;color:#173458;padding:0 22px 22px;overscroll-behavior:contain}
+#reviewDialog::backdrop{background:#112846a8}
+.dialogTop{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 0;background:white}
+#reviewDialog summary{font-size:19px;font-weight:bold;cursor:pointer;background:#edf4fd;padding:10px 14px;margin:10px 0}
+#reviewDialog h3{font-size:18px;color:#184f9a}
+#reviewDialog h3 button{font-size:14px;padding:6px 12px}
+dt{font-weight:bold}dd{margin:3px 0 16px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#reviewDialog textarea{font:18px/1.6 Meiryo,sans-serif;display:block;width:100%;height:200px;padding:12px;border:1px solid #6285a9;border-radius:12px;margin:15px 0}
+.zoomView{display:block;max-width:100%;margin:auto}
+#stage a,.courseLinks a,#reviewDialog a{color:#134f9d;text-underline-offset:3px}
+[data-zoom]{cursor:zoom-in}
+#stage .paper21 p{overflow-wrap:anywhere;max-height:78px;overflow:auto}
+#stage textarea{resize:vertical;overflow:auto}
+#stage .option43:has(:checked){background:#e2f2ff;outline:2px solid #1760ac}
+#printSheet{display:none}
+@media screen and (min-width:981px) and (min-height:556px){
+ #app header{padding:0 24px;gap:10px}
+ #steps .step{padding:0 7px;font-size:15px}
+ #app:has(#explore:not([hidden])) header .logo{display:none}
+ #app footer{gap:12px}
+ #stage .multiA .panel.soft{padding:16px 20px}
+ #stage .pic4{overflow:hidden}
+}
+@media screen and (max-width:980px),screen and (max-height:555px){
+ #app header #steps{min-width:0}
+ #stage{overflow:visible}
+ #stage>div:is([class^=screen],.inquiry,.group53,.t21),#stage .final21,#stage .photos31{height:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+ #stage>div:is([class^=screen],.inquiry,.group53,.t21)>section{height:auto;min-width:0;padding:14px;overflow-wrap:anywhere;gap:12px}
+ #stage :is([class^=screen],.inquiry,.group53,.t21) br{display:none}
+ #stage :is([class^=screen],.inquiry,.group53,.t21) h2{font-size:19px}
+ #stage :is([class^=screen],.inquiry,.group53,.t21) label{font-size:17px}
+ #stage :is([class^=screen],.inquiry,.group53,.t21) textarea{height:115px;min-height:105px;font-size:17px}
+ #stage .table21{display:block}
+ #stage .t21 .r21{display:block;padding:7px 0}
+ #stage .t21 .r21>div{padding:6px 10px;text-align:left;justify-content:flex-start;border:0;font-size:16px}
+ #stage .t21 .heading21{display:none}
+ #stage .r21 div:nth-child(2)::before{content:'乗る場所　';color:#1451a3}
+ #stage .r21 div:nth-child(3)::before{content:'乗る前に確認　';font-weight:bold;color:#1451a3}
+ #stage :is(.photo23,.photo31) img{height:auto;max-height:420px;width:100%;object-fit:contain}
+ #stage .photo31 :is(h2,p),#stage .caption23{height:auto;min-height:48px}
+ #stage :is(.mapcanvas22,.map32,.chart33,.chart41,.chart42,.map52,.chart51){height:auto;overflow:auto;max-width:100%}
+ #stage :is(.mapcanvas22,.map32,.chart33,.chart41,.chart42,.map52,.chart51) svg{height:auto;width:100%;min-width:480px}
+ #stage :is(.mapcanvas22,.map32) svg{min-width:610px}
+ #stage :is(.credit7,.credit32){position:static;font-size:12px;white-space:normal}
+ #stage :is(.maphead22,.legend22,.target22,.legend42,.stepsmall){flex-wrap:wrap;gap:6px;height:auto}
+ #stage .row33{grid-template-columns:1.35fr .9fr 1.15fr;gap:4px;font-size:14px;padding:7px 3px;white-space:normal}
+ #stage :is(.screen41,.screen42,.screen43,.screen52) :is(td,th,button){font-size:14px;padding:6px 2px;white-space:normal;word-break:normal}
+ #stage .screen52 table{table-layout:fixed;width:100%}
+ #stage .screen52 th:first-child{width:42%}
+ #stage .inquiry img{max-width:23vw}
+ #app footer button{font-size:14px;padding:9px;white-space:normal}
+ #stage .oralPrompt{padding:11px}
+}
+@media print{
+ body:has(#printSheet){height:auto!important;overflow:visible!important;background:white}
+ body:has(#printSheet)>:not(#printSheet){display:none!important}
+ #printSheet{display:block;width:100%;font:12pt/1.55 Meiryo,sans-serif}
+ #printSheet>div,#printSheet section,#printSheet .cols,#printSheet .final21{height:auto!important;display:block;overflow:visible!important}
+ #printSheet :is(button,select){visibility:visible!important}
+ #printSheet .intro .pill,#printSheet .tripgrid,#printSheet .multiA{display:none}
+ #printSheet :is(img,svg){max-width:100%;object-fit:contain}
+ #printSheet h1{font-size:18pt}
+ #printSheet h3{font-size:13pt;margin:12px 0 4px;color:#154a91}
+ #printSheet dl{margin:0}
+ #printSheet dd{margin:2px 0 8px 12px}
+ #printSheet{font-size:11pt}
+ #printSheet h3,#printSheet dt{break-after:avoid}
+ #printSheet dd{break-inside:avoid}
+}
+#stage .t21 .paper21{overflow:auto}
+#stage :is(.mapcanvas22,.map32,.chart33,.chart41,.chart42,.map52,.chart51){scrollbar-color:#6791c5 #e2ecf8}
+@media screen and (max-width:980px),screen and (max-height:555px){
+ #stage .phases{flex-wrap:wrap}
+ #stage label{line-break:anywhere}
+ #stage>div[class^=screen] label,#stage .group53 label{white-space:normal;overflow-wrap:anywhere}
+ #stage .intro h1{font-size:23px}
+ #stage .swipe{display:block;font-size:13px;color:#164c91;margin-top:4px}
+}
+.swipe{display:none}
+@media print{
+ #printSheet .swipe{display:none}
+ #printSheet .t21 .table21{display:block}
+ #printSheet .t21 .r21{break-inside:avoid}
+ #printSheet .t21 .r21>div{flex-wrap:wrap}
+ #printSheet div[class^=screen] section,#printSheet .inquiry section,#printSheet .group53 section{margin-bottom:12px}
+ #printSheet .chart33,#printSheet .map32,#printSheet .mapcanvas22,#printSheet .chart41,#printSheet .chart42{break-inside:avoid}
+}
