@@ -43,7 +43,7 @@
     if(name==='fileImport')files(['fr-import','fr-template']);
     if(name==='provided')reveal(id('provided-field-import'));
     if(name==='capture')reveal(one('.fr-capture-import'));
-    if(name==='sync'){reveal(one('.fr-plan-sync'));reveal(id('fsi-plan-section'));}
+    if(name==='sync'){reveal(one('.fr-plan-sync'));reveal(id('fsi-plan-section'));reveal(closest('fsi-city','.fsi-grid'));reveal(id('fsi-status'));}
     if(name==='html')revealSelector('.fr-map-export');
     if(name==='photo'){files(['fr-guide']);reveal(id('ef-export-guide'));}
     if(name==='schematic'){reveal(id('fr-schematic-settings'));extensionDetails('ef-schematic-use');}

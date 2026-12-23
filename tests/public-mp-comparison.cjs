@@ -15,10 +15,10 @@ function implementation(name) {
 function beforeWork() {
   return {format:'mp-planning-scenarios',schemaVersion:13,municipalityKey:'nakama',datasetSignature:'fixture',evaluationSourceRevision:'fixture',populationClassificationId:'fixture',recordKinds:['learning','decision'],selectedScenario:2,scenarios:['A','B','C'].map(id=>({id,label:'仮配置',activeStopIds:['NZ001','NZ002'],customStops:[]})),parameters:{uphillWeight:10},commonLandmarks:[],transitReferenceLayer:{},transitQuery:{},transitDraft:{fields:{}},evaluationMode:'mp',accessPolicy:{coverage:'declared_complete',coverageFingerprint:'old'},accessModes:['drt'],accessDraft:null,accessPolicyPending:false,viewPreferences:{populationClassificationId:'fixture'},learningRecord:{old:'learning'},decisionNote:{old:'decision'},countPlanning:{old:'counts'},expansionWork:{workflow:{history:['old']},map:{preserve:true}},pilotWork:{preserve:true}};
 }
-function restoreHarness() {
+function restoreHarness({allowProjection=false}={}) {
   let projections = 0;
   const m = {key:'nakama',stops:[{id:'NZ001'},{id:'NZ002'}]};
-  const context = {window:{MPFieldRegistry:{normalizeRecord:r=>({...r,key:JSON.stringify([r.municipality,r.service,r.mpId])})},PopulationMesh:{getProfile:id=>({id})}},municipalities:[m],letters:['A','B','C'],labels:['A','B','C'],clone:copy,validCoord:guide.point,placementBounds:()=>[130,33,131,34],unknownChecks:()=>({}),signature:()=> 'fixture',comparisonSourceRevision:()=> 'fixture',facilitySourceRevision:()=> 'fixture',equalSignature:(a,b)=>JSON.stringify(a)===JSON.stringify(b),stops:m=>m.stops,stopId:s=>s.id,lon:p=>p.lon,lat:p=>p.lat,normalizeLandmarks:copy,validateStoredParameters:copy,normalizeTransit:copy,validateTransitQuery:copy,normalizeTransitDraft:copy,validateAccessPolicy:copy,validateViewPreferences:copy,normalizeAccessDraft:copy,normalizeLearning:copy,normalizePilotWork:copy,normalizeExpansionWork:copy,validateDecisionNote:copy,normalizeCountPlanning:copy,placedInput:()=>{projections++;throw Error('Unexpected coordinate projection');}};
+  const context = {window:{MPFieldRegistry:{normalizeRecord:r=>({...r,key:JSON.stringify([r.municipality,r.service,r.mpId])})},PopulationMesh:{getProfile:id=>({id})}},municipalities:[m],letters:['A','B','C'],labels:['A','B','C'],clone:copy,validCoord:guide.point,placementBounds:()=>[130,33,131,34],unknownChecks:()=>({}),signature:()=> 'fixture',comparisonSourceRevision:()=> 'fixture',facilitySourceRevision:()=> 'fixture',equalSignature:(a,b)=>JSON.stringify(a)===JSON.stringify(b),stops:m=>m.stops,stopId:s=>s.id,lon:p=>p.lon,lat:p=>p.lat,normalizeLandmarks:copy,validateStoredParameters:copy,normalizeTransit:copy,validateTransitQuery:copy,normalizeTransitDraft:copy,validateAccessPolicy:copy,validateViewPreferences:copy,normalizeAccessDraft:copy,normalizeLearning:copy,normalizePilotWork:copy,normalizeExpansionWork:copy,validateDecisionNote:copy,normalizeCountPlanning:copy,placedInput:(m,p,id)=>{projections++;if(!allowProjection)throw Error('Unexpected coordinate projection');return {...p,id};}};
   for (const name of ['fieldRegistryHash','fieldRegistryCandidate','restoreFieldRegistryCandidate','validateImported']) vm.runInNewContext(implementation(name),context);
   return {restore:d=>context.validateImported(d),projections:()=>projections};
 }
@@ -88,7 +88,7 @@ test('guarded work replacement blocks pending/fixed/stale state and preserves sa
 test('all inline application scripts remain syntactically valid',()=>{
   let checked=0;
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc\s*=|\btype\s*=/.test(match[1])&&match[2].trim()){new vm.Script(match[2]);checked++;}
-  assert(checked>=10);assert(html.includes("version:'8.36.3'"));assert(html.includes('公開版8.36.3'));
+  assert(checked>=10);assert(html.includes("version:'8.37.1'"));assert(html.includes('公開版8.37.1'));
   assert(html.includes('./landmark-guide.js?v=8.36.0'),'updated landmark APIs must bypass the old cached script');
 });
 
@@ -139,4 +139,31 @@ test('map credit does not override imported/other municipality sources or repeat
   h.draw();h.draw();assert.equal(writes,1);
   h.m.key='other';h.credit.innerHTML='別自治体の出典';h.draw();assert.equal(h.credit.innerHTML,'別自治体の出典');assert.equal(writes,2);
   h.m.key='nakama';delete h.m.countPlanningProfile;h.draw();assert.equal(h.credit.innerHTML,'別自治体の出典');
+});
+
+test('automatic candidate source mesh and generation gain survive imports; old optional fields stay optional',()=>{
+  const work=guide.comparisonWork(beforeWork(),bundle),candidate={id:'test-auto-evidence',name:'Automatic example',lat:33.81,lon:130.70,originalCoordinate:{lat:33.81,lon:130.70},source:'calculated_heuristic_candidate',sourceMeshId:'census:250:5030558631',estimatedGain:35,active:true};
+  work.scenarios[0].customStops.push(candidate);
+  const h=restoreHarness({allowProjection:true}),restored=h.restore(copy(work));
+  assert.equal(restored.scenarios[0].customStops.at(-1).sourceMeshId,candidate.sourceMeshId);
+  assert.equal(restored.scenarios[0].customStops.at(-1).estimatedGain,35);
+  for(const field of ['sourceMeshId','estimatedGain'])delete candidate[field];
+  const legacy=h.restore(copy(work)).scenarios[0].customStops.at(-1);
+  assert.equal(Object.hasOwn(legacy,'sourceMeshId'),false);assert.equal(Object.hasOwn(legacy,'estimatedGain'),false);
+  candidate.sourceMeshId=null;candidate.estimatedGain=null;
+  const nullable=h.restore(copy(work)).scenarios[0].customStops.at(-1);
+  assert.equal(nullable.sourceMeshId,null);assert.equal(nullable.estimatedGain,null);
+});
+test('invalid candidate generation evidence is rejected before replacing work',()=>{
+  const h=restoreHarness({allowProjection:true});
+  for(const [field,value] of [['sourceMeshId',23],['sourceMeshId',''],['sourceMeshId','x'.repeat(501)],['estimatedGain','35'],['estimatedGain',NaN],['estimatedGain',Infinity]]){
+    const work=guide.comparisonWork(beforeWork(),bundle);
+    work.scenarios[0].customStops.push({id:'test-invalid-evidence',name:'Invalid',lat:33.81,lon:130.70,source:'calculated_heuristic_candidate',[field]:value});
+    assert.throws(()=>h.restore(work),/生成元メッシュID|生成時の改善参考値/);
+  }
+});
+test('municipality aliases include Nakama display, legacy and plain labels without aliasing other regions',()=>{
+  const ctx={municipalityDisplayLabel:m=>m.key==='nakama'?'中間市（配置比較）':m.label};vm.runInNewContext(implementation('fieldMunicipalityAliases'),ctx);
+  assert.deepEqual(copy(ctx.fieldMunicipalityAliases({key:'nakama',label:'中間市（仮配置比較）'})),['nakama','中間市（仮配置比較）','中間市（配置比較）','中間市']);
+  assert.deepEqual(copy(ctx.fieldMunicipalityAliases({key:'umi',label:'宇美町'})),['umi','宇美町']);
 });
