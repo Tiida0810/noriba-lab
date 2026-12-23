@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "datasets": [
+    {
+      "source": "census",
+      "year": 2020,
+      "resolutionM": 250,
+      "groups": 475,
+      "merged": 42,
+      "sourceArchiveSha256": "71f8bde1f2dd7b940bc8a2995db4e0e387aebcc1f6fe4b4c7d43e3f8ae123863"
+    },
+    {
+      "source": "census",
+      "year": 2020,
+      "resolutionM": 500,
+      "groups": 146,
+      "merged": 9,
+      "sourceArchiveSha256": "f1b4bfdbb58337656085528cc2e74b1a9b1ca86c12f041d356db86ff4595f891"
+    },
+    {
+      "source": "official_projection",
+      "year": 2020,
+      "resolutionM": 500,
+      "groups": 0,
+      "merged": 0,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2025,
+      "resolutionM": 500,
+      "groups": 153,
+      "merged": 2,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2030,
+      "resolutionM": 500,
+      "groups": 151,
+      "merged": 4,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2035,
+      "resolutionM": 500,
+      "groups": 150,
+      "merged": 5,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2040,
+      "resolutionM": 500,
+      "groups": 150,
+      "merged": 5,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2045,
+      "resolutionM": 500,
+      "groups": 149,
+      "merged": 6,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2050,
+      "resolutionM": 500,
+      "groups": 149,
+      "merged": 6,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2055,
+      "resolutionM": 500,
+      "groups": 148,
+      "merged": 7,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2060,
+      "resolutionM": 500,
+      "groups": 148,
+      "merged": 7,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2065,
+      "resolutionM": 500,
+      "groups": 147,
+      "merged": 8,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    },
+    {
+      "source": "official_projection",
+      "year": 2070,
+      "resolutionM": 500,
+      "groups": 147,
+      "merged": 8,
+      "sourceArchiveSha256": "5a8b3dc25373972447d350837f2065aa3834262e6a2be62541bb2bebe2bdf42f"
+    }
+  ],
+  "age65AndDenominatorMatchedExistingGroups": 2113,
+  "payloadSha256": "fa4582d01fc56fccb6731a5791e6a1fda09fd84a17277fd4f14d29586bcdf96c",
+  "sourceDefinitions": [
+    "https://www.stat.go.jp/data/mesh/pdf/ryuijikou.pdf",
+    "https://nlftp.mlit.go.jp/ksj/old/datalist/old_KsjTmplt-m500r6.html"
+  ],
+  "limitations": [
+    "Merged published groups remain unallocated.",
+    "Projection 2020 has no age breakdown.",
+    "Projection rounding residual is not unknown age.",
+    "Mesh centre counts are not municipal population totals or ridership."
+  ]
+}
