@@ -6,7 +6,7 @@
   const frames=new Map(),mapControlHomes=new Map();
   const $=id=>doc.getElementById(id),all=(s,root=doc)=>Array.from(root.querySelectorAll(s));
   const make=(tag,attrs={},text)=>{const el=doc.createElement(tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!=null)el.textContent=text;return el;};
-  function message(text,error=false){const node=$('nw-message');if(node){node.textContent=text||'';node.dataset.error=String(error);}const entry=$('nw-entry-status');if(entry){clearTimeout(message.timeout);entry.textContent=entrance?text||'':'';if(entry.textContent)message.timeout=setTimeout(()=>{entry.textContent='';},9000);}if(text&&error&&isMobile()&&!entrance)setMobileTools(true);}
+  function message(text,error=false,waiting=false){const node=$('nw-message');if(node){node.textContent=text||'';node.dataset.error=String(error);}const entry=$('nw-entry-status');if(entry){clearTimeout(message.timeout);entry.textContent=entrance?text||'':'';if(waiting&&entrance)global.NoribaStartup?.showBus?.(entry);if(entry.textContent&&!waiting)message.timeout=setTimeout(()=>{entry.textContent='';},9000);}if(text&&error&&isMobile()&&!entrance)setMobileTools(true);}
   function setMobileTools(open){doc.body.dataset.nwToolsOpen=String(!!open);const b=$('nw-mobile-tools-toggle');if(b)b.setAttribute('aria-expanded',String(!!open));}
   function setText(node,text){if(node&&node.textContent!==text)node.textContent=text;}
   function downloadSessions(){
@@ -14,7 +14,7 @@
   }
   async function restoreSavedWork(){
     if(changing)return {ok:false,reason:'作業を準備しています。'};
-    changing=true;$('nw-entrance').setAttribute('inert','');message('このブラウザに保存した作業を確認しています。');
+    changing=true;$('nw-entrance').setAttribute('inert','');message('このブラウザに保存した作業を確認しています。',false,true);
     try{
       const result=await api.workspaceSessions.restorePersisted();
       if(!result.ok){message(result.reason||'保存した作業を開けませんでした。',true);return result;}
@@ -32,6 +32,7 @@
       classroom=make('dialog',{id:'nw-classroom','aria-label':'10年後の中間市を考える 全６回'});
       const frame=make('iframe',{title:'地域の交通を学ぶ',src:'./learning/index.html?v=8.37.0'});
       const status=make('div',{role:'status'},'授業の準備をしています。');
+      global.NoribaStartup?.showBus?.(status);
       const leave=make('button',{type:'button'},'入口に戻る');
       const leaveCourse=()=>frame.contentWindow?.endSchoolSession?.()!==false;
       const close=()=>{if(!leaveCourse())return;if(global.history.state?.grade6)global.history.back();else{classroom.close();global.history.replaceState(null,'','./')}};
@@ -133,7 +134,7 @@
     const restore=make('button',{type:'button',id:'nw-restore-sessions'},'選んだファイルから作業を復元');
     restore.onclick=async()=>{
       const file=upload.files[0];if(!file){message('入口別の作業JSONを選んでください。',true);return;}
-      if(changing)return;changing=true;el.setAttribute('inert','');message('作業と地域資料を確認しています。');
+      if(changing)return;changing=true;el.setAttribute('inert','');message('作業と地域資料を確認しています。',false,true);
       try{
         if(file.size>50000000)throw new Error('作業ファイルは50MB以内で選んでください。');
         const json=JSON.parse(await file.text()),zips=Array.from(projects.files||[]);
@@ -161,6 +162,7 @@
     const categories=make('section',{id:'nw-mobile-categories','aria-label':'作業の大項目',hidden:''});main.append(categories);
     const chooser=make('section',{id:'nw-functions','aria-label':'この項目で使う機能'});main.append(chooser);
     const embedded=make('section',{id:'nw-embedded',hidden:''});main.append(embedded);
+    global.NoribaStartup?.showBus?.(embedded);
     const custom=make('section',{id:'nw-custom',hidden:''});main.append(custom);
     const baseline=make('section',{id:'nw-real-baseline',hidden:''});baseline.append(make('h2',{},'登録済み213地点から比較を始める'),make('p',{},'現地資料に対応する登録位置を、配置比較の出発点にします。現在の案を保存してから開始できます。'));
     custom.append(baseline);
@@ -241,7 +243,7 @@
     const p=config.getProfile(id);if(!ready||!p)return {ok:false,reason:'入口を確認してください。'};
     if(id==='local'&&!options.onboarding&&!api.municipalityImport.listRegions().length)return global.NoribaRegionEntry.show('local');
     const guard=checkReady();if(!guard.ok){message(guard.reason,true);return guard;}
-    changing=true;for(const b of all('#nw-entrance button[data-nw-profile], #nw-add-region'))b.disabled=true;message('作業を準備しています。');
+    changing=true;for(const b of all('#nw-entrance button[data-nw-profile], #nw-add-region'))b.disabled=true;message('作業を準備しています。',false,true);
     try{
       const result=await api.workspaceSessions.switchProfile(id);
       if(!result?.ok){message(result?.reason||'入口を切り替えられませんでした。',true);return result||{ok:false};}
@@ -291,7 +293,8 @@
     category=group;task=next;categoryOverview=false;setMobileTools(false);updateNav();message('');
     const href=frameURL(next);
     if(href&&!frames.has(href)){
-      const frame=make('iframe',{'data-nw-frame':href,title:next.label,src:href,loading:'eager'});frame.addEventListener('load',()=>{
+      const frame=make('iframe',{'data-nw-frame':href,'data-loading':'',title:next.label,src:href,loading:'eager'});frame.addEventListener('load',()=>{
+        frame.removeAttribute('data-loading');
         global.NoribaEmbeddedNavigation?.bind(frame,{shell:publicApi,profile:()=>profile?.id});
         showMemoView(frame);
       });frames.set(href,frame);$('nw-embedded').append(frame);

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<link rel="stylesheet" href="../noriba-pass.css?v=1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -15,14 +16,14 @@
 <script src="waiting-photo-sources.js?v=regional-20261214" defer></script>
 <script src="waiting-photo-loader.js?v=regional-20261214" defer></script>
 <script src="waiting-region-context.js?v=region1" defer></script>
-<script src="waiting-area-ui.js?v=mobile-20261214" defer></script>
+<script src="waiting-area-ui.js?v=fleet1" defer></script>
 <link rel="stylesheet" href="workspace-embedded.css?v=mobile-20261214">
 </head>
 <body>
 <header class="wa-head"><a href="../?entry=mobile">のりば設計室・入口へ</a><h1>写真に、待つ範囲を残す</h1><p>地点を選び、写真に範囲の候補を描きます。</p><a href="../?view=map">地図へ戻る</a></header>
 <main>
 <p class="wa-notice">保存先はこの端末です。保存やJSONの書出しだけで一般公開されることはありません。描いた範囲は、安全性や利用許可の認証ではありません。</p>
-<p id="wa-message" class="wa-message" role="status" aria-live="polite">登録済み地点を読み込んでいます…</p>
+<p id="wa-message" class="wa-message" role="status" aria-live="polite">登録済み地点を読み込んでいます…<span class="noriba-pass" aria-hidden="true"></span></p>
 <section class="wa-card" aria-labelledby="wa-select-heading">
 <h2 id="wa-select-heading"><span>1</span> 地点を選ぶ</h2>
 <button id="wa-refresh-catalog" type="button" disabled>地点一覧を更新</button><p id="wa-catalog-update-status" class="wa-hint" role="status"></p>

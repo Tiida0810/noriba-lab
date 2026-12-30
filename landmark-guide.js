@@ -443,6 +443,7 @@
     for (const node of [ui.facility, ui.candidates, ui.nearby, ui.plans, ui.choices]) node.replaceChildren();
     ui.summary.textContent = '公開収録データを確認中'; ui.source.textContent = ''; ui.searchCount.textContent = '';
     ui.refresh.disabled = true; ui.search.disabled = true; status('最新の公開収録データを読み込んでいます…');
+    global.NoribaStartup?.showBus?.(ui.status);
     refreshing = (async () => {
       try {
         data = await loadComparisonData({ refresh: true }); if (!data.facilities.some(f => f.id === selection)) selection = data.facilities[0] && data.facilities[0].id;

@@ -1,0 +1,75 @@
+/* Each third of the transparent strip is one left-facing Nakama vehicle.
+   Only the vehicle moves. Its parent clips the run to the available width. */
+.noriba-pass {
+  --van: 118px;
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  width: 100%;
+  max-width: 390px;
+  height: calc(var(--van) * .46);
+  margin: 6px auto;
+}
+.noriba-pass::before {
+  content: "";
+  display: block;
+  width: var(--van);
+  height: 100%;
+  background: url("./noriba-fleet.webp") 0 48% / 300% auto no-repeat;
+  margin-inline: auto;
+}
+@keyframes noriba-cross {
+  from { transform: translate3d(100cqw,0,0) }
+  to { transform: translate3d(-100%,0,0) }
+}
+@keyframes noriba-change {
+  0% { background-position-x: 0% }
+  33.333333% { background-position-x: 50% }
+  66.666667% { background-position-x: 100% }
+}
+@supports (width: 1cqw) {
+  @media (prefers-reduced-motion: no-preference) {
+    .noriba-pass::before {
+      margin: 0;
+      animation: noriba-cross 4.2s linear -1.56s infinite, noriba-change 12.6s step-end -1.56s infinite;
+    }
+  }
+}
+#loading-panel .noriba-pass {
+  --van: clamp(132px, 34vw, 166px);
+  max-width: none;
+  margin: 0;
+}
+#loading-panel .startup-brand { margin-bottom: 16px }
+#loading-panel { overflow-y: auto; grid-template-columns: minmax(0,1fr) }
+html[data-noriba-startup="error"] #loading-panel .noriba-pass,
+#loading-panel:has(#loading-retry:not([hidden])) .noriba-pass { display: none }
+#nw-entry-status:has(.noriba-pass) { width: min(330px, 92vw); text-align: center }
+#nw-classroom > [role=status]:has(.noriba-pass) {
+  top: 44%; transform: translate(-50%,-50%); width: min(370px, 90vw);
+  text-align: center;
+}
+#nw-classroom > [role=status]:has(.noriba-pass) + button { top: calc(44% + 79px) }
+#nw-embedded { position: relative }
+#nw-embedded > .noriba-pass {
+  position: absolute; left: 50%; top: 32%; transform: translateX(-50%);
+  width: min(90%,380px);
+}
+#nw-embedded > iframe[data-loading] { visibility:hidden }
+#calculation-progress[hidden] + .noriba-pass { display: none }
+#calculation-progress + .noriba-pass, .mi-progress .noriba-pass {
+  --van: 90px; flex: 1 1 128px; max-width: 250px; margin: 0;
+}
+@media (max-height: 460px) {
+  #loading-panel .noriba-pass { --van: 100px }
+  #loading-panel, #loading-panel > div { padding-block: 10px }
+  #loading-panel .startup-brand, #loading-panel h2, #loading-panel p.help { margin-block: 5px }
+}
+@media print { .noriba-pass { display: none !important } }
+#nw-embedded > .noriba-pass { display:none }
+#nw-embedded:has(iframe[data-loading]:not([hidden])) > .noriba-pass { display:block }
+#pfe-ready + .noriba-pass { display:none }
+section:has(#pfe-cancel:not([hidden])) > #pfe-ready + .noriba-pass { display:block }
+.calculation-actions:has(#calculation-progress:not([hidden])) { flex-wrap:wrap }

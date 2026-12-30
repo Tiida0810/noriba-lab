@@ -467,6 +467,7 @@
     failure = ''; data = null; ++focusRevision;
     ui.retry.hidden = true; ui.search.disabled = true;
     setStatus('施設と実MPの公開データを読み込んでいます…');
+    global.NoribaStartup?.showBus?.(ui.status);
     renderList(); renderSelection(); draw();
     loading = (async () => {
       try {

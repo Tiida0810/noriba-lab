@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<link rel="stylesheet" href="../noriba-pass.css?v=1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -14,7 +15,7 @@
 <script src="field-stop-catalog.js?v=8.32.1" defer></script>
 <script src="field-stop-catalog-store.js?v=cb504f0e11fc" defer></script>
 <script src="waiting-region-context.js?v=region1" defer></script>
-<script src="field-capture-ui.js?v=8.32.5" defer></script>
+<script src="field-capture-ui.js?v=fleet1" defer></script>
 <link rel="stylesheet" href="expansion-field.css?v=8.26.0">
 <script src="expansion-field.js?v=a7ad1de41640" defer></script>
 <link rel="stylesheet" href="workspace-embedded.css?v=mobile-20261214">
@@ -30,7 +31,7 @@
 <button type="button" data-view="transfer">保存・引継ぎ</button>
 </nav>
 <main>
-<p id="status" class="status" role="status" aria-live="polite">保存した記録を読み込んでいます。</p>
+<p id="status" class="status" role="status" aria-live="polite">保存した記録を読み込んでいます。<span class="noriba-pass" aria-hidden="true"></span></p>
 <aside id="recovery" class="notice danger" hidden><strong>端末への保存は完了していません。</strong><p>入力を失わないよう、控えをファイルに保存できます。</p><button type="button" id="recover-file">入力中の控えを保存</button><button type="button" id="reload-store">保存済みの記録を読み直す</button></aside>
 
 <section id="view-capture" aria-labelledby="capture-title">

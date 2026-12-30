@@ -85,7 +85,7 @@ async function show(id,options){
  const settings=options||{},stop=stops.find(s=>s.id===id);if(!stop){message('この番号の公開案内はまだありません。',true);return false;}
  if(settings.focusMap){try{await reveal(stop);}catch(_){message('地域を切り替えられませんでした。入力中の内容を確認してください。',true);}}
  enabled=true;ui.checkbox.checked=true;draw();returnFocus=settings.trigger||global.document.activeElement;photoToken++;const token=photoToken;if(photoAbort)photoAbort.abort();photoAbort=new AbortController();photoRecord=null;photoStage=null;photoId=id;
- ui.title.textContent=stop.id+' '+stop.name;ui.content.replaceChildren(el('p',{},'公開された写真と範囲を読み込んでいます…'));ui.dialog.hidden=false;if(!ui.dialog.open){if(typeof ui.dialog.showModal==='function')ui.dialog.showModal();else ui.dialog.setAttribute('open','');}
+ ui.title.textContent=stop.id+' '+stop.name;ui.content.replaceChildren(el('p',{},'公開された写真と範囲を読み込んでいます…'));global.NoribaStartup?.showBus?.(ui.content);ui.dialog.hidden=false;if(!ui.dialog.open){if(typeof ui.dialog.showModal==='function')ui.dialog.showModal();else ui.dialog.setAttribute('open','');}
  try{const record=validateDetail(await readJSON('/api/stops/'+encodeURIComponent(id),MAX_DETAIL_BYTES,photoAbort.signal),id);if(token!==photoToken)return false;
  const image=el('img',{alt:record.id+' '+record.name+'の公開された現地写真'});await new Promise((resolve,reject)=>{image.onload=()=>image.naturalWidth===record.photo.width&&image.naturalHeight===record.photo.height?resolve():reject(Error('写真の大きさと範囲の記録が一致しません。'));image.onerror=()=>reject(Error('公開写真を表示できませんでした。'));image.src=record.photo.dataUrl;});if(token!==photoToken)return false;
  const index=stops.findIndex(s=>s.id===id);stops[index]=summary(record);photoRecord=record;photoStage=el('div',{class:'pwl-photo-stage'});photoStage.appendChild(image);photoStage.appendChild(svg('svg',{'aria-hidden':'true',preserveAspectRatio:'none'}));
@@ -97,7 +97,7 @@ async function show(id,options){
  }catch(error){if(token!==photoToken||error.name==='AbortError')return false;const retry=el('button',{type:'button',class:'pwl-list-button'},'もう一度読み込む');retry.addEventListener('click',()=>show(id,{trigger:returnFocus}));ui.content.replaceChildren(el('p',{role:'alert'},error.message||'公開案内を読み込めませんでした。'),retry);return false;}
 }
 async function refresh(){
- const token=++loadToken;ui.refresh.disabled=true;message('公開された案内の一覧を読み込んでいます…');
+ const token=++loadToken;ui.refresh.disabled=true;message('公開された案内の一覧を読み込んでいます…');global.NoribaStartup?.showBus?.(ui.status);
  const controller=new AbortController(),timer=global.setTimeout(()=>controller.abort(),20000);
  try{const records=validateList(await readJSON('/api/stops',MAX_LIST_BYTES,controller.signal));if(token!==loadToken)return false;stops=records;if(photoId&&!stops.some(stop=>stop.id===photoId))close();controls(true);draw();message('公開された案内 '+stops.length+'件を読み込みました。');return true;}
  catch(error){if(token!==loadToken)return false;message(error.name==='AbortError'?'公開案内の取得が完了しませんでした。更新ボタンで再試行できます。':error.message||'公開案内を読み込めませんでした。',true);return false;}

@@ -354,7 +354,7 @@ function mount(api){
    if(!active())return;
    $('mesh-fade').hidden=true;
    const search=mode()==='search';
-   if(search&&!actual){$('econ-summary').textContent=error||'登録MPを読み込んでいます…';$('econ-summary')._value=null;$('econ-list-label').hidden=true;legend.hidden=true;return}
+   if(search&&!actual){$('econ-summary').textContent=error||'登録MPを読み込んでいます…';if(!error)root.NoribaStartup?.showBus?.($('econ-summary'));$('econ-summary')._value=null;$('econ-list-label').hidden=true;legend.hidden=true;return}
    try{
      const result=model(search?'actual':api.plan(),search?actual:api.targets());
      nearby(search?actual:api.targets());key();update(result);

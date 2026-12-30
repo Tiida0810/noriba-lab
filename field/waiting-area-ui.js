@@ -234,7 +234,7 @@
       const token = ++photoToken;
       photoLoading = true; $('wa-photo-choices').replaceChildren();
       $('wa-photos-warning').hidden = true; $('wa-photos-warning').textContent = '';
-      $('wa-photos-status').textContent = 'MP ' + stop.id + ' の登録済み写真を確認しています…'; render();
+      $('wa-photos-status').textContent = 'MP ' + stop.id + ' の登録済み写真を確認しています…'; $('wa-photos-status').insertAdjacentHTML('beforeend','<span class="noriba-pass" aria-hidden="true"></span>'); render();
       try {
         const result = await photoSources.list(stop);
         if (token !== photoToken || keyOf(session.snapshot().record.stop) !== keyOf(stop)) return;

@@ -71,3 +71,14 @@ test('a delayed successful shell can finish after a timeout',()=>{
   const h=harness();h.timer(120000);h.api.complete();assert.equal(h.api.getState().phase,'complete');assert.equal(h.root.dataset.noribaStartup,undefined);assert.equal(h.elements.get('loading-panel').hidden,true);
   assert.equal(h.elements.get('loading-error-detail').hidden,true);assert.equal(h.elements.get('loading-retry').hidden,true);assert.equal(h.elements.get('loading-error-text').textContent,'');
 });
+test('the waiting decoration is removed with its status and does not alter its text',()=>{
+  const h=harness(), host={child:null,textContent:'準備中',querySelector(){return this.child},appendChild(item){assert.equal(this.child,null);this.child=item}};
+  h.window.document.createElement=()=>({setAttribute(k,v){this[k]=v}});
+  h.api.showBus(host); h.api.showBus(host);
+  assert.equal(host.child.className,'noriba-pass');
+  assert.equal(host.child['aria-hidden'],'true');
+  assert.equal(host.textContent,'準備中');
+  h.api.complete();
+  assert.equal(h.elements.get('loading-panel').hidden,true);
+  assert.equal(h.timers.size,0);
+});

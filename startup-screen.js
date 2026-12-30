@@ -33,7 +33,15 @@
     for(const id of ['loading-error-detail','loading-retry'])if(get(id))get(id).hidden=true;
     if(get('loading-error-text'))get('loading-error-text').textContent='';
   }
-  const api={requested,coreReady,complete,fail,getState:()=>({phase,failure})};
+  // Place the decoration inside the transient status. Replacing the text clears it.
+  function showBus(host){
+    if(!host || host.querySelector('.noriba-pass'))return;
+    const bus=doc.createElement('span');
+    bus.className='noriba-pass';
+    bus.setAttribute('aria-hidden','true');
+    host.appendChild(bus);
+  }
+  const api={requested,coreReady,complete,fail,showBus,getState:()=>({phase,failure})};
   Object.defineProperty(api,'active',{get:()=>phase==='pending'||phase==='error'});global.NoribaStartup=Object.freeze(api);
   if(phase==='inactive')return;
   root.dataset.noribaStartup='pending';
