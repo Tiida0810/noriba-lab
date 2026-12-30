@@ -505,9 +505,38 @@ body:has(#nw-classroom[open]){overflow:hidden!important}
   }
 }
 
-/* The current manual is available before choosing a work area. */
-#nw-home .nh-manual-link{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #087b70;border-radius:6px;color:#065c53;background:#effaf6;font:700 14px/1.5 "Yu Gothic UI",Meiryo,sans-serif;text-decoration:none;white-space:nowrap}
-#nw-home .nh-manual-link:hover{background:#d9f1e8}
-#nw-home .nh-manual-link:focus-visible{outline:3px solid #285b87;outline-offset:3px}
-@media(max-width:1000px){#nw-home nav{gap:12px}#nw-home .nh-manual-link{font-size:13px;padding:7px 9px}}
-@media(max-width:600px){#nw-home header .nh-inner{height:auto;min-height:58px;flex-wrap:wrap;gap:5px;padding-block:8px}#nw-home nav{width:100%;justify-content:flex-end;gap:16px}}
+/* Entrance links remain available before selecting a work area. */
+#nw-home header .nh-inner { height:auto; min-height:clamp(62px,8vh,78px); flex-wrap:wrap; gap:8px }
+#nw-home nav { flex-wrap:wrap; gap:14px }
+#nw-home .nh-manual-link, #nw-home .nh-film-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:42px; padding:8px 12px; border:1px solid #087b70; border-radius:6px;
+  color:#065c53; background:#effaf6; font:700 14px/1.45 "Yu Gothic UI",Meiryo,sans-serif;
+  text-decoration:none; white-space:nowrap; letter-spacing:normal;
+}
+#nw-home .nh-manual-link:hover { background:#d9f1e8 }
+#nw-home .nh-film-link { color:white; background:#007569; border-color:#007569 }
+#nw-home .nh-film-link:hover { background:#005d54 }
+#nw-home .nh-manual-link:focus-visible, #nw-home .nh-film-link:focus-visible {
+  outline:3px solid #285b87; outline-offset:3px;
+}
+@media(max-width:1100px) {
+  #nw-home nav { gap:9px }
+  #nw-home nav>button { padding-left:10px }
+  #nw-home .nh-manual-link, #nw-home .nh-film-link { font-size:13px; padding:7px 9px }
+}
+@media(max-width:1000px) {
+  #nw-home header .nh-inner { min-height:58px }
+  #nw-home nav>button { padding:0 }
+}
+@media(max-width:700px) {
+  #nw-home header .nh-inner { position:relative; padding-block:8px }
+  #nw-home nav { width:100%; gap:8px; align-items:stretch }
+  #nw-home nav>button { position:absolute; right:0; top:4px; min-height:44px }
+  #nw-home .nh-film-link, #nw-home .nh-manual-link { min-height:44px; padding:6px; flex:auto }
+  #nw-home .nh-film-link { gap:4px; white-space:normal; text-align:center }
+  #nw-home .nh-film-link span span { display:inline-block }
+}
+@media(max-width:375px) {
+  #nw-home .nh-film-link span span { display:block }
+}
